@@ -37,13 +37,13 @@ export function filterModel(model, state) {
   const bookCodes = { mt:'MT', matej:'MT', mk:'MK', marko:'MK', lk:'LK', luka:'LK', iv:'IV', ivan:'IV' };
   const referenceMatches = ref => ref.book === bookCodes[reference[1]] && ref.chapter === Number(reference[2]) && (!reference[3] || (ref.start <= Number(reference[4] || reference[3]) && ref.end >= Number(reference[3])));
   const matches = item => reference ? (item.references || [item]).some(referenceMatches) : terms.every(term => item.searchIndex.includes(term));
-  const merged = model.groups.filter(group => (!state.book || group.bookCodes.has(state.book)) && (!state.stage || group.stage === state.stage) && matches(group));
+  const merged = model.groups.filter(group => (!state.stage || group.stage === state.stage) && matches(group));
   const individual = model.originals.filter(item => (!state.book || item.book === state.book) && (!state.book || !state.chapter || item.chapter === Number(state.chapter)) && matches(item));
   return { merged, individual };
 }
 export function initialState(model, params) {
-  const book = model.books.has(params.get('evandelje')) ? params.get('evandelje') : '';
   const view = params.get('prikaz') === 'zasebno' ? 'individual' : 'merged';
+  const book = view === 'individual' && model.books.has(params.get('evandelje')) ? params.get('evandelje') : '';
   const max = book ? model.books.get(book).chapters : 0;
   const chapter = params.get('poglavlje') || '';
   return { view, query: (params.get('q') || '').slice(0, 250), book, stage: model.stages.some(stage => String(stage.id) === params.get('odjeljak')) ? params.get('odjeljak') : '', chapter: book && /^\d+$/.test(chapter) && Number(chapter) > 0 && Number(chapter) <= max ? chapter : '' };

@@ -29,12 +29,11 @@ test('invalid missing and duplicate mappings fail instead of losing content sile
   assert.throws(() => makeModel(duplicate), /Invalid/);
 });
 
-test('each gospel filter follows references and preserves parallel references', () => {
+test('gospel selection filters individual outlines and never limits the merged outline', () => {
   for (const book of data.books) {
     const result = filterModel(model, { ...state, book: book.code });
     assert.equal(result.individual.length, book.items.length);
-    assert.ok(result.merged.every(g => g.references.some(r => r.book === book.code)));
-    assert.ok(result.merged.some(g => g.references.some(r => r.book !== book.code)));
+    assert.equal(result.merged.length, 515);
   }
 });
 
@@ -55,12 +54,17 @@ test('search accepts Croatian accents, common noun inflections, and reference no
 test('editorial sections and source chapters have independent effects across tabs', () => {
   const filters = { ...state, book: 'IV', chapter: '2', stage: '1' };
   const result = filterModel(model, filters);
-  assert.ok(result.merged.every(g => g.stage === '1' && g.bookCodes.has('IV')));
+  assert.ok(result.merged.every(g => g.stage === '1'));
+  assert.ok(result.merged.some(g => !g.bookCodes.has('IV')));
   assert.ok(result.individual.length > 0);
   assert.ok(result.individual.every(i => i.book === 'IV' && i.chapter === 2));
   assert.equal(filterModel(model, { ...state, chapter: '2' }).individual.length, 871);
   const parsed = initialState(model, new URLSearchParams('prikaz=zasebno&evandelje=MK&poglavlje=99&odjeljak=999'));
   assert.equal(parsed.chapter, ''); assert.equal(parsed.stage, ''); assert.equal(parsed.view, 'individual');
+  const merged = initialState(model, new URLSearchParams('evandelje=MT&poglavlje=2'));
+  assert.equal(merged.book, ''); assert.equal(merged.chapter, '');
+  const individual = initialState(model, new URLSearchParams('prikaz=zasebno'));
+  assert.equal(individual.book, ''); assert.equal(individual.chapter, '');
 });
 
 test('source URLs, range boundaries and labels remain valid', () => {
