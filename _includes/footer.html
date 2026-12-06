@@ -1,24 +1,9 @@
-<footer>
-    <div class="wrap">
-        <div class="foot">
-            <div style="display:flex; gap:10px; align-items:center">
-                <picture>
-                    <source srcset="/assets/img/logo.webp" type="image/webp">
-                    <img src="/assets/img/logo.png" alt="Logo aplikacije Moj Prozor Svjetla"
-                        style="width:34px; height:34px; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,.10)">
-                </picture>
-            
-                <div>
-                    <div style="font-weight:800; font-size:14px">Moj Prozor Svjetla</div>
-                    <small>Riječ koja dolazi kad ti je najpotrebnija.</small>
-                </div>
-            </div>
-
-            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end">
-                <a class="pill" href="/#top">↑ Na vrh</a>
-                <a class="pill" href="/#galerija">Galerija</a>
-                <a class="pill" href="/pravila-privatnosti">Pravila privatnosti</a>
-            </div>
-        </div>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><p class="footer-brand">Moj Prozor Svjetla</p><div class="footer-tagline">Riječ koja dolazi kad ti je najpotrebnija.</div></div>
+      <nav class="footer-links" aria-label="Poveznice u podnožju"><a href="{{ '/' | relative_url }}">MPS</a><a href="{{ '/evandelja/' | relative_url }}">Evanđelja</a><a href="{{ '/o-projektu/#kontakt' | relative_url }}">Kontakt</a><a href="{{ '/pravila-privatnosti' | relative_url }}">Pravila privatnosti MPS aplikacije</a></nav>
     </div>
+    <div class="footer-bottom"><span>© 2026 Moj Prozor Svjetla. Sva prava pridržana.</span><span>Obiteljski projekt iz Mostara.</span></div>
+  </div>
 </footer>

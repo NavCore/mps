@@ -1,7 +1,20 @@
 title: Moj Prozor Svjetla
 lang: hr
-encoding: "utf-8"
-
+encoding: utf-8
+url: "https://mojprozorsvjetla.com"
+baseurl: ""
+exclude:
+  - README.md
+  - OBJAVA.md
+  - package.json
+  - package-lock.json
+  - tests
+  - tools
+  - node_modules
+  - .vs
+  - .vscode
+  - test-results
+  - _preview
 defaults:
   - scope:
       path: ""
