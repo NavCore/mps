@@ -1,7 +1,6 @@
-import data from './evandelja-data.js';
+import data from './evandelja-data.js?v=20261206-2';
 import { makeModel, filterModel, initialState, escapeHtml as esc } from './evandelja-core.js';
 
-const labels = { okvir: 'Književni okvir', paralela: 'Paralelni izvještaji', razlika: 'Razlike u izvještajima', raspored: 'Različit smještaj', sporno: 'Otvoreno pitanje', pouka: 'Usporedba pouka', sazetak: 'Sažetak djelovanja', ponavljanje: 'Druga prigoda pouke', jedan_izvor: 'Jedan izvor' };
 try { startReader(); } catch (error) { document.getElementById('reader-loading').hidden = true; document.getElementById('reader-failure').hidden = false; console.error('Pregled Evanđelja nije dostupan.', error); }
 
 function startReader() {
@@ -23,14 +22,13 @@ function startReader() {
   const refHtml = ref => `<a class="ref" href="${esc(ref.url || ref.source_url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label || ref.reference)}<span class="external" aria-hidden="true">↗</span></a>`;
   function mergedCard(group) {
     const bookCount = group.bookCodes.size;
-    const summary = bookCount > 1 ? `Usporedi izvještaje · ${bookCount} Evanđelja` : 'Pojedinosti i izvor';
-    const badge = !['jedan_izvor', 'paralela'].includes(group.type) ? `<span class="badge ${['okvir', 'ponavljanje', 'sazetak'].includes(group.type) ? 'badge-neutral' : ''}">${esc(labels[group.type])}</span>` : '';
-    return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div><div class="entry-heading"><h3>${esc(group.title)}</h3><a class="permalink" href="#${group.id}" aria-label="Poveznica na cjelinu ${group.number}">#</a></div><div class="entry-refs">${group.references.map(refHtml).join('')}${badge}</div><details class="entry-details" data-merged-details="${group.id}"><summary>${summary}</summary><div class="lazy-details"></div></details></div></article>`;
+    const summary = bookCount > 1 ? `Izvorne stavke i reference · ${bookCount} Evanđelja` : 'Pojedinosti i izvor';
+    return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div><div class="entry-heading"><h3>${esc(group.title)}</h3><a class="permalink" href="#${group.id}" aria-label="Poveznica na cjelinu ${group.number}">#</a></div><div class="entry-refs">${group.references.map(refHtml).join('')}</div><details class="entry-details" data-merged-details="${group.id}"><summary>${summary}</summary><div class="lazy-details"></div></details></div></article>`;
   }
   function originalCard(item) {
     return `<article class="entry" id="${item.id}" data-entry="${item.id}"><span class="entry-number">${item.number}.</span><div><div class="entry-heading"><h3>${esc(item.title)}</h3><a class="permalink" href="#${item.id}" aria-label="Poveznica na stavku ${item.number}, ${esc(item.bookName)}">#</a></div><div class="entry-refs">${refHtml(item)}</div><details class="entry-details" data-original-details="${item.id}"><summary>Veza s objedinjenim pregledom</summary><div class="lazy-details"></div></details></div></article>`;
   }
-  panels.merged.innerHTML = data.stages.map(stage => `<section class="reading-stage" data-stage="${stage.id}" id="odjeljak-${stage.id}"><header class="stage-head"><div><span class="stage-no">POGLAVLJE PREGLEDA ${String(stage.id).padStart(2, '0')}</span><h2>${esc(stage.title)}</h2></div><span class="stage-count">${stage.groups.length} cjelina</span></header><details class="stage-context"><summary>O ovom poglavlju</summary><p>${esc(stage.note.text)}</p>${stage.note.links.length ? `<ul class="stage-related">${stage.note.links.map(link => `<li><button type="button" class="inline-related" data-go="${esc(link.target)}">${esc(link.text)}</button></li>`).join('')}</ul>` : ''}</details>${stage.groups.map(group => mergedCard(model.groupMap.get(group.id))).join('')}</section>`).join('');
+  panels.merged.innerHTML = data.stages.map(stage => `<section class="reading-stage" data-stage="${stage.id}" id="odjeljak-${stage.id}"><header class="stage-head"><div><span class="stage-no">POGLAVLJE PREGLEDA ${String(stage.id).padStart(2, '0')}</span><h2>${esc(stage.title)}</h2></div><span class="stage-count">${stage.groups.length} cjelina</span></header>${stage.groups.map(group => mergedCard(model.groupMap.get(group.id))).join('')}</section>`).join('');
   panels.individual.innerHTML = data.books.map(book => `<section class="individual-book" data-book="${book.code}"><header class="book-heading"><span class="eyebrow">Zasebni pregled</span><h2>Evanđelje po ${{ MT: 'Mateju', MK: 'Marku', LK: 'Luki', IV: 'Ivanu' }[book.code]}</h2><p>${book.chapters} poglavlja · ${book.items.length} stavki · redoslijed izvornoga teksta</p></header>${Array.from({ length: book.chapters }, (_, index) => { const chapter = index + 1; return `<section class="individual-chapter" data-book-chapter="${chapter}"><h3 class="chapter-heading">${chapter}. poglavlje</h3>${book.items.filter(item => item.chapter === chapter).map(item => originalCard(model.originalMap.get(item.id))).join('')}</section>`; }).join('')}</section>`).join('');
   panels.merged.querySelectorAll('[data-entry]').forEach(node => mergedNodes.set(node.id, node));
   panels.individual.querySelectorAll('[data-entry]').forEach(node => individualNodes.set(node.id, node));
@@ -38,14 +36,13 @@ function startReader() {
   function fillMergedDetails(details) {
     if (details.dataset.filled) return;
     const group = model.groupMap.get(details.dataset.mergedDetails);
-    let html = group.note ? `<p>${esc(group.note)}</p>` : '';
+    let html = '';
     for (const book of data.books) {
       const sources = group.sources.filter(source => source.book === book.code);
       if (!sources.length) continue;
       html += `<section class="source-group"><h4>${esc(book.name)}</h4><ul>${sources.map(source => `<li><a href="${esc(source.source_url)}" target="_blank" rel="noopener noreferrer">${esc(source.reference)}</a> — ${esc(source.title)} <button type="button" class="inline-related" data-go="${source.id}" aria-label="Prikaži ${esc(source.reference)} u zasebnom pregledu">Zasebni pregled ↗</button></li>`).join('')}</ul></section>`;
     }
-    if (group.reference_scope_note) html += `<p>${esc(group.reference_scope_note)}</p>`;
-    if (group.supplemental_references?.length) html += `<p>Dopunske poveznice na pripadajuće retke širih izvještaja: ${group.supplemental_references.map(ref => refHtml(ref)).join(' ')}. Dio su istih događaja, a nisu dodatno numerirane izvorne stavke.</p>`;
+    if (group.supplemental_references?.length) html += `<section class="source-group"><h4>Dodatne reference</h4><div class="entry-refs">${group.supplemental_references.map(ref => refHtml(ref)).join(' ')}</div></section>`;
     details.querySelector('.lazy-details').innerHTML = html;
     details.dataset.filled = 'true';
   }
@@ -53,7 +50,7 @@ function startReader() {
     if (details.dataset.filled) return;
     const item = model.originalMap.get(details.dataset.originalDetails);
     const group = model.groupMap.get(model.originalToMerged.get(item.id));
-    details.querySelector('.lazy-details').innerHTML = `<p>Ova je stavka povezana s objedinjenom cjelinom <strong>${group.number}. ${esc(group.title)}</strong>.</p>${group.note ? `<p>${esc(group.note)}</p>` : ''}<button type="button" class="inline-related" data-go="${group.id}">Prikaži povezanu cjelinu u objedinjenom pregledu →</button>`;
+    details.querySelector('.lazy-details').innerHTML = `<p>Ova je stavka povezana s objedinjenom cjelinom <strong>${group.number}. ${esc(group.title)}</strong>.</p><button type="button" class="inline-related" data-go="${group.id}">Prikaži povezanu cjelinu u objedinjenom pregledu →</button>`;
     details.dataset.filled = 'true';
   }
   reader.querySelectorAll('.entry-details').forEach(details => details.addEventListener('toggle', () => { if (details.open) { if (details.dataset.mergedDetails) fillMergedDetails(details); else fillOriginalDetails(details); } updateDetailButton(); }));
@@ -137,7 +134,7 @@ function startReader() {
   function hashTarget() { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }
   window.addEventListener('hashchange', () => goTo(hashTarget()));
   const sourceNotes = document.getElementById('source-notes-content');
-  sourceNotes.innerHTML = data.sourceNotes.map(note => `<p>${esc(note)}</p>`).join('') + `<p><strong>Provjera obuhvata:</strong> svih 871 izvornih stavki uključeno je točno jednom u 515 cjelina. Obuhvaćeno je 89 poglavlja i 3.771 zatečena oznaka retka; nijedna nije ostala nepokrivena. To je provjera raspona, a ne dokaz sigurnosti svakog kronološkog povezivanja.</p><ul>${data.methodologicalLinks.map(link => `<li><a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer">${esc(link.name)}</a></li>`).join('')}</ul>`;
+  sourceNotes.innerHTML = data.sourceNotes.map(note => `<p>${esc(note)}</p>`).join('') + `<p><strong>Provjera obuhvata:</strong> svih 871 izvornih stavki uključeno je točno jednom u 515 cjelina. Obuhvaćeno je 89 poglavlja i 3.771 zatečena oznaka retka; nijedna nije ostala nepokrivena.</p>`;
   search.value = state.query; bookSelect.value = state.book; chapterOptions(); renderFilters(false);
   reader.hidden = false; document.getElementById('reader-loading').hidden = true;
   if (location.hash) goTo(hashTarget());

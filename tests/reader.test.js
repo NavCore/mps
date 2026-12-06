@@ -63,8 +63,7 @@ test('editorial sections and source chapters have independent effects across tab
   assert.equal(parsed.chapter, ''); assert.equal(parsed.stage, ''); assert.equal(parsed.view, 'individual');
 });
 
-test('related links, source URLs, range boundaries and labels remain valid', () => {
-  for (const stage of data.stages) for (const link of stage.note.links) assert.ok(model.groupMap.has(link.target));
+test('source URLs, range boundaries and labels remain valid', () => {
   for (const item of model.originals) {
     assert.ok(item.start <= item.end && item.chapter > 0);
     const url = new URL(item.source_url);
