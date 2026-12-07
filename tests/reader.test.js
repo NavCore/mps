@@ -118,21 +118,31 @@ test('source URLs, range boundaries and labels remain valid', () => {
 
 const verseSet = references => new Set(references.flatMap(ref => Array.from({ length: ref.end - ref.start + 1 }, (_, i) => `${ref.book}:${ref.chapter}:${ref.start + i}`)));
 
-test('consecutive entries combine without changing Gospel order, chapter boundaries or verse coverage', () => {
-  assert.equal(model.individuals.length, 795);
-  for (const sourceBook of data.books) {
-    const entries = model.books.get(sourceBook.code).items;
-    assert.deepEqual(entries.flatMap(item => item.source_ids), sourceBook.items.map(item => item.id));
+test('every visible chip has exactly one individual entry with the same title and reference', () => {
+  const keys = model.groups.flatMap(group => group.references.map(ref => [group.id, ref.book, ref.chapter, ref.start, ref.end].join(':')));
+  assert.equal(keys.length, 805);
+  assert.equal(model.individuals.length, keys.length);
+  assert.deepEqual(new Set(model.individuals.map(item => item.referenceKey)), new Set(keys));
+  assert.equal(model.individualMap.size, 805);
+  for (const book of model.books.values()) {
+    const entries = book.items;
     for (const [index, item] of entries.entries()) {
-      const sources = item.source_ids.map(id => model.originalMap.get(id));
+      const group = model.groupMap.get(item.mergedId);
       assert.equal(item.number, index + 1);
-      assert.ok(sources.every(source => source.chapter === item.chapter && source.title === item.title));
-      assert.deepEqual(verseSet(item.references), verseSet(sources));
+      assert.equal(item.title, group.title);
+      assert.equal(item.references.length, 1);
+      assert.deepEqual(item.references[0], group.references.find(ref => [group.id, ref.book, ref.chapter, ref.start, ref.end].join(':') === item.referenceKey));
       assert.ok(item.references.every(ref => new URL(ref.url).hash === '#verse-' + ref.start));
       const previous = entries[index - 1];
-      assert.ok(!previous || previous.chapter !== item.chapter || previous.mergedId !== item.mergedId);
-      for (const id of item.source_ids) assert.equal(model.sourceToIndividual.get(id), item.id);
+      assert.ok(!previous || previous.chapter < item.chapter || (previous.chapter === item.chapter && previous.references[0].start <= item.references[0].start));
     }
+  }
+  assert.deepEqual(verseSet(model.individuals.flatMap(item => item.references)), verseSet(model.originals));
+  for (const source of model.originals) {
+    const target = model.individualMap.get(model.sourceToIndividual.get(source.id));
+    assert.ok(target);
+    assert.equal(target.book, source.book);
+    assert.equal(target.mergedId, model.originalToMerged.get(source.id));
   }
   const matej = model.individuals.filter(item => item.mergedId === 'E-411' && item.book === 'MT');
   assert.equal(matej.length, 1);
@@ -158,9 +168,45 @@ test('distant entries and gaps between references are retained', () => {
     { id: 'E-001', number: 1, title: 'A', source_ids: ['MT-1', 'MT-2', 'MT-4'], references: [items[0], items[1], items[3]].map(ref) },
     { id: 'E-002', number: 2, title: 'B', source_ids: ['MT-3'], references: [ref(items[2])] }
   ] }] });
-  assert.deepEqual(fixture.individuals.map(item => item.title), ['A', 'B', 'A']);
-  assert.deepEqual(fixture.individuals[0].references.map(r => [r.start, r.end]), [[1, 1], [3, 3]]);
+  assert.deepEqual(fixture.individuals.map(item => item.title), ['A', 'A', 'B', 'A']);
+  assert.deepEqual(fixture.individuals.slice(0,2).map(item => [item.references[0].start, item.references[0].end]), [[1, 1], [3, 3]]);
   assert.equal(filterModel(fixture, { ...state, query: 'Mt 1,2' }).individual.length, 0);
+});
+
+test('all ten formerly unmatched references in the six affected sections are retained', () => {
+  const expected = [
+    [35, 'MK', 1, 7, 8], [397, 'LK', 21, 8, 11], [459, 'MK', 14, 26, 26], [482, 'IV', 19, 18, 18],
+    [483, 'MT', 27, 37, 37], [483, 'MK', 15, 26, 26], [483, 'LK', 23, 38, 38],
+    [484, 'MT', 27, 35, 35], [484, 'MK', 15, 24, 24], [484, 'LK', 23, 34, 34]
+  ];
+  for (const [number, book, chapter, start, end] of expected) {
+    const group = model.groups.find(group => group.number === number);
+    const matches = model.individuals.filter(item => item.mergedId === group.id && item.book === book && item.references[0].chapter === chapter && item.references[0].start === start && item.references[0].end === end);
+    assert.equal(matches.length, 1);
+    assert.equal(matches[0].title, group.title);
+  }
+  assert.deepEqual([...model.books.values()].map(book => book.items.length), [234, 141, 246, 184]);
+});
+
+test('individual ranges follow the canonical topic instead of their broader legacy source ranges', () => {
+  for (const [number, book, start, end] of [[396, 'LK', 7, 7], [424, 'MK', 27, 31], [480, 'IV', 16, 17]]) {
+    const group = model.groups.find(group => group.number === number);
+    const entry = model.individuals.find(item => item.mergedId === group.id && item.book === book);
+    assert.deepEqual([entry.references[0].start, entry.references[0].end], [start, end]);
+  }
+});
+
+test('renaming a section also updates entries that previously existed only as supplemental references', () => {
+  const renamed = structuredClone(data);
+  const group = renamed.stages.flatMap(stage => stage.groups).find(group => group.number === 35);
+  group.title = 'NoviZajednickiNaslovProvjera';
+  const next = makeModel(renamed);
+  const found = filterModel(next, { ...state, query: group.title });
+  assert.equal(found.merged.length, 1);
+  assert.deepEqual(new Set(found.individual.map(item => item.book)), new Set(['MT', 'MK', 'LK']));
+  assert.ok(found.individual.every(item => item.title === group.title));
+  const mark = found.individual.find(item => item.book === 'MK');
+  assert.equal(next.individualMap.get(mark.id), mark);
 });
 
 test('rendered routes contain no unresolved Liquid or broken local asset links', async () => {

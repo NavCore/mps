@@ -1,5 +1,5 @@
-import data from './evandelja-data.js?v=20261207-5';
-import { makeModel, filterModel, initialState, escapeHtml as esc } from './evandelja-core.js?v=20261207-5';
+import data from './evandelja-data.js?v=20261207-6';
+import { makeModel, filterModel, initialState, escapeHtml as esc } from './evandelja-core.js?v=20261207-6';
 
 try { startReader(); } catch (error) { document.getElementById('reader-loading').hidden = true; document.getElementById('reader-failure').hidden = false; console.error('Pregled Evanđelja nije dostupan.', error); }
 
@@ -21,10 +21,10 @@ function startReader() {
 
   const refHtml = ref => `<a class="ref" href="${esc(ref.url || ref.source_url)}" target="_blank" rel="noopener noreferrer">${esc(ref.label || ref.reference)}<span class="external" aria-hidden="true">↗</span></a>`;
   function mergedCard(group) {
-    return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div><div class="entry-heading"><h3>${esc(group.title)}</h3><a class="permalink" href="#${group.id}" aria-label="Poveznica na cjelinu ${group.number}">#</a></div><div class="entry-refs">${group.references.map(refHtml).join('')}</div></div></article>`;
+    return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div><div class="entry-heading"><h3>${esc(group.title)}</h3></div><div class="entry-refs">${group.references.map(refHtml).join('')}</div></div></article>`;
   }
   function originalCard(item) {
-    return `<article class="entry" id="${item.id}" data-entry="${item.id}"><span class="entry-number">${item.number}.</span><div><div class="entry-heading"><h3>${esc(item.title)}</h3><a class="permalink" href="#${item.id}" aria-label="Poveznica na stavku ${item.number}, ${esc(item.bookName)}">#</a></div><div class="entry-refs">${item.references.map(refHtml).join('')}</div></div></article>`;
+    return `<article class="entry" id="${item.id}" data-entry="${item.id}"><span class="entry-number">${item.number}.</span><div><div class="entry-heading"><h3>${esc(item.title)}</h3></div><div class="entry-refs">${item.references.map(refHtml).join('')}</div></div></article>`;
   }
   panels.merged.innerHTML = data.stages.map(stage => `<section class="reading-stage" data-stage="${stage.id}" id="odjeljak-${stage.id}"><header class="stage-head"><div><span class="stage-no">POGLAVLJE PREGLEDA ${String(stage.id).padStart(2, '0')}</span><h2>${esc(stage.title)}</h2></div><span class="stage-count">${stage.groups.length} cjelina</span></header>${stage.groups.map(group => mergedCard(model.groupMap.get(group.id))).join('')}</section>`).join('');
   panels.individual.innerHTML = [...model.books.values()].map(book => `<section class="individual-book" data-book="${book.code}"><header class="book-heading"><span class="eyebrow">Zasebni pregled</span><h2>Evanđelje po ${{ MT: 'Mateju', MK: 'Marku', LK: 'Luki', IV: 'Ivanu' }[book.code]}</h2><p>${book.chapters} poglavlja · ${countLabel(book.items.length, 'stavka', 'stavke', 'stavki')} · redoslijed izvornoga teksta</p></header>${Array.from({ length: book.chapters }, (_, index) => { const chapter = index + 1; return `<section class="individual-chapter" data-book-chapter="${chapter}"><h3 class="chapter-heading">${chapter}. poglavlje</h3>${book.items.filter(item => item.chapter === chapter).map(item => originalCard(item)).join('')}</section>`; }).join('')}</section>`).join('');
@@ -82,7 +82,7 @@ function startReader() {
   function setView(view) { state.view = view; chapterOptions(); renderFilters(); }
   function reset() { state.query = ''; state.book = ''; state.stage = ''; state.chapter = ''; search.value = ''; bookSelect.value = ''; chapterOptions(); renderFilters(); }
   function goTo(id, scroll = true) {
-    const group = model.groupMap.get(id), original = model.originalMap.get(id);
+    const group = model.groupMap.get(id), original = model.originalMap.get(id) || model.individualMap.get(id);
     if (!group && !original) return;
     state.query = ''; state.stage = ''; state.chapter = ''; search.value = '';
     if (original) { state.view = 'individual'; state.book = original.book; }
@@ -111,7 +111,7 @@ function startReader() {
   const sourceNotes = document.getElementById('source-notes-content');
   const ksSourceUrl = 'https://biblija.ks.hr/';
   const ksSourceLink = '<a class="source-link" href="https://biblija.ks.hr/" target="_blank" rel="noopener noreferrer">Kršćanska sadašnjost</a>';
-  sourceNotes.innerHTML = data.sourceNotes.map(note => `<p>${esc(note).replace(ksSourceUrl, ksSourceLink)}</p>`).join('') + `<p><strong>Provjera obuhvata:</strong> svih 871 izvornih stavki uključeno je točno jednom u 515 cjelina. Obuhvaćeno je 89 poglavlja i 3.771 zatečena oznaka retka; nijedna nije ostala nepokrivena.</p>`;
+  sourceNotes.innerHTML = data.sourceNotes.map(note => `<p>${esc(note).replace(ksSourceUrl, ksSourceLink)}</p>`).join('') + `<p><strong>Obuhvat pregleda:</strong> ${model.groups.length} objedinjenih cjelina i ${model.individuals.length} stavki po Evanđeljima, kroz ${[...model.books.values()].reduce((sum, book) => sum + book.chapters, 0)} poglavlja.</p><p>Svaka referenca u objedinjenom pregledu ima pripadajuću stavku s istim naslovom i referencom u pregledu odgovarajućeg Evanđelja.</p>`;
   document.querySelectorAll('[data-individual-total]').forEach(node => { node.textContent = model.individuals.length; });
   search.value = state.query; bookSelect.value = state.book; chapterOptions(); renderFilters();
   reader.hidden = false; document.getElementById('reader-loading').hidden = true;

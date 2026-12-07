@@ -42,28 +42,30 @@ export function makeModel(data) {
   }));
   if (originalToMerged.size !== originals.length) throw new Error('Incomplete source mapping');
   const sourceToIndividual = new Map();
+  const referenceKeys = new Set();
+  const entries = groups.flatMap(group => group.references.map(reference => {
+    const referenceKey = [group.id, reference.book, reference.chapter, reference.start, reference.end].join(':');
+    if (referenceKeys.has(referenceKey)) throw new Error('Duplicate visible reference: ' + referenceKey);
+    referenceKeys.add(referenceKey);
+    const sources = group.sources.filter(source => source.book === reference.book && source.chapter === reference.chapter && source.start <= reference.end && source.end >= reference.start);
+    const id = sources.find(source => !sourceToIndividual.has(source.id))?.id || `${reference.book}-${group.id}-${reference.chapter}-${reference.start}`;
+    for (const source of sources) if (!sourceToIndividual.has(source.id)) sourceToIndividual.set(source.id, id);
+    return { id, referenceKey, book: reference.book, bookName: data.books.find(book => book.code === reference.book).name, chapter: reference.chapter, title: group.title, mergedId: group.id, mergedNumber: group.number, source_ids: sources.map(source => source.id), references: [reference] };
+  }));
+  if (sourceToIndividual.size !== originals.length) throw new Error('Missing legacy source links');
   const books = new Map(data.books.map(book => {
-    const items = [];
-    for (const sourceItem of book.items) {
-      const source = originalMap.get(sourceItem.id);
-      const mergedId = originalToMerged.get(source.id);
-      let item = items.at(-1);
-      // Keep each Gospel's order and chapter boundaries; merge only consecutive items.
-      if (!item || item.mergedId !== mergedId || item.chapter !== source.chapter) {
-        item = { id: source.id, number: items.length + 1, book: book.code, bookName: book.name, chapter: source.chapter, title: source.title, mergedId, source_ids: [] };
-        items.push(item);
-      }
-      item.source_ids.push(source.id);
-      sourceToIndividual.set(source.id, item.id);
-    }
-    for (const item of items) {
-      item.references = mergeReferences(item.source_ids.map(id => originalMap.get(id)));
+    // Both views use the same visible references, including formerly supplemental ones.
+    const items = entries.filter(item => item.book === book.code).sort((a, b) => a.chapter - b.chapter || a.references[0].start - b.references[0].start || a.mergedNumber - b.mergedNumber || a.references[0].end - b.references[0].end);
+    for (const [index, item] of items.entries()) {
+      item.number = index + 1;
       item.searchIndex = indexText([item.title, item.mergedId, ...item.references.map(ref => ref.label), ...item.source_ids]);
     }
     return [book.code, { ...book, items }];
   }));
   const individuals = [...books.values()].flatMap(book => book.items);
-  return { books, originals, originalMap, originalToMerged, groups, groupMap: new Map(groups.map(group => [group.id, group])), stages: data.stages, individuals, sourceToIndividual };
+  const individualMap = new Map(individuals.map(item => [item.id, item]));
+  if (individualMap.size !== individuals.length) throw new Error('Duplicate individual entry ID');
+  return { books, originals, originalMap, originalToMerged, groups, groupMap: new Map(groups.map(group => [group.id, group])), stages: data.stages, individuals, individualMap, sourceToIndividual };
 }
 export function filterModel(model, state) {
   const terms = queryTokens(state.query);

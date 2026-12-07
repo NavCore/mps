@@ -15,13 +15,17 @@ Stare poveznice početne stranice `/#autori`, `/#izvor` i `/#kontakt` vode na pr
 
 ## Evanđelja i podaci
 
-Sačuvano je svih **871 izvornih stavki**, **515 objedinjenih cjelina** i **25 poglavlja pregleda** iz prethodno pripremljenih materijala. Svaka izvorna stavka ima jedno glavno odredište u objedinjenom pregledu. Reference i dopunske reference ostaju sačuvane. Objedinjeni pregled glavni je izvor naslova. U zasebnim pregledima prikazuje se 795 stavki (Matej 232, Marko 137, Luka 243, Ivan 183). Uzastopne izvorne stavke iste objedinjene cjeline unutar poglavlja prikazuju se kao jedna stavka. Svih 871 izvornih stavki ostaje sačuvano u podacima i povezano s prikazanim stavkama. Promjena jednoga od 515 naslova automatski se prikazuje u svim pripadajućim zasebnim stavkama i u pretrazi. Sažeci nisu cjelovit biblijski prijevod; reference otvaraju mrežnu Bibliju Kršćanske sadašnjosti.
+Objedinjeni pregled sadrži **515 cjelina i 805 referenci**. Zasebni pregledi sadrže **805 stavki**: Matej 234, Marko 141, Luka 246 i Ivan 184. Svaka vidljiva referenca ima točno jednu pripadajuću stavku u odgovarajućem Evanđelju, s istim naslovom, rasponom redaka i poveznicom na Bibliju KS.
 
-Pretraga prihvaća tekst s dijakritičkim znakovima i bez njih te reference poput `Mt 5,9`, `Mt5:9`, `Iv 2` i `Lk 5,1–11`. Referenca retka pronalazi i stavku čiji širi raspon sadrži taj redak. Više riječi traži se zajedno. Pretraga obuhvaća naslove i reference; potpuni tekst Biblije čita se na izvorniku.
+Oba prikaza nastaju iz istog popisa naslova i referenci. Naslov se uređuje samo jednom, u objedinjenoj cjelini, i automatski se prenosi u zasebne preglede i pretragu. Dopunske reference ranijih verzija sjedinjene su s glavnim popisom; nisu uklonjene. Zasebni pregledi slijede poglavlja i redoslijed redaka pojedinoga Evanđelja. Nepovezani rasponi ostaju odvojeni.
 
-Odabir Evanđelja postoji samo u zasebnom prikazu, lijevo od odabira poglavlja. Početni odabir je Sva Evanđelja; poglavlja su tada zaključana. Odabirom pojedinoga Evanđelja poglavlja se otključavaju. Poglavlje pregleda i poglavlje pojedinog Evanđelja pamte se zasebno pri prebacivanju tabova. Gumb za poništavanje vraća sve filtre. Ispis / PDF obuhvaća aktivni filtrirani pregled. Veličina teksta je 12 pt, a referenci i brojeva najmanje 11 pt.
+Izvornih 871 stavki i prethodna provjera obuhvata zadržani su u podacima radi starih poveznica i kontrole. Taj povijesni broj nije broj prikazanih stavki i ne prikazuje se korisnicima. Obuhvat redaka uspoređuje se prije i nakon promjene; nije uklonjen nijedan obuhvaćeni redak. Sažeci nisu cjelovit biblijski prijevod; potpuni tekst čita se na povezanom izvorniku.
 
-Svaka cjelina ima poveznicu `#`, a pretraga i filtri zapisuju se u adresu radi dijeljenja. Ispod naslova prikazuju se reference koje otvaraju Bibliju KS. Dopunske reference uključene su u taj isti red, uz spajanje preklapajućih i susjednih raspona bez ponavljanja. Paneli s pojedinostima uklonjeni su.
+Pretraga prihvaća hrvatske znakove i tekst bez njih te reference poput `Mt 5,9`, `Mt5:9`, `Iv 2` i `Lk 5,1-11`. Može se tražiti i oznaka objedinjene cjeline, primjerice `E-397`, u oba prikaza.
+
+Odabir Evanđelja postoji samo u zasebnom prikazu. Početni odabir je Sva Evanđelja; poglavlja su tada zaključana. Odabirom Evanđelja poglavlja se otključavaju. Zajednička pretraga ostaje aktivna pri prebacivanju tabova, a odabrana poglavlja pamte se zasebno. Ispis / PDF obuhvaća trenutačno vidljivi pregled. Tekst se ispisuje veličinom 12 pt, a reference i brojevi najmanje 11 pt.
+
+Cjeline i stavke zadržavaju stabilne ID oznake za izravno otvaranje; vidljivi gumbi sa znakom `#` nisu prikazani. Paneli s ponovljenim naslovima i referencama nisu prikazani. U prozoru „Kako čitati ovaj pregled Evanđelja” i odjeljku „Izvor i obuhvat pregleda” objašnjeni su prikaz i aktualni brojevi.
 
 ## Datoteke za uređivanje
 
@@ -39,7 +43,7 @@ Svaka cjelina ima poveznicu `#`, a pretraga i filtri zapisuju se u adresu radi d
 | `assets/js/evandelja-core.js` | Pretraga, filtri i kontrola povezivanja |
 | `assets/js/evandelja.js` | Prikaz i interakcije čitača |
 
-Za promjenu naslova uređuje se samo `stages[].groups[].title` u `assets/js/evandelja-data.js`. Naslovi se ne spremaju zasebno u `books[].items[]`; čitač ih preuzima preko postojećih `source_ids`. Uzastopne stavke iste cjeline i poglavlja prikazuju se zajedno, a udaljeni odlomci ostaju na svojim mjestima. Sve reference i izvorne ID oznake ostaju sačuvane. Prikazane stavke imaju redne brojeve unutar svojega Evanđelja; stare poveznice na izvorne ID oznake otvaraju pripadajuću spojenu stavku. Kod uređivanja zadrži stabilne ID oznake i pripadnost svake izvorne stavke jednoj objedinjenoj cjelini.
+Za naslove i reference uređuju se samo `stages[].groups[].title` i `stages[].groups[].references` u `assets/js/evandelja-data.js`. Čitač iz njih izrađuje oba prikaza. Izvorne stavke u `books[].items[]` čuvaju stare ID oznake i reference; nemoj ih brisati. Novi prikaz čuva postojeće poveznice gdje god je moguće, a stare ID oznake vode na pripadajuću stavku.
 
 ## Lokalni pregled i provjera
 
@@ -55,7 +59,7 @@ Zatim otvori **http://127.0.0.1:4173/**. Nije potreban `npm install`. Pregled za
 node --test tests/*.test.js
 ```
 
-Dvanaest provjera obuhvaća usklađenost naslova i prijenos promjene naslova u povezane stavke i pretragu, potpunost i jedinstvenost povezivanja, filtre, pretragu, referentne raspone, interne poveznice i resurse stranica. Ručno su provjereni navigacija, galerija, prozori, prebacivanje tabova i mobilni raspored pri širini 390 px.
+Petnaest provjera obuhvaća usklađenost naslova i prijenos promjene naslova u povezane stavke i pretragu, potpunost i jedinstvenost povezivanja, filtre, pretragu, referentne raspone, interne poveznice i resurse stranica. Ručno su provjereni navigacija, galerija, prozori, prebacivanje tabova i mobilni raspored pri širini 390 px.
 
 Nemoj otvarati glavni `index.html` dvoklikom: predloške mora obraditi Jekyll ili priloženi razvojni pregled.
 
