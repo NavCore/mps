@@ -12,9 +12,19 @@ function queryTokens(query) {
     return token;
   });
 }
+function mergeReferences(references) {
+  const codes = ['MT', 'MK', 'LK', 'IV'];
+  const abbreviations = { MT: 'Mt', MK: 'Mk', LK: 'Lk', IV: 'Iv' };
+  const merged = [];
+  for (const reference of [...references].sort((a, b) => codes.indexOf(a.book) - codes.indexOf(b.book) || a.chapter - b.chapter || a.start - b.start)) {
+    const last = merged.at(-1);
+    if (last && last.book === reference.book && last.chapter === reference.chapter && reference.start <= last.end + 1) last.end = Math.max(last.end, reference.end);
+    else merged.push({ book: reference.book, chapter: reference.chapter, start: reference.start, end: reference.end, url: reference.url || reference.source_url });
+  }
+  return merged.map(reference => ({ ...reference, label: `${abbreviations[reference.book]} ${reference.chapter},${reference.start}${reference.end === reference.start ? '' : '–' + reference.end}` }));
+}
 export function makeModel(data) {
-  const books = new Map(data.books.map(book => [book.code, book]));
-  const originals = data.books.flatMap(book => book.items.map(item => ({ ...item, book: book.code, bookName: book.name, searchIndex: indexText([item.title, item.reference, item.id]) })));
+  const originals = data.books.flatMap(book => book.items.map(item => ({ ...item, book: book.code, bookName: book.name })));
   const originalMap = new Map(originals.map(item => [item.id, item]));
   const originalToMerged = new Map();
   const groups = data.stages.flatMap(stage => stage.groups.map(group => {
@@ -22,12 +32,38 @@ export function makeModel(data) {
       const source = originalMap.get(id);
       if (!source || originalToMerged.has(id)) throw new Error('Invalid source mapping: ' + id);
       originalToMerged.set(id, group.id);
+      // The merged outline owns the title in both views and their search results.
+      source.title = group.title;
+      source.searchIndex = indexText([source.title, source.reference, source.id]);
       return source;
     });
-    return { ...group, stage: String(stage.id), sources, bookCodes: new Set(group.references.map(ref => ref.book)), searchIndex: indexText([group.title, group.id, ...group.references.map(ref => ref.label), ...sources.flatMap(source => [source.title, source.reference])]) };
+    const references = mergeReferences([...group.references, ...(group.supplemental_references || [])]);
+    return { ...group, references, stage: String(stage.id), sources, bookCodes: new Set(references.map(ref => ref.book)), searchIndex: indexText([group.title, group.id, ...references.map(ref => ref.label), ...sources.flatMap(source => [source.title, source.reference])]) };
   }));
   if (originalToMerged.size !== originals.length) throw new Error('Incomplete source mapping');
-  return { books, originals, originalMap, originalToMerged, groups, groupMap: new Map(groups.map(group => [group.id, group])), stages: data.stages };
+  const sourceToIndividual = new Map();
+  const books = new Map(data.books.map(book => {
+    const items = [];
+    for (const sourceItem of book.items) {
+      const source = originalMap.get(sourceItem.id);
+      const mergedId = originalToMerged.get(source.id);
+      let item = items.at(-1);
+      // Keep each Gospel's order and chapter boundaries; merge only consecutive items.
+      if (!item || item.mergedId !== mergedId || item.chapter !== source.chapter) {
+        item = { id: source.id, number: items.length + 1, book: book.code, bookName: book.name, chapter: source.chapter, title: source.title, mergedId, source_ids: [] };
+        items.push(item);
+      }
+      item.source_ids.push(source.id);
+      sourceToIndividual.set(source.id, item.id);
+    }
+    for (const item of items) {
+      item.references = mergeReferences(item.source_ids.map(id => originalMap.get(id)));
+      item.searchIndex = indexText([item.title, item.mergedId, ...item.references.map(ref => ref.label), ...item.source_ids]);
+    }
+    return [book.code, { ...book, items }];
+  }));
+  const individuals = [...books.values()].flatMap(book => book.items);
+  return { books, originals, originalMap, originalToMerged, groups, groupMap: new Map(groups.map(group => [group.id, group])), stages: data.stages, individuals, sourceToIndividual };
 }
 export function filterModel(model, state) {
   const terms = queryTokens(state.query);
@@ -38,7 +74,7 @@ export function filterModel(model, state) {
   const referenceMatches = ref => ref.book === bookCodes[reference[1]] && ref.chapter === Number(reference[2]) && (!reference[3] || (ref.start <= Number(reference[4] || reference[3]) && ref.end >= Number(reference[3])));
   const matches = item => reference ? (item.references || [item]).some(referenceMatches) : terms.every(term => item.searchIndex.includes(term));
   const merged = model.groups.filter(group => (!state.stage || group.stage === state.stage) && matches(group));
-  const individual = model.originals.filter(item => (!state.book || item.book === state.book) && (!state.book || !state.chapter || item.chapter === Number(state.chapter)) && matches(item));
+  const individual = model.individuals.filter(item => (!state.book || item.book === state.book) && (!state.book || !state.chapter || item.chapter === Number(state.chapter)) && matches(item));
   return { merged, individual };
 }
 export function initialState(model, params) {

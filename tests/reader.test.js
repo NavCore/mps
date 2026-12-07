@@ -29,10 +29,48 @@ test('invalid missing and duplicate mappings fail instead of losing content sile
   assert.throws(() => makeModel(duplicate), /Invalid/);
 });
 
+test('every individual title comes from its merged entry without changing references or order', () => {
+  const snapshot = structuredClone(data);
+  const resolved = makeModel(data);
+  const sourceItems = data.books.flatMap(book => book.items);
+  assert.deepEqual(resolved.originals.map(item => item.id), sourceItems.map(item => item.id));
+  for (const item of resolved.originals) {
+    const group = resolved.groupMap.get(resolved.originalToMerged.get(item.id));
+    const { title, searchIndex, book, bookName, ...referenceFields } = item;
+    assert.equal(title, group.title);
+    assert.deepEqual(referenceFields, sourceItems.find(source => source.id === item.id));
+  }
+  assert.deepEqual(data, snapshot);
+});
+
+test('renaming one merged entry updates every linked gospel title and search result', () => {
+  const renamed = structuredClone(data);
+  const entry = renamed.stages.flatMap(stage => stage.groups).find(group => group.number === 37);
+  const ids = entry.source_ids;
+  assert.ok(ids.length > 3);
+  entry.title = 'UskladjeniNaslovZaProvjeru';
+  for (const book of renamed.books) for (const item of book.items) {
+    if (ids.includes(item.id)) item.title = 'ZastarjeliNaslovZaProvjeru';
+  }
+  const next = makeModel(renamed);
+  const result = filterModel(next, { ...state, query: entry.title });
+  assert.deepEqual(result.merged.map(group => group.id), [entry.id]);
+  assert.deepEqual(result.individual.flatMap(item => item.source_ids).sort(), [...ids].sort());
+  assert.equal(new Set(result.individual.map(item => item.book)).size, 3);
+  assert.ok(result.individual.every(item => item.title === entry.title));
+  assert.equal(filterModel(next, { ...state, query: 'ZastarjeliNaslovZaProvjeru' }).individual.length, 0);
+  assert.equal(filterModel(next, { ...state, query: 'ZastarjeliNaslovZaProvjeru' }).merged.length, 0);
+  for (const id of ids) {
+    const { title: previousTitle, searchIndex: previousIndex, ...previous } = model.originalMap.get(id);
+    const { title: nextTitle, searchIndex: nextIndex, ...current } = next.originalMap.get(id);
+    assert.deepEqual(current, previous);
+  }
+});
+
 test('gospel selection filters individual outlines and never limits the merged outline', () => {
   for (const book of data.books) {
     const result = filterModel(model, { ...state, book: book.code });
-    assert.equal(result.individual.length, book.items.length);
+    assert.equal(result.individual.length, model.books.get(book.code).items.length);
     assert.equal(result.merged.length, 515);
   }
 });
@@ -46,7 +84,7 @@ test('search accepts Croatian accents, common noun inflections, and reference no
   assert.ok(filterModel(model, { ...state, query: 'Mt6:9' }).individual.length > 0);
   const interiorVerse = filterModel(model, { ...state, query: 'Mt 5,9' });
   assert.ok(interiorVerse.individual.length > 0);
-  assert.ok(interiorVerse.individual.every(i => i.book === 'MT' && i.chapter === 5 && i.start <= 9 && i.end >= 9));
+  assert.ok(interiorVerse.individual.every(i => i.references.some(r => r.book === 'MT' && r.chapter === 5 && r.start <= 9 && r.end >= 9)));
   assert.ok(interiorVerse.merged.every(g => g.references.some(r => r.book === 'MT' && r.chapter === 5 && r.start <= 9 && r.end >= 9)));
   assert.equal(filterModel(model, { ...state, query: 'nepostojecarijec123' }).merged.length, 0);
 });
@@ -58,7 +96,7 @@ test('editorial sections and source chapters have independent effects across tab
   assert.ok(result.merged.some(g => !g.bookCodes.has('IV')));
   assert.ok(result.individual.length > 0);
   assert.ok(result.individual.every(i => i.book === 'IV' && i.chapter === 2));
-  assert.equal(filterModel(model, { ...state, chapter: '2' }).individual.length, 871);
+  assert.equal(filterModel(model, { ...state, chapter: '2' }).individual.length, model.individuals.length);
   const parsed = initialState(model, new URLSearchParams('prikaz=zasebno&evandelje=MK&poglavlje=99&odjeljak=999'));
   assert.equal(parsed.chapter, ''); assert.equal(parsed.stage, ''); assert.equal(parsed.view, 'individual');
   const merged = initialState(model, new URLSearchParams('evandelje=MT&poglavlje=2'));
@@ -76,6 +114,53 @@ test('source URLs, range boundaries and labels remain valid', () => {
     assert.equal(url.hash, '#verse-' + item.start);
   }
   for (const group of model.groups) assert.ok(group.references.length > 0 && group.source_ids.length > 0);
+});
+
+const verseSet = references => new Set(references.flatMap(ref => Array.from({ length: ref.end - ref.start + 1 }, (_, i) => `${ref.book}:${ref.chapter}:${ref.start + i}`)));
+
+test('consecutive entries combine without changing Gospel order, chapter boundaries or verse coverage', () => {
+  assert.equal(model.individuals.length, 795);
+  for (const sourceBook of data.books) {
+    const entries = model.books.get(sourceBook.code).items;
+    assert.deepEqual(entries.flatMap(item => item.source_ids), sourceBook.items.map(item => item.id));
+    for (const [index, item] of entries.entries()) {
+      const sources = item.source_ids.map(id => model.originalMap.get(id));
+      assert.equal(item.number, index + 1);
+      assert.ok(sources.every(source => source.chapter === item.chapter && source.title === item.title));
+      assert.deepEqual(verseSet(item.references), verseSet(sources));
+      assert.ok(item.references.every(ref => new URL(ref.url).hash === '#verse-' + ref.start));
+      const previous = entries[index - 1];
+      assert.ok(!previous || previous.chapter !== item.chapter || previous.mergedId !== item.mergedId);
+      for (const id of item.source_ids) assert.equal(model.sourceToIndividual.get(id), item.id);
+    }
+  }
+  const matej = model.individuals.filter(item => item.mergedId === 'E-411' && item.book === 'MT');
+  assert.equal(matej.length, 1);
+  assert.deepEqual(matej[0].references.map(ref => [ref.chapter, ref.start, ref.end]), [[26, 1, 5]]);
+  assert.equal(model.sourceToIndividual.get('MT-226'), matej[0].id);
+  assert.equal(filterModel(model, { ...state, query: 'E-411' }).individual.length, 3);
+});
+
+test('visible merged references retain all primary and supplemental verses without duplication', () => {
+  for (const group of model.groups) {
+    const source = data.stages.flatMap(stage => stage.groups).find(item => item.id === group.id);
+    assert.deepEqual(verseSet(group.references), verseSet([...source.references, ...(source.supplemental_references || [])]));
+    const referenceVerseCount = group.references.reduce((sum, ref) => sum + ref.end - ref.start + 1, 0);
+    assert.equal(verseSet(group.references).size, referenceVerseCount);
+  }
+});
+
+test('distant entries and gaps between references are retained', () => {
+  const source = (number, start) => ({ id: `MT-${number}`, number, chapter: 1, start, end: start, reference: `Mt 1,${start}`, source_url: `https://biblija.ks.hr/?book=evandelje-po-mateju&chapter=1#verse-${start}` });
+  const items = [source(1, 1), source(2, 3), source(3, 4), source(4, 5)];
+  const ref = item => ({ book: 'MT', chapter: 1, start: item.start, end: item.end, label: item.reference, url: item.source_url });
+  const fixture = makeModel({ books: [{ code: 'MT', name: 'Matej', chapters: 1, items }], stages: [{ id: 1, groups: [
+    { id: 'E-001', number: 1, title: 'A', source_ids: ['MT-1', 'MT-2', 'MT-4'], references: [items[0], items[1], items[3]].map(ref) },
+    { id: 'E-002', number: 2, title: 'B', source_ids: ['MT-3'], references: [ref(items[2])] }
+  ] }] });
+  assert.deepEqual(fixture.individuals.map(item => item.title), ['A', 'B', 'A']);
+  assert.deepEqual(fixture.individuals[0].references.map(r => [r.start, r.end]), [[1, 1], [3, 3]]);
+  assert.equal(filterModel(fixture, { ...state, query: 'Mt 1,2' }).individual.length, 0);
 });
 
 test('rendered routes contain no unresolved Liquid or broken local asset links', async () => {

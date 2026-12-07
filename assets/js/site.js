@@ -1,5 +1,16 @@
 (() => {
   'use strict';
+  document.querySelectorAll('[data-current-year]').forEach(node => { node.textContent = String(new Date().getFullYear()); });
+  const backToTop = document.getElementById('back-to-top');
+  if (backToTop) {
+    const updateBackToTop = () => { backToTop.hidden = window.scrollY < 400; };
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    window.addEventListener('pageshow', updateBackToTop);
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    updateBackToTop();
+  }
   const nav = document.getElementById('main-nav');
   const menu = document.querySelector('.menu-toggle');
   const activePage = document.body.dataset.page;
