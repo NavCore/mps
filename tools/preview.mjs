@@ -3,7 +3,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { root, routes, renderPage } from './render.mjs';
 
-const mime = { '.css': 'text/css', '.js': 'text/javascript', '.html': 'text/html', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
+const mime = { '.json': 'application/json', '.css': 'text/css', '.js': 'text/javascript', '.html': 'text/html', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.xml': 'application/xml', '.txt': 'text/plain' };
 const server = http.createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -20,7 +20,7 @@ const server = http.createServer(async (req, res) => {
     const target = path.resolve(root, '.' + pathname);
     if (!target.startsWith(root) || !((await stat(target)).isFile())) throw new Error('Not a file');
     const ext = path.extname(target).toLowerCase();
-    res.writeHead(200, { 'Content-Type': (mime[ext] || 'application/octet-stream') + (/css|javascript|html|xml|plain/.test(mime[ext] || '') ? '; charset=utf-8' : ''), 'Cache-Control': 'no-store' });
+    res.writeHead(200, { 'Content-Type': (mime[ext] || 'application/octet-stream') + (/css|javascript|html|xml|plain|json/.test(mime[ext] || '') ? '; charset=utf-8' : ''), 'Cache-Control': 'no-store' });
     res.end(await readFile(target));
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });

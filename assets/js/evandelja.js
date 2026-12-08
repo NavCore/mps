@@ -1,9 +1,13 @@
-import data from './evandelja-data.js?v=20261207-6';
 import { makeModel, filterModel, initialState, escapeHtml as esc } from './evandelja-core.js?v=20261207-6';
 
-try { startReader(); } catch (error) { document.getElementById('reader-loading').hidden = true; document.getElementById('reader-failure').hidden = false; console.error('Pregled Evanđelja nije dostupan.', error); }
+try {
+  const response = await fetch(new URL('../data/evandelja.json', import.meta.url), { cache: 'no-cache' });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  startReader(data);
+} catch (error) { document.getElementById('reader-loading').hidden = true; document.getElementById('reader-failure').hidden = false; console.error('Pregled Evanđelja nije dostupan.', error); }
 
-function startReader() {
+function startReader(data) {
   const model = makeModel(data);
   const state = initialState(model, new URLSearchParams(location.search));
   const reader = document.getElementById('reader');

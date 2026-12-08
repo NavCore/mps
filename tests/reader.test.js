@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import path from 'node:path';
-import data from '../assets/js/evandelja-data.js';
+const data = JSON.parse(await readFile(new URL('../assets/data/evandelja.json', import.meta.url), 'utf8'));
 import { makeModel, filterModel, initialState, normalize } from '../assets/js/evandelja-core.js';
 import { renderPage, root, routes } from '../tools/render.mjs';
 

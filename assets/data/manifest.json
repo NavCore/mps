@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "datasets": {
+    "evandelja": {
+      "version": "1.5",
+      "schemaVersion": 1,
+      "url": "evandelja.json"
+    }
+  }
+}
