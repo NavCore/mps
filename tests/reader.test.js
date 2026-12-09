@@ -68,14 +68,17 @@ test('same heading for distinct healings remains separate', () => {
   assert.deepEqual(groups.map(g => [...g.bookCodes]).sort((a,b) => a.length-b.length),[['IV'],['MT','MK','LK']]);
 });
 
-test('30 original major sections produce 28 filters without duplicate cards in the single event order', () => {
+test('30 original major sections retain 28 distinct headings and separate shared memberships', () => {
   assert.equal(model.stages.length,28);
   assert.equal(model.stages.reduce((n,s) => n+s.source_sections.length,0),30);
   assert.equal(new Set(model.stages.map(s => s.title)).size,28);
   for (const stage of model.stages) {
     const groups = filterModel(model,{...state,stage:stage.id}).merged;
     assert.equal(groups.length,new Set(groups.map(g => g.id)).size);
-    assert.deepEqual(new Set(groups.map(g => g.id)),new Set(stage.group_ids));
+    assert.deepEqual(new Set(groups.map(g => g.id)),new Set(stage.unified_group_ids));
+    const sectionIds = new Set(stage.source_sections.map(section => section.id));
+    const originalGroups = model.groups.filter(group => group.sources.some(source => sectionIds.has(source.ks_section_id)));
+    assert.deepEqual(new Set(originalGroups.map(group => group.id)),new Set(stage.group_ids));
   }
   assert.equal(model.stages.find(s => s.title==='PROSLOV').group_ids.length,1);
 });
@@ -164,7 +167,8 @@ test('Croatian search and interior verse search work in the event list', () => {
 test('independent filters and legacy URL parameters validate all input', () => {
   const selected = initialState(model,new URLSearchParams('redoslijed=MT&odjeljak='+[...baptism.stageIds][0]));
   assert.equal(selected.order,undefined);
-  assert.ok(baptism.stageIds.has(selected.stage));
+  assert.ok(filterModel(model,selected).merged.includes(baptism));
+  assert.equal(selected.categories.length,1);
   assert.equal(initialState(model,new URLSearchParams('redoslijed=LK')).order,undefined);
   assert.equal(initialState(model,new URLSearchParams('prikaz=zasebno&evandelje=MK&poglavlje=99')).chapter,'');
   assert.equal(filterModel(model,{...state,book:'IV',chapter:'2'}).merged.length,276);

@@ -1,4 +1,4 @@
-import { makeModel, filterModel, initialState, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-events1';
+import { makeModel, filterModel, initialState, stateParams, toggleCategory, renderMainTitle, gospelNames, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-groups1';
 
 try {
   const response = await fetch(new URL('../data/evandelja.json', import.meta.url), { cache: 'no-cache' });
@@ -16,11 +16,14 @@ function startReader(data) {
   const bookField = document.getElementById('gospel-field');
   const chapterSelect = document.getElementById('chapter-select');
   const chapterLabel = document.getElementById('chapter-label');
+  const individualFilters = document.getElementById('individual-filters');
+  const mainFilters = document.getElementById('main-filters');
+  const stageChips = document.getElementById('stage-chips');
   const status = document.getElementById('reading-status');
   const panels = { merged: document.getElementById('panel-merged'), individual: document.getElementById('panel-individual') };
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const mergedNodes = new Map(), individualNodes = new Map();
-  let results, searchTimer;
+  let results, searchTimer, headingKey;
   const countLabel = (count, singular, few, many) => `${count} ${count % 10 === 1 && count % 100 !== 11 ? singular : [2,3,4].includes(count % 10) && ![12,13,14].includes(count % 100) ? few : many}`;
 
   const refHtml = renderReference;
@@ -30,50 +33,56 @@ function startReader(data) {
   function originalCard(item) {
     return `<article class="entry" id="${item.id}" data-entry="${item.id}"><span class="entry-number">${item.number}.</span><div><div class="entry-heading"><h3>${esc(item.title)}</h3></div><div class="entry-refs">${item.references.map(refHtml).join('')}</div></div></article>`;
   }
-  panels.merged.innerHTML = `<section class="reading-stage" data-merged-list><header class="stage-head"><div><span class="stage-no" id="merged-context">SVA POGLAVLJA</span><h2 id="merged-heading">Objedinjeni pregled</h2></div><span class="stage-count">${model.groups.length} cjelina</span></header>${model.groups.map(mergedCard).join('')}</section>`;
-  panels.individual.innerHTML = [...model.books.values()].map(book => `<section class="individual-book" data-book="${book.code}"><header class="book-heading"><span class="eyebrow">Zasebni pregled</span><h2>Evanđelje po ${{ MT: 'Mateju', MK: 'Marku', LK: 'Luki', IV: 'Ivanu' }[book.code]}</h2><p>${book.chapters} poglavlja · ${countLabel(book.items.length, 'stavka', 'stavke', 'stavki')} · redoslijed izvornoga teksta</p></header>${Array.from({ length: book.chapters }, (_, index) => { const chapter = index + 1; return `<section class="individual-chapter" data-book-chapter="${chapter}"><h3 class="chapter-heading">${chapter}. poglavlje</h3>${book.items.filter(item => item.chapter === chapter).map(item => originalCard(item)).join('')}</section>`; }).join('')}</section>`).join('');
+  function originalChapter(book, chapter) {
+    const sections = new Map();
+    for (const item of book.items.filter(item => item.chapter === chapter)) {
+      if (!sections.has(item.sectionId)) sections.set(item.sectionId, []);
+      sections.get(item.sectionId).push(item);
+    }
+    return `<section class="individual-chapter" data-book-chapter="${chapter}"><h3 class="chapter-heading">${chapter}. poglavlje</h3>${[...sections].map(([id, items]) => `<section class="individual-major" data-source-section="${esc(id)}"><h4 class="individual-major-title">${esc(model.sectionMap.get(id)?.title || '')}</h4>${items.map(originalCard).join('')}</section>`).join('')}</section>`;
+  }
+  panels.merged.innerHTML = `<section class="reading-stage" data-merged-list><header class="stage-head"><div><span class="stage-no" id="merged-context">SVA POGLAVLJA</span><h2 id="merged-heading">Objedinjeni pregled</h2></div><span class="stage-count">${model.groups.length} cjelina</span></header><div class="main-source-titles" id="merged-main-titles" aria-label="Izvorni glavni naslovi odabranih grupa" hidden></div>${model.groups.map(mergedCard).join('')}</section>`;
+  panels.individual.innerHTML = [...model.books.values()].map(book => `<section class="individual-book" data-book="${book.code}"><header class="book-heading"><span class="eyebrow">Zasebni pregled</span><h2>Evanđelje po ${{ MT: 'Mateju', MK: 'Marku', LK: 'Luki', IV: 'Ivanu' }[book.code]}</h2><p>${book.chapters} poglavlja · ${countLabel(book.items.length, 'stavka', 'stavke', 'stavki')} · redoslijed izvornoga teksta</p></header>${Array.from({ length: book.chapters }, (_, index) => originalChapter(book,index+1)).join('')}</section>`).join('');
   panels.merged.querySelectorAll('[data-entry]').forEach(node => mergedNodes.set(node.id, node));
   panels.individual.querySelectorAll('[data-entry]').forEach(node => individualNodes.set(node.id, node));
-
+  stageChips.innerHTML = '<button type="button" class="stage-chip" data-category="" aria-pressed="true">SVE</button>' + model.categories.map(category => `<button type="button" class="stage-chip" data-category="${esc(category.id)}" aria-pressed="false">${esc(category.title)}</button>`).join('');
+  const stageButtons = [...stageChips.querySelectorAll('[data-category]')];
+  const mainTitles = document.getElementById('merged-main-titles');
 
   function chapterOptions() {
     bookField.hidden = state.view !== 'individual';
+    individualFilters.hidden = state.view !== 'individual';
+    mainFilters.hidden = state.view !== 'merged';
     bookSelect.value = state.book;
-    if (state.view === 'merged') {
-      chapterLabel.textContent = 'Glavni naslov'; chapterSelect.disabled = false;
-      chapterSelect.innerHTML = '<option value="">Sve</option>' + model.stages.map(stage => `<option value="${esc(stage.id)}">${esc(stage.title)}</option>`).join('');
-      chapterSelect.value = state.stage;
-    } else {
-      chapterLabel.textContent = 'Poglavlje Evanđelja';
-      const book = model.books.get(state.book); chapterSelect.disabled = !book;
-      chapterSelect.innerHTML = book ? '<option value="">Sva poglavlja</option>' + Array.from({ length: book.chapters }, (_, i) => `<option value="${i + 1}">${i + 1}. poglavlje</option>`).join('') : '<option value="">Najprije odaberi Evanđelje</option>';
-      chapterSelect.value = book ? state.chapter : '';
-    }
+    chapterLabel.textContent = 'Poglavlje Evanđelja';
+    const book = model.books.get(state.book); chapterSelect.disabled = !book;
+    chapterSelect.innerHTML = book ? '<option value="">Sva poglavlja</option>' + Array.from({ length: book.chapters }, (_, i) => `<option value="${i + 1}">${i + 1}. poglavlje</option>`).join('') : '<option value="">Najprije odaberi Evanđelje</option>';
+    chapterSelect.value = book ? state.chapter : '';
   }
   function updateUrl() {
-    const params = new URLSearchParams();
-    if (state.view === 'individual') {
-      params.set('prikaz', 'zasebno');
-      if (state.book) params.set('evandelje', state.book);
-      if (state.chapter && state.book) params.set('poglavlje', state.chapter);
-    } else {
-      if (state.stage) params.set('odjeljak', state.stage);
-    }
-    if (state.query.trim()) params.set('q', state.query.trim());
-    const query = params.toString();
+    const query = stateParams(state).toString();
     history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
   }
   function renderFilters(writeUrl = true) {
     hideReferenceTooltip();
+    hideHeadingTooltip();
     results = filterModel(model, state);
     const mergedSet = new Set(results.merged.map(group => group.id)); const originalSet = new Set(results.individual.map(item => item.id));
     for (const [id, node] of mergedNodes) node.hidden = !mergedSet.has(id);
     for (const [id, node] of individualNodes) node.hidden = !originalSet.has(id);
-    const selectedStage = model.stages.find(stage => String(stage.id) === state.stage);
-    document.getElementById('merged-heading').textContent = selectedStage?.title || 'Objedinjeni pregled';
-    document.getElementById('merged-context').textContent = selectedStage ? 'GLAVNI NASLOV' : 'SVA POGLAVLJA';
+    stageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category ? state.categories.includes(button.dataset.category) : !state.categories.length)));
+    const selected = state.categories.map(id => model.categoryMap.get(id));
+    document.getElementById('merged-heading').textContent = selected.length === 1 ? selected[0].title : 'Objedinjeni pregled';
+    document.getElementById('merged-context').textContent = selected.length ? 'ODABRANE GRUPE GLAVNIH NASLOVA' : 'SVA POGLAVLJA';
+    const nextHeadingKey = state.categories.join(',');
+    if (headingKey !== nextHeadingKey) {
+      headingKey = nextHeadingKey;
+      const ids = [...new Set(selected.flatMap(category => category.stage_ids))];
+      mainTitles.innerHTML = ids.map(id => renderMainTitle(model.stageMap.get(id))).join('<span class="main-title-separator" aria-hidden="true"> | </span>');
+    }
+    mainTitles.hidden = !selected.length;
     panels.merged.querySelector('.stage-count').textContent = countLabel(results.merged.length, 'cjelina', 'cjeline', 'cjelina');
-    panels.individual.querySelectorAll('[data-book-chapter]').forEach(section => { section.hidden = !section.querySelector('.entry:not([hidden])'); });
+    panels.individual.querySelectorAll('[data-source-section], [data-book-chapter]').forEach(section => { section.hidden = !section.querySelector('.entry:not([hidden])'); });
     panels.individual.querySelectorAll('.individual-book').forEach(section => { section.hidden = !section.querySelector('.entry:not([hidden])'); });
     panels.merged.hidden = state.view !== 'merged'; panels.individual.hidden = state.view !== 'individual';
     tabs.forEach(tab => { const selected = tab.dataset.view === state.view; tab.setAttribute('aria-selected', String(selected)); tab.tabIndex = selected ? 0 : -1; });
@@ -86,12 +95,12 @@ function startReader(data) {
     if (writeUrl) updateUrl();
   }
   function setView(view) { state.view = view; chapterOptions(); renderFilters(); }
-  function reset() { state.query = ''; state.book = ''; state.stage = ''; state.chapter = ''; search.value = ''; bookSelect.value = ''; chapterOptions(); renderFilters(); }
+  function reset() { clearTimeout(searchTimer); state.query = ''; state.book = ''; state.categories = []; state.chapter = ''; search.value = ''; bookSelect.value = ''; chapterOptions(); renderFilters(); }
   function goTo(id, scroll = true) {
     id = resolveId(model, id);
     const group = model.groupMap.get(id), original = model.originalMap.get(id) || model.individualMap.get(id);
     if (!group && !original) return;
-    state.query = ''; state.stage = ''; state.chapter = ''; search.value = '';
+    clearTimeout(searchTimer); state.query = ''; state.categories = []; state.chapter = ''; search.value = '';
     if (original) { state.view = 'individual'; state.book = original.book; }
     else state.view = 'merged';
     bookSelect.value = state.book; chapterOptions(); renderFilters(false);
@@ -109,7 +118,13 @@ function startReader(data) {
   });
   search.addEventListener('input', () => { clearTimeout(searchTimer); state.query = search.value; searchTimer = setTimeout(() => renderFilters(), 100); });
   bookSelect.addEventListener('change', () => { clearTimeout(searchTimer); state.book = bookSelect.value; state.chapter = ''; chapterOptions(); renderFilters(); });
-  chapterSelect.addEventListener('change', () => { if (state.view === 'merged') state.stage = chapterSelect.value; else state.chapter = chapterSelect.value; renderFilters(); });
+  chapterSelect.addEventListener('change', () => { state.chapter = chapterSelect.value; renderFilters(); });
+  stageChips.addEventListener('click', event => {
+    const button = event.target.closest('[data-category]');
+    if (!button || !stageChips.contains(button)) return;
+    state.categories = toggleCategory(model, state.categories, button.dataset.category);
+    renderFilters();
+  });
   document.getElementById('reset-filters').addEventListener('click', reset);
   document.querySelector('[data-reset-reader]').addEventListener('click', reset);
   document.getElementById('print-reader').addEventListener('click', () => window.print());
@@ -123,6 +138,7 @@ function startReader(data) {
   document.querySelectorAll('[data-main-filter-total]').forEach(node => { node.textContent = model.stages.length; });
   document.querySelectorAll('[data-individual-total]').forEach(node => { node.textContent = model.individuals.length; });
   const hideReferenceTooltip = setupReferenceTooltips(reader);
+  const hideHeadingTooltip = setupHeadingTooltips(reader, hideReferenceTooltip);
   search.value = state.query; bookSelect.value = state.book; chapterOptions(); renderFilters();
   reader.hidden = false; document.getElementById('reader-loading').hidden = true;
   if (location.hash) goTo(hashTarget());
@@ -213,5 +229,79 @@ function setupReferenceTooltips(reader) {
   }, { passive: true, capture: true });
   window.addEventListener('resize', positionTooltip, { passive: true });
   window.addEventListener('blur', hide);
+  return hide;
+}
+
+function setupHeadingTooltips(reader, hideReferenceTooltip) {
+  const tooltip = document.createElement('div');
+  tooltip.id = 'heading-tooltip';
+  tooltip.className = 'reference-tooltip heading-tooltip';
+  tooltip.setAttribute('role', 'tooltip');
+  tooltip.hidden = true;
+  const label = document.createElement('span');
+  label.className = 'reference-tooltip-book';
+  label.textContent = 'Izvor glavnog naslova';
+  const names = document.createElement('strong');
+  tooltip.append(label, names);
+  document.body.append(tooltip);
+  let active, hideTimer, dismissed;
+  function hide() {
+    clearTimeout(hideTimer);
+    tooltip.hidden = true;
+    if (active) {
+      const ids = (active.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== tooltip.id);
+      if (ids.length) active.setAttribute('aria-describedby', ids.join(' '));
+      else active.removeAttribute('aria-describedby');
+    }
+    active = undefined;
+  }
+  function scheduleHide() { clearTimeout(hideTimer); hideTimer = setTimeout(hide,140); }
+  function position() {
+    if (!active || tooltip.hidden) return;
+    const width = document.documentElement.clientWidth || innerWidth;
+    const height = document.documentElement.clientHeight || innerHeight;
+    tooltip.style.maxWidth = `${Math.max(1,Math.min(330,width-24))}px`;
+    const bounds = active.getBoundingClientRect();
+    const left = bounds.left + bounds.width/2 - tooltip.offsetWidth/2;
+    const top = bounds.top >= tooltip.offsetHeight+18 ? bounds.top-tooltip.offsetHeight-10 : bounds.bottom+10;
+    tooltip.style.left = `${Math.max(12,Math.min(width-tooltip.offsetWidth-12,left))}px`;
+    tooltip.style.top = `${Math.max(8,Math.min(height-tooltip.offsetHeight-8,top))}px`;
+  }
+  function show(heading) {
+    if (!heading || !reader.contains(heading) || heading === dismissed) return;
+    clearTimeout(hideTimer);
+    if (active !== heading) hide();
+    hideReferenceTooltip();
+    active = heading;
+    names.textContent = gospelNames(heading.dataset.headingBooks.split(',')).join('\n');
+    tooltip.hidden = false;
+    position();
+    const ids = new Set((heading.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+    ids.add(tooltip.id);
+    heading.setAttribute('aria-describedby',[...ids].join(' '));
+  }
+  reader.addEventListener('pointerover',event => {
+    if (event.target.closest('.ref')) hide();
+    if (event.pointerType !== 'touch') show(event.target.closest('[data-heading-books]'));
+  });
+  reader.addEventListener('pointerout',event => {
+    const heading = event.target.closest('[data-heading-books]');
+    if (!heading || heading.contains(event.relatedTarget)) return;
+    if (dismissed === heading) dismissed = undefined;
+    if (!tooltip.contains(event.relatedTarget) && document.activeElement !== heading) scheduleHide();
+  });
+  reader.addEventListener('focusin',event => {
+    if (event.target.closest('.ref')) hide();
+    show(event.target.closest('[data-heading-books]'));
+  });
+  reader.addEventListener('focusout',event => { dismissed = undefined; if (event.target.closest('[data-heading-books]')) scheduleHide(); });
+  reader.addEventListener('click',event => show(event.target.closest('[data-heading-books]')));
+  tooltip.addEventListener('pointerenter',() => clearTimeout(hideTimer));
+  tooltip.addEventListener('pointerleave',() => { if (document.activeElement !== active) scheduleHide(); });
+  document.addEventListener('pointerdown',event => { if (!event.target.closest('[data-heading-books]') && !tooltip.contains(event.target)) hide(); });
+  document.addEventListener('keydown',event => { if (event.key === 'Escape' && active) { dismissed = active; hide(); } });
+  window.addEventListener('scroll',() => { if (active && document.activeElement === active) position(); else hide(); },{ passive:true, capture:true });
+  window.addEventListener('resize',position,{ passive:true });
+  window.addEventListener('blur',hide);
   return hide;
 }

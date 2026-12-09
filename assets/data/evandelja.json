@@ -1,5 +1,5 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "schemaVersion": 2,
   "books": [
     {
@@ -6594,7 +6594,10 @@
       "notes": [
         "Dva izvorna proslova pod jednim zajedničkim naslovom; nisu isti tekst."
       ],
-      "chronology_anchor": 1
+      "chronology_anchor": 1,
+      "unified_stage_ids": [
+        "ks-lk-s01"
+      ]
     },
     {
       "id": "KS-G001",
@@ -6641,7 +6644,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 3
+      "chronology_anchor": 3,
+      "unified_stage_ids": [
+        "ks-mt-s01"
+      ]
     },
     {
       "id": "KS-G168",
@@ -6673,7 +6679,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 4
+      "chronology_anchor": 4,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G169",
@@ -6705,7 +6714,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 7
+      "chronology_anchor": 7,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G002",
@@ -6737,7 +6749,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 8
+      "chronology_anchor": 8,
+      "unified_stage_ids": [
+        "ks-mt-s01"
+      ]
     },
     {
       "id": "KS-G170",
@@ -6769,7 +6784,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 9
+      "chronology_anchor": 9,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G171",
@@ -6801,7 +6819,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 10
+      "chronology_anchor": 10,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G172",
@@ -6833,7 +6854,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 12
+      "chronology_anchor": 12,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G173",
@@ -6865,7 +6889,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 14
+      "chronology_anchor": 14,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G174",
@@ -6897,7 +6924,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 32
+      "chronology_anchor": 32,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G175",
@@ -6931,7 +6961,10 @@
       "notes": [
         "Navještenje Josipu i Lukin izvještaj o rođenju povezani su KS-ovim referencama, ali nisu isti prizor; ostavljeno odvojeno."
       ],
-      "chronology_anchor": 15
+      "chronology_anchor": 15,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G176",
@@ -6963,7 +6996,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 17
+      "chronology_anchor": 17,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G177",
@@ -6995,7 +7031,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 19
+      "chronology_anchor": 19,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G178",
@@ -7027,7 +7066,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 21
+      "chronology_anchor": 21,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G179",
@@ -7059,7 +7101,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 23
+      "chronology_anchor": 23,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G003",
@@ -7091,7 +7136,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 24
+      "chronology_anchor": 24,
+      "unified_stage_ids": [
+        "ks-mt-s01"
+      ]
     },
     {
       "id": "KS-G004",
@@ -7123,7 +7171,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 26
+      "chronology_anchor": 26,
+      "unified_stage_ids": [
+        "ks-mt-s01"
+      ]
     },
     {
       "id": "KS-G005",
@@ -7155,7 +7206,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 27
+      "chronology_anchor": 27,
+      "unified_stage_ids": [
+        "ks-mt-s01"
+      ]
     },
     {
       "id": "KS-G006",
@@ -7187,7 +7241,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 28
+      "chronology_anchor": 28,
+      "unified_stage_ids": [
+        "ks-mt-s01"
+      ]
     },
     {
       "id": "KS-G180",
@@ -7219,7 +7276,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 28
+      "chronology_anchor": 28,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G181",
@@ -7251,7 +7311,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 29
+      "chronology_anchor": 29,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G182",
@@ -7283,7 +7346,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 31
+      "chronology_anchor": 31,
+      "unified_stage_ids": [
+        "ks-lk-s02"
+      ]
     },
     {
       "id": "KS-G007",
@@ -7343,7 +7409,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 33
+      "chronology_anchor": 33,
+      "unified_stage_ids": [
+        "ks-lk-s03",
+        "ks-mt-s02",
+        "ks-mk-s01"
+      ]
     },
     {
       "id": "KS-G008",
@@ -7404,7 +7475,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 36
+      "chronology_anchor": 36,
+      "unified_stage_ids": [
+        "ks-lk-s03",
+        "ks-mt-s02",
+        "ks-mk-s01"
+      ]
     },
     {
       "id": "KS-G009",
@@ -7464,7 +7540,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 37
+      "chronology_anchor": 37,
+      "unified_stage_ids": [
+        "ks-lk-s03",
+        "ks-mt-s02",
+        "ks-mk-s01"
+      ]
     },
     {
       "id": "KS-G225",
@@ -7496,7 +7577,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 38
+      "chronology_anchor": 38,
+      "unified_stage_ids": [
+        "ks-iv-s02"
+      ]
     },
     {
       "id": "KS-G226",
@@ -7528,7 +7612,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 40
+      "chronology_anchor": 40,
+      "unified_stage_ids": [
+        "ks-iv-s02"
+      ]
     },
     {
       "id": "KS-G227",
@@ -7560,7 +7647,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 44
+      "chronology_anchor": 44,
+      "unified_stage_ids": [
+        "ks-iv-s02"
+      ]
     },
     {
       "id": "KS-G228",
@@ -7592,7 +7682,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 360
+      "chronology_anchor": 360,
+      "unified_stage_ids": [
+        "ks-iv-s02"
+      ]
     },
     {
       "id": "KS-G229",
@@ -7624,7 +7717,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 46
+      "chronology_anchor": 46,
+      "unified_stage_ids": [
+        "ks-iv-s02"
+      ]
     },
     {
       "id": "KS-G230",
@@ -7656,7 +7752,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 47
+      "chronology_anchor": 47,
+      "unified_stage_ids": [
+        "ks-iv-s02"
+      ]
     },
     {
       "id": "KS-G231",
@@ -7688,7 +7787,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 52
+      "chronology_anchor": 52,
+      "unified_stage_ids": [
+        "ks-iv-s03"
+      ]
     },
     {
       "id": "KS-G232",
@@ -7720,7 +7822,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 56
+      "chronology_anchor": 56,
+      "unified_stage_ids": [
+        "ks-iv-s03"
+      ]
     },
     {
       "id": "KS-G233",
@@ -7752,7 +7857,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 65
+      "chronology_anchor": 65,
+      "unified_stage_ids": [
+        "ks-iv-s03"
+      ]
     },
     {
       "id": "KS-G010",
@@ -7813,7 +7921,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 66
+      "chronology_anchor": 66,
+      "unified_stage_ids": [
+        "ks-mt-s02",
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G011",
@@ -7873,7 +7985,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 69
+      "chronology_anchor": 69,
+      "unified_stage_ids": [
+        "ks-mt-s02",
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G153",
@@ -7919,7 +8035,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 70
+      "chronology_anchor": 70,
+      "unified_stage_ids": [
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G012",
@@ -7951,7 +8070,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 93
+      "chronology_anchor": 93,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G013",
@@ -8000,7 +8122,11 @@
       "notes": [
         "Lukina cjelina sadrži i prijetnje uz blaženstva; granice nisu potpuno jednake."
       ],
-      "chronology_anchor": 94
+      "chronology_anchor": 94,
+      "unified_stage_ids": [
+        "ks-mt-s02",
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G014",
@@ -8032,7 +8158,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 96
+      "chronology_anchor": 96,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G015",
@@ -8081,7 +8210,10 @@
       "notes": [
         "Srodna pouka o Zakonu; Lukin naslov obuhvaća i dodatni sadržaj."
       ],
-      "chronology_anchor": 98
+      "chronology_anchor": 98,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G016",
@@ -8113,7 +8245,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 99
+      "chronology_anchor": 99,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G017",
@@ -8162,7 +8297,10 @@
       "notes": [
         "Nagodba s protivnikom dio je šire Matejeve cjeline o srdžbi."
       ],
-      "chronology_anchor": 100
+      "chronology_anchor": 100,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G018",
@@ -8194,7 +8332,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 103
+      "chronology_anchor": 103,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G019",
@@ -8243,7 +8384,10 @@
       "notes": [
         "Srodna pouka o rastavi; razgovor o ženidbi u Mt 19 / Mk 10 ostaje zasebna cjelina."
       ],
-      "chronology_anchor": 105
+      "chronology_anchor": 105,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G020",
@@ -8275,7 +8419,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 106
+      "chronology_anchor": 106,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G021",
@@ -8307,7 +8454,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 107
+      "chronology_anchor": 107,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G022",
@@ -8355,7 +8505,11 @@
       "notes": [
         "Srodne pouke o ljubavi prema neprijateljima; ovo povezivanje ne određuje jesu li izgovorene istom prilikom."
       ],
-      "chronology_anchor": 107
+      "chronology_anchor": 107,
+      "unified_stage_ids": [
+        "ks-mt-s02",
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G023",
@@ -8387,7 +8541,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 108
+      "chronology_anchor": 108,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G024",
@@ -8419,7 +8576,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 109
+      "chronology_anchor": 109,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G025",
@@ -8482,7 +8642,10 @@
       "notes": [
         "Jedan Lukin naslov obuhvaća Očenaš i pouke o molitvi koje Matej ima na dva mjesta."
       ],
-      "chronology_anchor": 110
+      "chronology_anchor": 110,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G026",
@@ -8514,7 +8677,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 113
+      "chronology_anchor": 113,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G027",
@@ -8577,7 +8743,10 @@
       "notes": [
         "Lukina cjelina o providnosti uključuje i blago; Matej ih odvojeno naslovljuje."
       ],
-      "chronology_anchor": 114
+      "chronology_anchor": 114,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G028",
@@ -8626,7 +8795,10 @@
       "notes": [
         "Srodna pouka o oku i svjetlosti; Lukin naslov uključuje i izreku o svjetiljci."
       ],
-      "chronology_anchor": 115
+      "chronology_anchor": 115,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G029",
@@ -8674,7 +8846,10 @@
       "notes": [
         "Lukina cjelina uključuje širi uvod o korištenju bogatstva."
       ],
-      "chronology_anchor": 116
+      "chronology_anchor": 116,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G030",
@@ -8723,7 +8898,11 @@
       "notes": [
         "Srodna pouka o suđenju drugima; Lukina cjelina uključuje i dodatne izreke."
       ],
-      "chronology_anchor": 118
+      "chronology_anchor": 118,
+      "unified_stage_ids": [
+        "ks-mt-s02",
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G031",
@@ -8755,7 +8934,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 120
+      "chronology_anchor": 120,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G032",
@@ -8787,7 +8969,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 107
+      "chronology_anchor": 107,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G033",
@@ -8850,7 +9035,10 @@
       "notes": [
         "Lukin širi odlomak povezuje uska vrata i neprihvaćene učenike; Matej ima dva naslova."
       ],
-      "chronology_anchor": 122
+      "chronology_anchor": 122,
+      "unified_stage_ids": [
+        "ks-mt-s02"
+      ]
     },
     {
       "id": "KS-G034",
@@ -8914,7 +9102,11 @@
       "notes": [
         "Srodne pouke o stablu, plodovima i srcu; dva Matejeva mjesta odgovaraju jednom Lukinu naslovu."
       ],
-      "chronology_anchor": 123
+      "chronology_anchor": 123,
+      "unified_stage_ids": [
+        "ks-mt-s02",
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G035",
@@ -8963,7 +9155,11 @@
       "notes": [
         "Lukin odlomak počinje riječima o vršenju Isusovih riječi, zatim slijedi kuća na stijeni."
       ],
-      "chronology_anchor": 124
+      "chronology_anchor": 124,
+      "unified_stage_ids": [
+        "ks-mt-s02",
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G036",
@@ -9022,7 +9218,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 74
+      "chronology_anchor": 74,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G037",
@@ -9069,7 +9269,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 125
+      "chronology_anchor": 125,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G038",
@@ -9146,7 +9350,11 @@
       "notes": [
         "Matej i Luka imaju punicu i druga ozdravljenja pod jednim naslovom, Marko pod dva."
       ],
-      "chronology_anchor": 72
+      "chronology_anchor": 72,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G183",
@@ -9178,7 +9386,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 126
+      "chronology_anchor": 126,
+      "unified_stage_ids": [
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G039",
@@ -9225,7 +9436,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 159
+      "chronology_anchor": 159,
+      "unified_stage_ids": [
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G040",
@@ -9284,7 +9498,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 160
+      "chronology_anchor": 160,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G041",
@@ -9345,7 +9563,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 161
+      "chronology_anchor": 161,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G042",
@@ -9404,7 +9626,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 75
+      "chronology_anchor": 75,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G043",
@@ -9465,7 +9691,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 76
+      "chronology_anchor": 76,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G044",
@@ -9524,7 +9754,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 78
+      "chronology_anchor": 78,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G045",
@@ -9584,7 +9818,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 162
+      "chronology_anchor": 162,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G046",
@@ -9616,7 +9854,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 165
+      "chronology_anchor": 165,
+      "unified_stage_ids": [
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G047",
@@ -9648,7 +9889,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 166
+      "chronology_anchor": 166,
+      "unified_stage_ids": [
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G048",
@@ -9680,7 +9924,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 168
+      "chronology_anchor": 168,
+      "unified_stage_ids": [
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G049",
@@ -9740,7 +9987,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 92
+      "chronology_anchor": 92,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G050",
@@ -9800,7 +10051,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 68
+      "chronology_anchor": 68,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G051",
@@ -9832,7 +10087,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 171
+      "chronology_anchor": 171,
+      "unified_stage_ids": [
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G052",
@@ -9881,7 +10139,10 @@
       "notes": [
         "Lukina pouka o strahu odgovara dijelu Matejeve šire cjeline; druge srodne pouke prikazane su kao dodatne veze."
       ],
-      "chronology_anchor": 174
+      "chronology_anchor": 174,
+      "unified_stage_ids": [
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G053",
@@ -9930,7 +10191,10 @@
       "notes": [
         "Srodna pouka o podjeli zbog Isusa; Lukin odlomak počinje ranije."
       ],
-      "chronology_anchor": 177
+      "chronology_anchor": 177,
+      "unified_stage_ids": [
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G054",
@@ -9979,7 +10243,10 @@
       "notes": [
         "Lukina cjelina uključuje i druge pouke o cijeni nasljedovanja."
       ],
-      "chronology_anchor": 178
+      "chronology_anchor": 178,
+      "unified_stage_ids": [
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G055",
@@ -10040,7 +10307,10 @@
       "notes": [
         "Izreka o čaši vode kod Marka odgovara dijelu Matejeva završetka apostolske besjede."
       ],
-      "chronology_anchor": 179
+      "chronology_anchor": 179,
+      "unified_stage_ids": [
+        "ks-mt-s03"
+      ]
     },
     {
       "id": "KS-G056",
@@ -10087,7 +10357,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 127
+      "chronology_anchor": 127,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G057",
@@ -10133,7 +10407,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 130
+      "chronology_anchor": 130,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G058",
@@ -10179,7 +10457,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 131
+      "chronology_anchor": 131,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G059",
@@ -10228,7 +10509,10 @@
       "notes": [
         "Luka uz zahvalu Ocu uključuje i dodatnu pouku učenicima."
       ],
-      "chronology_anchor": 132
+      "chronology_anchor": 132,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G060",
@@ -10260,7 +10544,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 133
+      "chronology_anchor": 133,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G061",
@@ -10319,7 +10606,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 90
+      "chronology_anchor": 90,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G062",
@@ -10378,7 +10669,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 91
+      "chronology_anchor": 91,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G063",
@@ -10410,7 +10705,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 93
+      "chronology_anchor": 93,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G184",
@@ -10442,7 +10740,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 134
+      "chronology_anchor": 134,
+      "unified_stage_ids": [
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G185",
@@ -10474,7 +10775,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 137
+      "chronology_anchor": 137,
+      "unified_stage_ids": [
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G064",
@@ -10536,7 +10840,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 138
+      "chronology_anchor": 138,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G065",
@@ -10568,7 +10876,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 139
+      "chronology_anchor": 139,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G066",
@@ -10617,7 +10928,10 @@
       "notes": [
         "Srodna pouka o Joninu znaku; drugi Matejev naslov u Mt 16 ostaje zaseban."
       ],
-      "chronology_anchor": 141
+      "chronology_anchor": 141,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G067",
@@ -10663,7 +10977,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 142
+      "chronology_anchor": 142,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G068",
@@ -10722,7 +11039,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 143
+      "chronology_anchor": 143,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G069",
@@ -10812,7 +11133,11 @@
       "notes": [
         "Luka ima uvod i sijača pod jednim naslovom, Matej i Marko ih razdvajaju."
       ],
-      "chronology_anchor": 144
+      "chronology_anchor": 144,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G070",
@@ -10901,7 +11226,11 @@
       "notes": [
         "Luka pod jednim naslovom obuhvaća svrhu prispodoba i tumačenje sijača; Matej i Marko imaju po dva naslova."
       ],
-      "chronology_anchor": 146
+      "chronology_anchor": 146,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G156",
@@ -10947,7 +11276,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 148
+      "chronology_anchor": 148,
+      "unified_stage_ids": [
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G157",
@@ -10979,7 +11311,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 149
+      "chronology_anchor": 149,
+      "unified_stage_ids": [
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G071",
@@ -11011,7 +11346,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 150
+      "chronology_anchor": 150,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G072",
@@ -11072,7 +11410,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 151
+      "chronology_anchor": 151,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G073",
@@ -11119,7 +11461,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 152
+      "chronology_anchor": 152,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G074",
@@ -11166,7 +11511,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 153
+      "chronology_anchor": 153,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G075",
@@ -11198,7 +11547,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 154
+      "chronology_anchor": 154,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G076",
@@ -11230,7 +11582,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 155
+      "chronology_anchor": 155,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G077",
@@ -11262,7 +11617,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 157
+      "chronology_anchor": 157,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G078",
@@ -11294,7 +11652,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 158
+      "chronology_anchor": 158,
+      "unified_stage_ids": [
+        "ks-mt-s04"
+      ]
     },
     {
       "id": "KS-G079",
@@ -11355,7 +11716,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 68
+      "chronology_anchor": 68,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G154",
@@ -11401,7 +11766,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 71
+      "chronology_anchor": 71,
+      "unified_stage_ids": [
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G234",
@@ -11433,7 +11801,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 81
+      "chronology_anchor": 81,
+      "unified_stage_ids": [
+        "ks-iv-s04"
+      ]
     },
     {
       "id": "KS-G235",
@@ -11465,7 +11836,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 85
+      "chronology_anchor": 85,
+      "unified_stage_ids": [
+        "ks-iv-s04"
+      ]
     },
     {
       "id": "KS-G155",
@@ -11511,7 +11885,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 93
+      "chronology_anchor": 93,
+      "unified_stage_ids": [
+        "ks-mk-s02"
+      ]
     },
     {
       "id": "KS-G080",
@@ -11573,7 +11950,11 @@
       "notes": [
         "Matej i Marko uključuju smrt Ivana Krstitelja, a Lukin odlomak donosi Herodovu reakciju."
       ],
-      "chronology_anchor": 182
+      "chronology_anchor": 182,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G081",
@@ -11646,7 +12027,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 184
+      "chronology_anchor": 184,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s05",
+        "ks-iv-s05"
+      ]
     },
     {
       "id": "KS-G082",
@@ -11707,7 +12093,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 186
+      "chronology_anchor": 186,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s05",
+        "ks-iv-s05"
+      ]
     },
     {
       "id": "KS-G083",
@@ -11754,7 +12145,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 188
+      "chronology_anchor": 188,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G236",
@@ -11786,7 +12181,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 189
+      "chronology_anchor": 189,
+      "unified_stage_ids": [
+        "ks-iv-s05"
+      ]
     },
     {
       "id": "KS-G237",
@@ -11820,7 +12218,10 @@
       "notes": [
         "Petrova ispovijest kod Ivana slijedi besjedu o kruhu života; povezana je sa sinoptičkim ispovijestima, ali je zadržana kao zaseban kontekst."
       ],
-      "chronology_anchor": 197
+      "chronology_anchor": 197,
+      "unified_stage_ids": [
+        "ks-iv-s05"
+      ]
     },
     {
       "id": "KS-G084",
@@ -11867,7 +12268,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 199
+      "chronology_anchor": 199,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G085",
@@ -11914,7 +12319,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 203
+      "chronology_anchor": 203,
+      "unified_stage_ids": [
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G158",
@@ -11946,7 +12355,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 204
+      "chronology_anchor": 204,
+      "unified_stage_ids": [
+        "ks-mk-s03"
+      ]
     },
     {
       "id": "KS-G086",
@@ -11978,7 +12390,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 205
+      "chronology_anchor": 205,
+      "unified_stage_ids": [
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G087",
@@ -12024,7 +12439,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 206
+      "chronology_anchor": 206,
+      "unified_stage_ids": [
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G088",
@@ -12071,7 +12490,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 207
+      "chronology_anchor": 207,
+      "unified_stage_ids": [
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G089",
@@ -12118,7 +12541,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 208
+      "chronology_anchor": 208,
+      "unified_stage_ids": [
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G159",
@@ -12150,7 +12577,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 209
+      "chronology_anchor": 209,
+      "unified_stage_ids": [
+        "ks-mk-s03"
+      ]
     },
     {
       "id": "KS-G090",
@@ -12211,7 +12641,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 210
+      "chronology_anchor": 210,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G091",
@@ -12271,7 +12706,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 212
+      "chronology_anchor": 212,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G092",
@@ -12347,7 +12787,12 @@
       "notes": [
         "Srodne pouke o nasljedovanju; Ivanov susret s Grcima ostaje zasebno."
       ],
-      "chronology_anchor": 213
+      "chronology_anchor": 213,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G093",
@@ -12407,7 +12852,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 215
+      "chronology_anchor": 215,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G094",
@@ -12468,7 +12918,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 217
+      "chronology_anchor": 217,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G095",
@@ -12528,7 +12983,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 217
+      "chronology_anchor": 217,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G096",
@@ -12560,7 +13020,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 220
+      "chronology_anchor": 220,
+      "unified_stage_ids": [
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G097",
@@ -12621,7 +13084,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 221
+      "chronology_anchor": 221,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G160",
@@ -12670,7 +13138,11 @@
       "notes": [
         "KS uz Lukin odlomak navodi Mt 9,38–40; odgovarajući Markov odlomak potvrđen je povratnom referencom Mk 9,38–40."
       ],
-      "chronology_anchor": 222
+      "chronology_anchor": 222,
+      "unified_stage_ids": [
+        "ks-mk-s02",
+        "ks-mk-s03"
+      ]
     },
     {
       "id": "KS-G098",
@@ -12732,7 +13204,11 @@
       "notes": [
         "Različite granice: Marko uključuje i pouku o soli, Luka početak bratske opomene."
       ],
-      "chronology_anchor": 224
+      "chronology_anchor": 224,
+      "unified_stage_ids": [
+        "ks-mk-s03",
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G099",
@@ -12779,7 +13255,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 226
+      "chronology_anchor": 226,
+      "unified_stage_ids": [
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G100",
@@ -12828,7 +13307,10 @@
       "notes": [
         "Lukina bratska opomena počinje unutar Lk 17,3; Matej uključuje i zajedničku molitvu."
       ],
-      "chronology_anchor": 224
+      "chronology_anchor": 224,
+      "unified_stage_ids": [
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G101",
@@ -12860,7 +13342,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 230
+      "chronology_anchor": 230,
+      "unified_stage_ids": [
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G102",
@@ -12892,7 +13377,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 231
+      "chronology_anchor": 231,
+      "unified_stage_ids": [
+        "ks-mt-s05"
+      ]
     },
     {
       "id": "KS-G186",
@@ -12924,7 +13412,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 233
+      "chronology_anchor": 233,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G187",
@@ -12956,7 +13447,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 267
+      "chronology_anchor": 267,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G188",
@@ -12988,7 +13482,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 271
+      "chronology_anchor": 271,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G189",
@@ -13020,7 +13517,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 274
+      "chronology_anchor": 274,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G190",
@@ -13052,7 +13552,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 275
+      "chronology_anchor": 275,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G191",
@@ -13084,7 +13587,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 277
+      "chronology_anchor": 277,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G192",
@@ -13116,7 +13622,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 285
+      "chronology_anchor": 285,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G193",
@@ -13148,7 +13657,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 171
+      "chronology_anchor": 171,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G238",
@@ -13180,7 +13692,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 235
+      "chronology_anchor": 235,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G239",
@@ -13212,7 +13727,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 237
+      "chronology_anchor": 237,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G240",
@@ -13244,7 +13762,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 239
+      "chronology_anchor": 239,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G241",
@@ -13276,7 +13797,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 240
+      "chronology_anchor": 240,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G242",
@@ -13308,7 +13832,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 242
+      "chronology_anchor": 242,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G243",
@@ -13340,7 +13867,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 243
+      "chronology_anchor": 243,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G244",
@@ -13372,7 +13902,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 246
+      "chronology_anchor": 246,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G245",
@@ -13404,7 +13937,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 248
+      "chronology_anchor": 248,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G246",
@@ -13436,7 +13972,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 249
+      "chronology_anchor": 249,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G247",
@@ -13468,7 +14007,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 250
+      "chronology_anchor": 250,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G248",
@@ -13500,7 +14042,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 255
+      "chronology_anchor": 255,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G249",
@@ -13532,7 +14077,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 263
+      "chronology_anchor": 263,
+      "unified_stage_ids": [
+        "ks-iv-s06"
+      ]
     },
     {
       "id": "KS-G194",
@@ -13564,7 +14112,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 286
+      "chronology_anchor": 286,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G195",
@@ -13596,7 +14147,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 292
+      "chronology_anchor": 292,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G196",
@@ -13628,7 +14182,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 293
+      "chronology_anchor": 293,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G197",
@@ -13660,7 +14217,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 294
+      "chronology_anchor": 294,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G198",
@@ -13692,7 +14252,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 295
+      "chronology_anchor": 295,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G199",
@@ -13724,7 +14287,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 296
+      "chronology_anchor": 296,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G250",
@@ -13756,7 +14322,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 297
+      "chronology_anchor": 297,
+      "unified_stage_ids": [
+        "ks-iv-s07"
+      ]
     },
     {
       "id": "KS-G251",
@@ -13788,7 +14357,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 299
+      "chronology_anchor": 299,
+      "unified_stage_ids": [
+        "ks-iv-s07"
+      ]
     },
     {
       "id": "KS-G103",
@@ -13834,7 +14406,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 300
+      "chronology_anchor": 300,
+      "unified_stage_ids": [
+        "ks-mk-s03",
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G200",
@@ -13866,7 +14442,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 301
+      "chronology_anchor": 301,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G201",
@@ -13898,7 +14477,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 302
+      "chronology_anchor": 302,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G202",
@@ -13930,7 +14512,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 303
+      "chronology_anchor": 303,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G203",
@@ -13962,7 +14547,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 310
+      "chronology_anchor": 310,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G204",
@@ -13994,7 +14582,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 311
+      "chronology_anchor": 311,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G205",
@@ -14026,7 +14617,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 312
+      "chronology_anchor": 312,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G206",
@@ -14058,7 +14652,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 314
+      "chronology_anchor": 314,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G207",
@@ -14090,7 +14687,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 316
+      "chronology_anchor": 316,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G208",
@@ -14122,7 +14722,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 319
+      "chronology_anchor": 319,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G209",
@@ -14154,7 +14757,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 320
+      "chronology_anchor": 320,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G210",
@@ -14186,7 +14792,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 321
+      "chronology_anchor": 321,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G211",
@@ -14218,7 +14827,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 322
+      "chronology_anchor": 322,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G212",
@@ -14250,7 +14862,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 324
+      "chronology_anchor": 324,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G213",
@@ -14282,7 +14897,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 328
+      "chronology_anchor": 328,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G214",
@@ -14314,7 +14932,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 329
+      "chronology_anchor": 329,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G252",
@@ -14346,7 +14967,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 330
+      "chronology_anchor": 330,
+      "unified_stage_ids": [
+        "ks-iv-s07"
+      ]
     },
     {
       "id": "KS-G253",
@@ -14378,7 +15002,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 332
+      "chronology_anchor": 332,
+      "unified_stage_ids": [
+        "ks-iv-s07"
+      ]
     },
     {
       "id": "KS-G254",
@@ -14410,7 +15037,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 335
+      "chronology_anchor": 335,
+      "unified_stage_ids": [
+        "ks-iv-s07"
+      ]
     },
     {
       "id": "KS-G255",
@@ -14442,7 +15072,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 336
+      "chronology_anchor": 336,
+      "unified_stage_ids": [
+        "ks-iv-s07"
+      ]
     },
     {
       "id": "KS-G104",
@@ -14474,7 +15107,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 341
+      "chronology_anchor": 341,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G105",
@@ -14534,7 +15170,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 342
+      "chronology_anchor": 342,
+      "unified_stage_ids": [
+        "ks-lk-s05",
+        "ks-mk-s03",
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G106",
@@ -14625,7 +15266,12 @@
       "notes": [
         "Marko i Luka imaju bogataša, opasnost bogatstva i nagradu pod jednim naslovom; Matej pod tri."
       ],
-      "chronology_anchor": 343
+      "chronology_anchor": 343,
+      "unified_stage_ids": [
+        "ks-lk-s05",
+        "ks-mk-s03",
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G107",
@@ -14657,7 +15303,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 346
+      "chronology_anchor": 346,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G108",
@@ -14717,7 +15366,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 347
+      "chronology_anchor": 347,
+      "unified_stage_ids": [
+        "ks-lk-s05",
+        "ks-mk-s03",
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G109",
@@ -14764,7 +15418,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 348
+      "chronology_anchor": 348,
+      "unified_stage_ids": [
+        "ks-mk-s03",
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G110",
@@ -14826,7 +15484,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 350
+      "chronology_anchor": 350,
+      "unified_stage_ids": [
+        "ks-lk-s05",
+        "ks-mk-s03",
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G215",
@@ -14858,7 +15521,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 351
+      "chronology_anchor": 351,
+      "unified_stage_ids": [
+        "ks-lk-s05"
+      ]
     },
     {
       "id": "KS-G111",
@@ -14933,7 +15599,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 355
+      "chronology_anchor": 355,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G216",
@@ -14965,7 +15636,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 357
+      "chronology_anchor": 357,
+      "unified_stage_ids": [
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G112",
@@ -15027,7 +15701,12 @@
       "notes": [
         "Ivanovo čišćenje Hrama smješteno je ranije u njegovu Evanđelju i zadržano je zasebno radi pregleda."
       ],
-      "chronology_anchor": 358
+      "chronology_anchor": 358,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G113",
@@ -15089,7 +15768,11 @@
       "notes": [
         "Marko razdvaja prokletstvo i osušenu smokvu; Matej ih ima pod jednim naslovom. Lukina prispodoba o smokvi ostaje zasebno."
       ],
-      "chronology_anchor": 359
+      "chronology_anchor": 359,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04"
+      ]
     },
     {
       "id": "KS-G217",
@@ -15121,7 +15804,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 364
+      "chronology_anchor": 364,
+      "unified_stage_ids": [
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G114",
@@ -15181,7 +15867,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 365
+      "chronology_anchor": 365,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G115",
@@ -15213,7 +15904,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 366
+      "chronology_anchor": 366,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G116",
@@ -15273,7 +15967,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 367
+      "chronology_anchor": 367,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G117",
@@ -15322,7 +16021,10 @@
       "notes": [
         "Srodne prispodobe o gozbi, s razlikama u sadržaju i pripovjednom kontekstu; ne tvrdi se da su isti događaj."
       ],
-      "chronology_anchor": 304
+      "chronology_anchor": 304,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G118",
@@ -15382,7 +16084,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 370
+      "chronology_anchor": 370,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G119",
@@ -15442,7 +16149,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 371
+      "chronology_anchor": 371,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G120",
@@ -15505,7 +16217,11 @@
       "notes": [
         "Srodna pouka o zapovijedi ljubavi; Luka je donosi u drugom pripovjednom kontekstu."
       ],
-      "chronology_anchor": 273
+      "chronology_anchor": 273,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04"
+      ]
     },
     {
       "id": "KS-G121",
@@ -15566,7 +16282,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 373
+      "chronology_anchor": 373,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G122",
@@ -15629,7 +16350,12 @@
       "notes": [
         "Srodna osuda pismoznanaca; opširniji prijekori u Mt 23,13–36 / Lk 11 ostaju druga cjelina."
       ],
-      "chronology_anchor": 373
+      "chronology_anchor": 373,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G123",
@@ -15692,7 +16418,10 @@
       "notes": [
         "Lukin odlomak sadrži i prijekore i kaznu koje Matej odvojeno naslovljuje."
       ],
-      "chronology_anchor": 278
+      "chronology_anchor": 278,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G124",
@@ -15739,7 +16468,10 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 384
+      "chronology_anchor": 384,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G161",
@@ -15786,7 +16518,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 386
+      "chronology_anchor": 386,
+      "unified_stage_ids": [
+        "ks-mk-s04",
+        "ks-lk-s06"
+      ]
     },
     {
       "id": "KS-G125",
@@ -15849,7 +16585,12 @@
       "notes": [
         "Markov uvod sadrži i pitanje učenika; kod Mateja i Luke ono otvara sljedeću cjelinu."
       ],
-      "chronology_anchor": 395
+      "chronology_anchor": 395,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s07"
+      ]
     },
     {
       "id": "KS-G126",
@@ -15910,7 +16651,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 396
+      "chronology_anchor": 396,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s07"
+      ]
     },
     {
       "id": "KS-G127",
@@ -15971,7 +16717,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 399
+      "chronology_anchor": 399,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s07"
+      ]
     },
     {
       "id": "KS-G128",
@@ -16032,7 +16783,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 401
+      "chronology_anchor": 401,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s07"
+      ]
     },
     {
       "id": "KS-G129",
@@ -16123,7 +16879,12 @@
       "notes": [
         "Različita podjela izreka o vremenu dolaska i budnosti; više izvornih naslova ostaje vidljivo."
       ],
-      "chronology_anchor": 403
+      "chronology_anchor": 403,
+      "unified_stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s07"
+      ]
     },
     {
       "id": "KS-G130",
@@ -16172,7 +16933,10 @@
       "notes": [
         "Luka ima širi odlomak o budnim slugama."
       ],
-      "chronology_anchor": 288
+      "chronology_anchor": 288,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G131",
@@ -16204,7 +16968,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 408
+      "chronology_anchor": 408,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G132",
@@ -16253,7 +17020,10 @@
       "notes": [
         "Srodne prispodobe o talentima i mnama; nisu izjednačene u svim pojedinostima."
       ],
-      "chronology_anchor": 352
+      "chronology_anchor": 352,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G218",
@@ -16285,7 +17055,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 364
+      "chronology_anchor": 364,
+      "unified_stage_ids": [
+        "ks-lk-s07"
+      ]
     },
     {
       "id": "KS-G256",
@@ -16317,7 +17090,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 387
+      "chronology_anchor": 387,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G257",
@@ -16349,7 +17125,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 389
+      "chronology_anchor": 389,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G258",
@@ -16381,7 +17160,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 392
+      "chronology_anchor": 392,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G133",
@@ -16413,7 +17195,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 410
+      "chronology_anchor": 410,
+      "unified_stage_ids": [
+        "ks-mt-s06"
+      ]
     },
     {
       "id": "KS-G134",
@@ -16503,7 +17288,12 @@
       "notes": [
         "Luka ima zavjeru i Judinu izdaju pod jednim naslovom, Matej i Marko pod dva."
       ],
-      "chronology_anchor": 411
+      "chronology_anchor": 411,
+      "unified_stage_ids": [
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G135",
@@ -16563,7 +17353,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 353
+      "chronology_anchor": 353,
+      "unified_stage_ids": [
+        "ks-iv-s08",
+        "ks-mt-s07",
+        "ks-mk-s05"
+      ]
     },
     {
       "id": "KS-G136",
@@ -16654,7 +17449,13 @@
       "notes": [
         "Priprava, pashalni objed i prokazivanje izdajice različito su podijeljeni; Luka euharistiju naslovljuje zasebno."
       ],
-      "chronology_anchor": 413
+      "chronology_anchor": 413,
+      "unified_stage_ids": [
+        "ks-iv-s08",
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G259",
@@ -16686,7 +17487,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 415
+      "chronology_anchor": 415,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G137",
@@ -16748,7 +17552,12 @@
       "notes": [
         "Lukin odlomak obuhvaća i riječi o izdajici; to je dodatna veza s cjelinom pashalne večere."
       ],
-      "chronology_anchor": 418
+      "chronology_anchor": 418,
+      "unified_stage_ids": [
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G219",
@@ -16780,7 +17589,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 421
+      "chronology_anchor": 421,
+      "unified_stage_ids": [
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G220",
@@ -16812,7 +17624,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 422
+      "chronology_anchor": 422,
+      "unified_stage_ids": [
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G260",
@@ -16844,7 +17659,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 423
+      "chronology_anchor": 423,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G138",
@@ -16919,7 +17737,13 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 424
+      "chronology_anchor": 424,
+      "unified_stage_ids": [
+        "ks-iv-s08",
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G221",
@@ -16951,7 +17775,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 425
+      "chronology_anchor": 425,
+      "unified_stage_ids": [
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G261",
@@ -16983,7 +17810,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 426
+      "chronology_anchor": 426,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G262",
@@ -17015,7 +17845,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 430
+      "chronology_anchor": 430,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G263",
@@ -17047,7 +17880,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 436
+      "chronology_anchor": 436,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G264",
@@ -17091,7 +17927,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 440
+      "chronology_anchor": 440,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G265",
@@ -17123,7 +17962,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 443
+      "chronology_anchor": 443,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G266",
@@ -17155,7 +17997,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 447
+      "chronology_anchor": 447,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G267",
@@ -17187,7 +18032,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 450
+      "chronology_anchor": 450,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G268",
@@ -17219,7 +18067,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 453
+      "chronology_anchor": 453,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G139",
@@ -17280,7 +18131,12 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 460
+      "chronology_anchor": 460,
+      "unified_stage_ids": [
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G140",
@@ -17355,7 +18211,13 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 461
+      "chronology_anchor": 461,
+      "unified_stage_ids": [
+        "ks-iv-s08",
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G141",
@@ -17433,7 +18295,12 @@
       "notes": [
         "Luka odvaja zlostavljanje i Vijeće, Matej i Marko ih obuhvaćaju zajedno."
       ],
-      "chronology_anchor": 465
+      "chronology_anchor": 465,
+      "unified_stage_ids": [
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G269",
@@ -17465,7 +18332,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 465
+      "chronology_anchor": 465,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G142",
@@ -17556,7 +18426,13 @@
       "notes": [
         "Ivan zasebno naslovljuje prvi i nastavak Petrova zatajenja."
       ],
-      "chronology_anchor": 469
+      "chronology_anchor": 469,
+      "unified_stage_ids": [
+        "ks-iv-s08",
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G270",
@@ -17590,7 +18466,10 @@
       "notes": [
         "Ivan opisuje ispitivanje prije slanja Kajfi (Iv 18,24); nije izjednačeno s izvještajima o suđenju pred Vijećem."
       ],
-      "chronology_anchor": 466
+      "chronology_anchor": 466,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G143",
@@ -17721,7 +18600,13 @@
       "notes": [
         "Pilatovo ispitivanje i osuda razdijeljeni su u različit broj naslova; Herod ostaje zasebna cjelina."
       ],
-      "chronology_anchor": 470
+      "chronology_anchor": 470,
+      "unified_stage_ids": [
+        "ks-iv-s08",
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G144",
@@ -17753,7 +18638,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 471
+      "chronology_anchor": 471,
+      "unified_stage_ids": [
+        "ks-mt-s07"
+      ]
     },
     {
       "id": "KS-G222",
@@ -17785,7 +18673,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 474
+      "chronology_anchor": 474,
+      "unified_stage_ids": [
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G145",
@@ -17832,7 +18723,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 476
+      "chronology_anchor": 476,
+      "unified_stage_ids": [
+        "ks-mt-s07",
+        "ks-mk-s05"
+      ]
     },
     {
       "id": "KS-G146",
@@ -17950,7 +18845,13 @@
       "notes": [
         "Križni put, raspeće, dioba odjeće i razbojnik kod sinoptika ulaze u šire cjeline; izvorni naslovi sačuvani su zajedno."
       ],
-      "chronology_anchor": 476
+      "chronology_anchor": 476,
+      "unified_stage_ids": [
+        "ks-iv-s08",
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G271",
@@ -17982,7 +18883,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 487
+      "chronology_anchor": 487,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G147",
@@ -18056,7 +18960,13 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 488
+      "chronology_anchor": 488,
+      "unified_stage_ids": [
+        "ks-iv-s08",
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G162",
@@ -18088,7 +18998,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 490
+      "chronology_anchor": 490,
+      "unified_stage_ids": [
+        "ks-mk-s05"
+      ]
     },
     {
       "id": "KS-G272",
@@ -18120,7 +19033,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 491
+      "chronology_anchor": 491,
+      "unified_stage_ids": [
+        "ks-iv-s08"
+      ]
     },
     {
       "id": "KS-G148",
@@ -18196,7 +19112,13 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 492
+      "chronology_anchor": 492,
+      "unified_stage_ids": [
+        "ks-iv-s08",
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08"
+      ]
     },
     {
       "id": "KS-G149",
@@ -18228,7 +19150,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 493
+      "chronology_anchor": 493,
+      "unified_stage_ids": [
+        "ks-mt-s07"
+      ]
     },
     {
       "id": "KS-G150",
@@ -18303,7 +19228,13 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 494
+      "chronology_anchor": 494,
+      "unified_stage_ids": [
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s09",
+        "ks-iv-s09"
+      ]
     },
     {
       "id": "KS-G163",
@@ -18349,7 +19280,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 497
+      "chronology_anchor": 497,
+      "unified_stage_ids": [
+        "ks-mk-s05",
+        "ks-iv-s09"
+      ]
     },
     {
       "id": "KS-G151",
@@ -18381,7 +19316,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 499
+      "chronology_anchor": 499,
+      "unified_stage_ids": [
+        "ks-mt-s07"
+      ]
     },
     {
       "id": "KS-G164",
@@ -18428,7 +19366,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 500
+      "chronology_anchor": 500,
+      "unified_stage_ids": [
+        "ks-mk-s05",
+        "ks-lk-s09"
+      ]
     },
     {
       "id": "KS-G165",
@@ -18462,7 +19404,10 @@
       "notes": [
         "Markov sažetak ukazanja i sveopćeg poslanja upućuje na više paralela; zadržan je zasebno do odluke o zajedničkoj strukturi."
       ],
-      "chronology_anchor": 502
+      "chronology_anchor": 502,
+      "unified_stage_ids": [
+        "ks-mk-s05"
+      ]
     },
     {
       "id": "KS-G223",
@@ -18511,7 +19456,11 @@
       "notes": [
         "Lukino i Ivanovo ukazanje učenicima povezano je zajedno; Galileja kod Mateja i Markov sažetak ostaju zasebni."
       ],
-      "chronology_anchor": 502
+      "chronology_anchor": 502,
+      "unified_stage_ids": [
+        "ks-lk-s09",
+        "ks-iv-s09"
+      ]
     },
     {
       "id": "KS-G273",
@@ -18543,7 +19492,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 503
+      "chronology_anchor": 503,
+      "unified_stage_ids": [
+        "ks-iv-s09"
+      ]
     },
     {
       "id": "KS-G274",
@@ -18575,7 +19527,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 514
+      "chronology_anchor": 514,
+      "unified_stage_ids": [
+        "ks-iv-s09"
+      ]
     },
     {
       "id": "KS-G275",
@@ -18607,7 +19562,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 505
+      "chronology_anchor": 505,
+      "unified_stage_ids": [
+        "ks-iv-s09"
+      ]
     },
     {
       "id": "KS-G276",
@@ -18639,7 +19597,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 508
+      "chronology_anchor": 508,
+      "unified_stage_ids": [
+        "ks-iv-s09"
+      ]
     },
     {
       "id": "KS-G152",
@@ -18673,7 +19634,10 @@
       "notes": [
         "Matej izričito smješta ukazanje u Galileju; nije automatski spojeno s ukazanjima u Jeruzalemu."
       ],
-      "chronology_anchor": 511
+      "chronology_anchor": 511,
+      "unified_stage_ids": [
+        "ks-mt-s07"
+      ]
     },
     {
       "id": "KS-G166",
@@ -18720,7 +19684,11 @@
       ],
       "match_type": "paralela",
       "notes": [],
-      "chronology_anchor": 513
+      "chronology_anchor": 513,
+      "unified_stage_ids": [
+        "ks-mk-s05",
+        "ks-lk-s09"
+      ]
     },
     {
       "id": "KS-G277",
@@ -18752,7 +19720,10 @@
       ],
       "match_type": "samostalna",
       "notes": [],
-      "chronology_anchor": 515
+      "chronology_anchor": 515,
+      "unified_stage_ids": [
+        "ks-iv-s09"
+      ]
     }
   ],
   "stages": [
@@ -18789,6 +19760,9 @@
       ],
       "group_ids": [
         "KS-G167"
+      ],
+      "unified_group_ids": [
+        "KS-G167"
       ]
     },
     {
@@ -18810,6 +19784,14 @@
         }
       ],
       "group_ids": [
+        "KS-G001",
+        "KS-G002",
+        "KS-G003",
+        "KS-G004",
+        "KS-G005",
+        "KS-G006"
+      ],
+      "unified_group_ids": [
         "KS-G001",
         "KS-G002",
         "KS-G003",
@@ -18841,6 +19823,11 @@
         "KS-G007",
         "KS-G008",
         "KS-G009"
+      ],
+      "unified_group_ids": [
+        "KS-G007",
+        "KS-G008",
+        "KS-G009"
       ]
     },
     {
@@ -18862,6 +19849,23 @@
         }
       ],
       "group_ids": [
+        "KS-G168",
+        "KS-G169",
+        "KS-G170",
+        "KS-G171",
+        "KS-G172",
+        "KS-G173",
+        "KS-G174",
+        "KS-G175",
+        "KS-G176",
+        "KS-G177",
+        "KS-G178",
+        "KS-G179",
+        "KS-G180",
+        "KS-G181",
+        "KS-G182"
+      ],
+      "unified_group_ids": [
         "KS-G168",
         "KS-G169",
         "KS-G170",
@@ -18927,6 +19931,37 @@
         "KS-G033",
         "KS-G034",
         "KS-G035"
+      ],
+      "unified_group_ids": [
+        "KS-G007",
+        "KS-G008",
+        "KS-G009",
+        "KS-G010",
+        "KS-G011",
+        "KS-G012",
+        "KS-G013",
+        "KS-G014",
+        "KS-G015",
+        "KS-G016",
+        "KS-G017",
+        "KS-G018",
+        "KS-G019",
+        "KS-G020",
+        "KS-G021",
+        "KS-G022",
+        "KS-G023",
+        "KS-G024",
+        "KS-G025",
+        "KS-G026",
+        "KS-G027",
+        "KS-G028",
+        "KS-G029",
+        "KS-G030",
+        "KS-G031",
+        "KS-G032",
+        "KS-G033",
+        "KS-G034",
+        "KS-G035"
       ]
     },
     {
@@ -18948,6 +19983,11 @@
         }
       ],
       "group_ids": [
+        "KS-G007",
+        "KS-G008",
+        "KS-G009"
+      ],
+      "unified_group_ids": [
         "KS-G007",
         "KS-G008",
         "KS-G009"
@@ -18978,6 +20018,14 @@
         "KS-G228",
         "KS-G229",
         "KS-G230"
+      ],
+      "unified_group_ids": [
+        "KS-G225",
+        "KS-G226",
+        "KS-G227",
+        "KS-G228",
+        "KS-G229",
+        "KS-G230"
       ]
     },
     {
@@ -18999,6 +20047,11 @@
         }
       ],
       "group_ids": [
+        "KS-G231",
+        "KS-G232",
+        "KS-G233"
+      ],
+      "unified_group_ids": [
         "KS-G231",
         "KS-G232",
         "KS-G233"
@@ -19036,6 +20089,58 @@
         }
       ],
       "group_ids": [
+        "KS-G010",
+        "KS-G011",
+        "KS-G153",
+        "KS-G013",
+        "KS-G022",
+        "KS-G030",
+        "KS-G034",
+        "KS-G035",
+        "KS-G036",
+        "KS-G037",
+        "KS-G038",
+        "KS-G183",
+        "KS-G040",
+        "KS-G041",
+        "KS-G042",
+        "KS-G043",
+        "KS-G044",
+        "KS-G045",
+        "KS-G049",
+        "KS-G050",
+        "KS-G056",
+        "KS-G057",
+        "KS-G061",
+        "KS-G062",
+        "KS-G184",
+        "KS-G185",
+        "KS-G064",
+        "KS-G068",
+        "KS-G069",
+        "KS-G070",
+        "KS-G156",
+        "KS-G157",
+        "KS-G072",
+        "KS-G074",
+        "KS-G079",
+        "KS-G154",
+        "KS-G155",
+        "KS-G080",
+        "KS-G081",
+        "KS-G082",
+        "KS-G083",
+        "KS-G084",
+        "KS-G090",
+        "KS-G091",
+        "KS-G092",
+        "KS-G093",
+        "KS-G094",
+        "KS-G095",
+        "KS-G097",
+        "KS-G160"
+      ],
+      "unified_group_ids": [
         "KS-G010",
         "KS-G011",
         "KS-G153",
@@ -19169,6 +20274,42 @@
         "KS-G124",
         "KS-G130",
         "KS-G132"
+      ],
+      "unified_group_ids": [
+        "KS-G186",
+        "KS-G187",
+        "KS-G188",
+        "KS-G189",
+        "KS-G190",
+        "KS-G191",
+        "KS-G192",
+        "KS-G193",
+        "KS-G194",
+        "KS-G195",
+        "KS-G196",
+        "KS-G197",
+        "KS-G198",
+        "KS-G199",
+        "KS-G200",
+        "KS-G201",
+        "KS-G202",
+        "KS-G203",
+        "KS-G204",
+        "KS-G205",
+        "KS-G206",
+        "KS-G207",
+        "KS-G208",
+        "KS-G209",
+        "KS-G210",
+        "KS-G211",
+        "KS-G212",
+        "KS-G213",
+        "KS-G214",
+        "KS-G105",
+        "KS-G106",
+        "KS-G108",
+        "KS-G110",
+        "KS-G215"
       ]
     },
     {
@@ -19191,6 +20332,31 @@
       ],
       "group_ids": [
         "KS-G034",
+        "KS-G056",
+        "KS-G057",
+        "KS-G058",
+        "KS-G059",
+        "KS-G060",
+        "KS-G061",
+        "KS-G062",
+        "KS-G063",
+        "KS-G064",
+        "KS-G065",
+        "KS-G066",
+        "KS-G067",
+        "KS-G068",
+        "KS-G069",
+        "KS-G070",
+        "KS-G071",
+        "KS-G072",
+        "KS-G073",
+        "KS-G074",
+        "KS-G075",
+        "KS-G076",
+        "KS-G077",
+        "KS-G078"
+      ],
+      "unified_group_ids": [
         "KS-G056",
         "KS-G057",
         "KS-G058",
@@ -19255,6 +20421,28 @@
         "KS-G053",
         "KS-G054",
         "KS-G055"
+      ],
+      "unified_group_ids": [
+        "KS-G036",
+        "KS-G037",
+        "KS-G038",
+        "KS-G039",
+        "KS-G040",
+        "KS-G041",
+        "KS-G042",
+        "KS-G043",
+        "KS-G044",
+        "KS-G045",
+        "KS-G046",
+        "KS-G047",
+        "KS-G048",
+        "KS-G049",
+        "KS-G050",
+        "KS-G051",
+        "KS-G052",
+        "KS-G053",
+        "KS-G054",
+        "KS-G055"
       ]
     },
     {
@@ -19277,6 +20465,29 @@
       ],
       "group_ids": [
         "KS-G055",
+        "KS-G085",
+        "KS-G158",
+        "KS-G087",
+        "KS-G088",
+        "KS-G089",
+        "KS-G159",
+        "KS-G090",
+        "KS-G091",
+        "KS-G092",
+        "KS-G093",
+        "KS-G094",
+        "KS-G095",
+        "KS-G097",
+        "KS-G160",
+        "KS-G098",
+        "KS-G103",
+        "KS-G105",
+        "KS-G106",
+        "KS-G108",
+        "KS-G109",
+        "KS-G110"
+      ],
+      "unified_group_ids": [
         "KS-G085",
         "KS-G158",
         "KS-G087",
@@ -19343,6 +20554,32 @@
         "KS-G100",
         "KS-G101",
         "KS-G102"
+      ],
+      "unified_group_ids": [
+        "KS-G079",
+        "KS-G080",
+        "KS-G081",
+        "KS-G082",
+        "KS-G083",
+        "KS-G084",
+        "KS-G085",
+        "KS-G086",
+        "KS-G087",
+        "KS-G088",
+        "KS-G089",
+        "KS-G090",
+        "KS-G091",
+        "KS-G092",
+        "KS-G093",
+        "KS-G094",
+        "KS-G095",
+        "KS-G096",
+        "KS-G097",
+        "KS-G098",
+        "KS-G099",
+        "KS-G100",
+        "KS-G101",
+        "KS-G102"
       ]
     },
     {
@@ -19364,6 +20601,10 @@
         }
       ],
       "group_ids": [
+        "KS-G234",
+        "KS-G235"
+      ],
+      "unified_group_ids": [
         "KS-G234",
         "KS-G235"
       ]
@@ -19391,6 +20632,12 @@
         "KS-G082",
         "KS-G236",
         "KS-G237"
+      ],
+      "unified_group_ids": [
+        "KS-G081",
+        "KS-G082",
+        "KS-G236",
+        "KS-G237"
       ]
     },
     {
@@ -19412,6 +20659,20 @@
         }
       ],
       "group_ids": [
+        "KS-G238",
+        "KS-G239",
+        "KS-G240",
+        "KS-G241",
+        "KS-G242",
+        "KS-G243",
+        "KS-G244",
+        "KS-G245",
+        "KS-G246",
+        "KS-G247",
+        "KS-G248",
+        "KS-G249"
+      ],
+      "unified_group_ids": [
         "KS-G238",
         "KS-G239",
         "KS-G240",
@@ -19451,6 +20712,14 @@
         "KS-G253",
         "KS-G254",
         "KS-G255"
+      ],
+      "unified_group_ids": [
+        "KS-G250",
+        "KS-G251",
+        "KS-G252",
+        "KS-G253",
+        "KS-G254",
+        "KS-G255"
       ]
     },
     {
@@ -19472,6 +20741,39 @@
         }
       ],
       "group_ids": [
+        "KS-G103",
+        "KS-G104",
+        "KS-G105",
+        "KS-G106",
+        "KS-G107",
+        "KS-G108",
+        "KS-G109",
+        "KS-G110",
+        "KS-G111",
+        "KS-G112",
+        "KS-G113",
+        "KS-G114",
+        "KS-G115",
+        "KS-G116",
+        "KS-G117",
+        "KS-G118",
+        "KS-G119",
+        "KS-G120",
+        "KS-G121",
+        "KS-G122",
+        "KS-G123",
+        "KS-G124",
+        "KS-G125",
+        "KS-G126",
+        "KS-G127",
+        "KS-G128",
+        "KS-G129",
+        "KS-G130",
+        "KS-G131",
+        "KS-G132",
+        "KS-G133"
+      ],
+      "unified_group_ids": [
         "KS-G103",
         "KS-G104",
         "KS-G105",
@@ -19540,6 +20842,24 @@
         "KS-G127",
         "KS-G128",
         "KS-G129"
+      ],
+      "unified_group_ids": [
+        "KS-G111",
+        "KS-G112",
+        "KS-G113",
+        "KS-G114",
+        "KS-G116",
+        "KS-G118",
+        "KS-G119",
+        "KS-G120",
+        "KS-G121",
+        "KS-G122",
+        "KS-G161",
+        "KS-G125",
+        "KS-G126",
+        "KS-G127",
+        "KS-G128",
+        "KS-G129"
       ]
     },
     {
@@ -19562,6 +20882,34 @@
       ],
       "group_ids": [
         "KS-G111",
+        "KS-G256",
+        "KS-G257",
+        "KS-G258",
+        "KS-G135",
+        "KS-G136",
+        "KS-G259",
+        "KS-G260",
+        "KS-G138",
+        "KS-G261",
+        "KS-G262",
+        "KS-G263",
+        "KS-G264",
+        "KS-G265",
+        "KS-G266",
+        "KS-G267",
+        "KS-G268",
+        "KS-G140",
+        "KS-G269",
+        "KS-G142",
+        "KS-G270",
+        "KS-G143",
+        "KS-G146",
+        "KS-G271",
+        "KS-G147",
+        "KS-G272",
+        "KS-G148"
+      ],
+      "unified_group_ids": [
         "KS-G256",
         "KS-G257",
         "KS-G258",
@@ -19620,6 +20968,19 @@
         "KS-G121",
         "KS-G122",
         "KS-G161"
+      ],
+      "unified_group_ids": [
+        "KS-G111",
+        "KS-G216",
+        "KS-G112",
+        "KS-G217",
+        "KS-G114",
+        "KS-G116",
+        "KS-G118",
+        "KS-G119",
+        "KS-G121",
+        "KS-G122",
+        "KS-G161"
       ]
     },
     {
@@ -19647,6 +21008,14 @@
         "KS-G128",
         "KS-G129",
         "KS-G218"
+      ],
+      "unified_group_ids": [
+        "KS-G125",
+        "KS-G126",
+        "KS-G127",
+        "KS-G128",
+        "KS-G129",
+        "KS-G218"
       ]
     },
     {
@@ -19668,6 +21037,27 @@
         }
       ],
       "group_ids": [
+        "KS-G134",
+        "KS-G135",
+        "KS-G136",
+        "KS-G137",
+        "KS-G138",
+        "KS-G139",
+        "KS-G140",
+        "KS-G141",
+        "KS-G142",
+        "KS-G143",
+        "KS-G144",
+        "KS-G145",
+        "KS-G146",
+        "KS-G147",
+        "KS-G148",
+        "KS-G149",
+        "KS-G150",
+        "KS-G151",
+        "KS-G152"
+      ],
+      "unified_group_ids": [
         "KS-G134",
         "KS-G135",
         "KS-G136",
@@ -19728,6 +21118,28 @@
         "KS-G164",
         "KS-G165",
         "KS-G166"
+      ],
+      "unified_group_ids": [
+        "KS-G134",
+        "KS-G135",
+        "KS-G136",
+        "KS-G137",
+        "KS-G138",
+        "KS-G139",
+        "KS-G140",
+        "KS-G141",
+        "KS-G142",
+        "KS-G143",
+        "KS-G145",
+        "KS-G146",
+        "KS-G147",
+        "KS-G162",
+        "KS-G148",
+        "KS-G150",
+        "KS-G163",
+        "KS-G164",
+        "KS-G165",
+        "KS-G166"
       ]
     },
     {
@@ -19749,6 +21161,24 @@
         }
       ],
       "group_ids": [
+        "KS-G134",
+        "KS-G136",
+        "KS-G137",
+        "KS-G219",
+        "KS-G220",
+        "KS-G138",
+        "KS-G221",
+        "KS-G139",
+        "KS-G140",
+        "KS-G141",
+        "KS-G142",
+        "KS-G143",
+        "KS-G222",
+        "KS-G146",
+        "KS-G147",
+        "KS-G148"
+      ],
+      "unified_group_ids": [
         "KS-G134",
         "KS-G136",
         "KS-G137",
@@ -19790,6 +21220,12 @@
         "KS-G164",
         "KS-G223",
         "KS-G166"
+      ],
+      "unified_group_ids": [
+        "KS-G150",
+        "KS-G164",
+        "KS-G223",
+        "KS-G166"
       ]
     },
     {
@@ -19811,6 +21247,16 @@
         }
       ],
       "group_ids": [
+        "KS-G150",
+        "KS-G163",
+        "KS-G223",
+        "KS-G273",
+        "KS-G274",
+        "KS-G275",
+        "KS-G276",
+        "KS-G277"
+      ],
+      "unified_group_ids": [
         "KS-G150",
         "KS-G163",
         "KS-G223",
@@ -22065,7 +23511,324 @@
         "before": "KS-G259",
         "after": "KS-G136"
       }
-    ]
+    ],
+    "unified_filter_sections": {
+      "rule": "Retain a source-section membership only within its block in the shared event order; original Gospel memberships are preserved.",
+      "boundaries": [
+        {
+          "source_section_id": "Mt-S01",
+          "first_number": 2,
+          "last_number": 22
+        },
+        {
+          "source_section_id": "Mt-S02",
+          "first_number": 23,
+          "last_number": 61
+        },
+        {
+          "source_section_id": "Mt-S03",
+          "first_number": 62,
+          "last_number": 82
+        },
+        {
+          "source_section_id": "Mt-S04",
+          "first_number": 83,
+          "last_number": 109
+        },
+        {
+          "source_section_id": "Mt-S05",
+          "first_number": 110,
+          "last_number": 170
+        },
+        {
+          "source_section_id": "Mt-S06",
+          "first_number": 171,
+          "last_number": 228
+        },
+        {
+          "source_section_id": "Mt-S07",
+          "first_number": 229,
+          "last_number": 276
+        },
+        {
+          "source_section_id": "Mk-S01",
+          "first_number": 23,
+          "last_number": 34
+        },
+        {
+          "source_section_id": "Mk-S02",
+          "first_number": 35,
+          "last_number": 121
+        },
+        {
+          "source_section_id": "Mk-S03",
+          "first_number": 122,
+          "last_number": 198
+        },
+        {
+          "source_section_id": "Mk-S04",
+          "first_number": 199,
+          "last_number": 228
+        },
+        {
+          "source_section_id": "Mk-S05",
+          "first_number": 229,
+          "last_number": 276
+        },
+        {
+          "source_section_id": "Lk-S01",
+          "first_number": 1,
+          "last_number": 2
+        },
+        {
+          "source_section_id": "Lk-S02",
+          "first_number": 3,
+          "last_number": 22
+        },
+        {
+          "source_section_id": "Lk-S03",
+          "first_number": 23,
+          "last_number": 34
+        },
+        {
+          "source_section_id": "Lk-S04",
+          "first_number": 35,
+          "last_number": 142
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "first_number": 143,
+          "last_number": 198
+        },
+        {
+          "source_section_id": "Lk-S06",
+          "first_number": 199,
+          "last_number": 215
+        },
+        {
+          "source_section_id": "Lk-S07",
+          "first_number": 216,
+          "last_number": 228
+        },
+        {
+          "source_section_id": "Lk-S08",
+          "first_number": 229,
+          "last_number": 263
+        },
+        {
+          "source_section_id": "Lk-S09",
+          "first_number": 264,
+          "last_number": 276
+        },
+        {
+          "source_section_id": "Iv-S01",
+          "first_number": 1,
+          "last_number": 25
+        },
+        {
+          "source_section_id": "Iv-S02",
+          "first_number": 26,
+          "last_number": 31
+        },
+        {
+          "source_section_id": "Iv-S03",
+          "first_number": 32,
+          "last_number": 111
+        },
+        {
+          "source_section_id": "Iv-S04",
+          "first_number": 112,
+          "last_number": 115
+        },
+        {
+          "source_section_id": "Iv-S05",
+          "first_number": 116,
+          "last_number": 150
+        },
+        {
+          "source_section_id": "Iv-S06",
+          "first_number": 151,
+          "last_number": 168
+        },
+        {
+          "source_section_id": "Iv-S07",
+          "first_number": 169,
+          "last_number": 224
+        },
+        {
+          "source_section_id": "Iv-S08",
+          "first_number": 225,
+          "last_number": 263
+        },
+        {
+          "source_section_id": "Iv-S09",
+          "first_number": 264,
+          "last_number": 276
+        }
+      ],
+      "relocated_memberships": [
+        {
+          "source_section_id": "Mt-S04",
+          "group_id": "KS-G034",
+          "number": 60
+        },
+        {
+          "source_section_id": "Mk-S03",
+          "group_id": "KS-G055",
+          "number": 82
+        },
+        {
+          "source_section_id": "Lk-S03",
+          "group_id": "KS-G001",
+          "number": 2
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G039",
+          "number": 66
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G058",
+          "number": 85
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G059",
+          "number": 86
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G120",
+          "number": 210
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G025",
+          "number": 51
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G064",
+          "number": 93
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G067",
+          "number": 96
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G066",
+          "number": 95
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G028",
+          "number": 54
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G123",
+          "number": 213
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G052",
+          "number": 79
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G027",
+          "number": 53
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G130",
+          "number": 221
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G053",
+          "number": 80
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G017",
+          "number": 43
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G072",
+          "number": 103
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G073",
+          "number": 104
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G033",
+          "number": 59
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G124",
+          "number": 214
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G117",
+          "number": 207
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G054",
+          "number": 81
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G099",
+          "number": 139
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G029",
+          "number": 55
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G015",
+          "number": 41
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G019",
+          "number": 45
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G098",
+          "number": 138
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G100",
+          "number": 140
+        },
+        {
+          "source_section_id": "Lk-S05",
+          "group_id": "KS-G132",
+          "number": 223
+        },
+        {
+          "source_section_id": "Iv-S08",
+          "group_id": "KS-G111",
+          "number": 199
+        }
+      ]
+    }
   },
   "event_order": {
     "gospel_priority": [
@@ -22075,5 +23838,83 @@
       "IV"
     ],
     "rule": "An event appears once; all Gospel parallels are attached at its first placement."
-  }
+  },
+  "filter_categories": [
+    {
+      "id": "proslov",
+      "title": "Proslov",
+      "stage_ids": [
+        "ks-lk-s01"
+      ]
+    },
+    {
+      "id": "rodenje",
+      "title": "Rođenje i djetinjstvo",
+      "stage_ids": [
+        "ks-mt-s01",
+        "ks-lk-s02"
+      ]
+    },
+    {
+      "id": "priprava",
+      "title": "Priprava Isusova djelovanja",
+      "stage_ids": [
+        "ks-mk-s01",
+        "ks-lk-s03"
+      ]
+    },
+    {
+      "id": "galileja",
+      "title": "Galilejsko djelovanje, pouke i čudesa",
+      "stage_ids": [
+        "ks-mt-s02",
+        "ks-mt-s03",
+        "ks-mt-s04",
+        "ks-mt-s05",
+        "ks-mk-s02"
+      ]
+    },
+    {
+      "id": "putovanja",
+      "title": "Putovanja i put prema Jeruzalemu",
+      "stage_ids": [
+        "ks-mk-s03",
+        "ks-lk-s05",
+        "ks-iv-s03"
+      ]
+    },
+    {
+      "id": "blagdani",
+      "title": "Blagdani i Isusove objave",
+      "stage_ids": [
+        "ks-iv-s02",
+        "ks-iv-s04",
+        "ks-iv-s05",
+        "ks-iv-s06",
+        "ks-iv-s07"
+      ]
+    },
+    {
+      "id": "zavrsetak",
+      "title": "Završetak djelovanja i posljednje pouke",
+      "stage_ids": [
+        "ks-mt-s06",
+        "ks-mk-s04",
+        "ks-lk-s06",
+        "ks-lk-s07"
+      ]
+    },
+    {
+      "id": "muka-uskrsnuce",
+      "title": "Muka i uskrsnuće",
+      "stage_ids": [
+        "ks-mt-s07",
+        "ks-mk-s05",
+        "ks-lk-s08",
+        "ks-lk-s09",
+        "ks-iv-s08",
+        "ks-iv-s09"
+      ]
+    }
+  ]
 }
