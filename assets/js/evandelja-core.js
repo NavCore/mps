@@ -71,7 +71,14 @@ export function makeModel(data) {
   const individuals = [...books.values()].flatMap(book => book.items);
   const individualMap = new Map(individuals.map(item => [item.id, item]));
   if (individualMap.size !== individuals.length) throw new Error('Duplicate individual entry ID');
-  return { books, originals, originalMap, originalToMerged, groups, groupMap: new Map(groups.map(group => [group.id, group])), stages: data.stages, aliases: new Map(Object.entries(data.legacy_aliases || {})), individuals, individualMap, sourceToIndividual };
+  const groupMap = new Map(groups.map(group => [group.id, group]));
+  const readingOrders = new Map(Object.entries(data.reading_orders || {}).map(([book, ids]) => {
+    if (!books.has(book) || ids.length !== groups.length || new Set(ids).size !== groups.length || ids.some(id => !groupMap.has(id))) throw new Error('Invalid reading order: ' + book);
+    return [book, ids.map(id => groupMap.get(id))];
+  }));
+  const defaultReadingOrder = data.default_reading_order || 'LK';
+  if (readingOrders.size && !readingOrders.has(defaultReadingOrder)) throw new Error('Missing default reading order');
+  return { books, originals, originalMap, originalToMerged, groups, groupMap, readingOrders, defaultReadingOrder, stages: data.stages, aliases: new Map(Object.entries(data.legacy_aliases || {})), individuals, individualMap, sourceToIndividual };
 }
 export function filterModel(model, state) {
   const terms = queryTokens(state.query);
@@ -81,7 +88,8 @@ export function filterModel(model, state) {
   const bookCodes = { mt:'MT', matej:'MT', mk:'MK', marko:'MK', lk:'LK', luka:'LK', iv:'IV', ivan:'IV' };
   const referenceMatches = ref => ref.book === bookCodes[reference[1]] && ref.chapter === Number(reference[2]) && (!reference[3] || (ref.start <= Number(reference[4] || reference[3]) && ref.end >= Number(reference[3])));
   const matches = item => reference ? (item.references || [item]).some(referenceMatches) : terms.every(term => item.searchIndex.includes(term));
-  const merged = model.groups.filter(group => (!state.stage || group.stageIds.has(String(state.stage))) && matches(group));
+  const orderedGroups = model.readingOrders.get(state.order || model.defaultReadingOrder) || model.groups;
+  const merged = orderedGroups.filter(group => (!state.stage || group.stageIds.has(String(state.stage))) && matches(group));
   const individual = model.individuals.filter(item => (!state.book || item.book === state.book) && (!state.book || !state.chapter || item.chapter === Number(state.chapter)) && matches(item));
   return { merged, individual };
 }
@@ -90,7 +98,8 @@ export function initialState(model, params) {
   const book = view === 'individual' && model.books.has(params.get('evandelje')) ? params.get('evandelje') : '';
   const max = book ? model.books.get(book).chapters : 0;
   const chapter = params.get('poglavlje') || '';
-  return { view, query: (params.get('q') || '').slice(0, 250), book, stage: model.stages.some(stage => String(stage.id) === params.get('odjeljak')) ? params.get('odjeljak') : '', chapter: book && /^\d+$/.test(chapter) && Number(chapter) > 0 && Number(chapter) <= max ? chapter : '' };
+  const order = model.readingOrders.has(params.get('redoslijed')) ? params.get('redoslijed') : model.defaultReadingOrder;
+  return { view, order, query: (params.get('q') || '').slice(0, 250), book, stage: model.stages.some(stage => String(stage.id) === params.get('odjeljak')) ? params.get('odjeljak') : '', chapter: book && /^\d+$/.test(chapter) && Number(chapter) > 0 && Number(chapter) <= max ? chapter : '' };
 }
 export function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])); }
 
@@ -103,5 +112,5 @@ export function resolveId(model, id) {
 }
 export function renderReference(ref) {
   const label = ref.label || ref.reference, title = ref.original_title || ref.title || '';
-  return `<a class="ref" href="${escapeHtml(ref.url || ref.source_url)}" title="${escapeHtml(title)}" aria-label="${escapeHtml(label + (title ? ' — ' + title : ''))}" target="_blank" rel="noopener noreferrer"><span class="ref-label">${escapeHtml(label)}</span><span class="external" aria-hidden="true">↗</span></a>`;
+  return `<a class="ref" href="${escapeHtml(ref.url || ref.source_url)}" data-ref-title="${escapeHtml(title)}" data-ref-label="${escapeHtml(label)}" data-ref-book="${escapeHtml(ref.book)}" aria-label="${escapeHtml(label + (title ? ' — ' + title : ''))}" target="_blank" rel="noopener noreferrer"><span class="ref-label">${escapeHtml(label)}</span><span class="external" aria-hidden="true">↗</span></a>`;
 }

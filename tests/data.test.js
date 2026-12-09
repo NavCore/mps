@@ -13,7 +13,6 @@ test('manifest advertises only existing valid datasets with matching content ver
     assert.match(entry.url, /^[a-z-]+\.json$/);
     const data = JSON.parse(await readFile(new URL(entry.url, manifestUrl), 'utf8'));
     assert.equal(data.version, entry.version);
-    if (entry === manifest.datasets.evandelja) assert.equal(makeModel(data).groups.length, 277);
+    if (entry === manifest.datasets.evandelja) assert.equal(makeModel(data).groups.length, 276);
   }
 });
-

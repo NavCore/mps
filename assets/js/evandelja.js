@@ -1,4 +1,4 @@
-import { makeModel, filterModel, initialState, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-ks1';
+import { makeModel, filterModel, initialState, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-ks3';
 
 try {
   const response = await fetch(new URL('../data/evandelja.json', import.meta.url), { cache: 'no-cache' });
@@ -14,13 +14,16 @@ function startReader(data) {
   const search = document.getElementById('gospel-search');
   const bookSelect = document.getElementById('gospel-select');
   const bookField = document.getElementById('gospel-field');
+  const orderField = document.getElementById('reading-order-field');
+  const orderSelect = document.getElementById('reading-order-select');
+  const orderNote = document.getElementById('reading-order-note');
   const chapterSelect = document.getElementById('chapter-select');
   const chapterLabel = document.getElementById('chapter-label');
   const status = document.getElementById('reading-status');
   const panels = { merged: document.getElementById('panel-merged'), individual: document.getElementById('panel-individual') };
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const mergedNodes = new Map(), individualNodes = new Map();
-  let results, searchTimer;
+  let results, searchTimer, renderedOrder;
   const countLabel = (count, singular, few, many) => `${count} ${count % 10 === 1 && count % 100 !== 11 ? singular : [2,3,4].includes(count % 10) && ![12,13,14].includes(count % 100) ? few : many}`;
 
   const refHtml = renderReference;
@@ -38,6 +41,9 @@ function startReader(data) {
 
   function chapterOptions() {
     bookField.hidden = state.view !== 'individual';
+    orderField.hidden = state.view !== 'merged';
+    orderNote.hidden = state.view !== 'merged';
+    orderSelect.value = state.order;
     bookSelect.value = state.book;
     if (state.view === 'merged') {
       chapterLabel.textContent = 'Glavni naslov'; chapterSelect.disabled = false;
@@ -56,12 +62,26 @@ function startReader(data) {
       params.set('prikaz', 'zasebno');
       if (state.book) params.set('evandelje', state.book);
       if (state.chapter && state.book) params.set('poglavlje', state.chapter);
-    } else if (state.stage) params.set('odjeljak', state.stage);
+    } else {
+      if (state.stage) params.set('odjeljak', state.stage);
+      if (state.order !== model.defaultReadingOrder) params.set('redoslijed', state.order);
+    }
     if (state.query.trim()) params.set('q', state.query.trim());
     const query = params.toString();
     history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
   }
   function renderFilters(writeUrl = true) {
+    hideReferenceTooltip();
+    const ordered = model.readingOrders.get(state.order) || model.groups;
+    if (renderedOrder !== state.order) {
+      const list = panels.merged.querySelector('[data-merged-list]');
+      for (const [index, group] of ordered.entries()) {
+        const node = mergedNodes.get(group.id);
+        node.querySelector('.entry-number').textContent = `${index + 1}.`;
+        list.append(node);
+      }
+      renderedOrder = state.order;
+    }
     results = filterModel(model, state);
     const mergedSet = new Set(results.merged.map(group => group.id)); const originalSet = new Set(results.individual.map(item => item.id));
     for (const [id, node] of mergedNodes) node.hidden = !mergedSet.has(id);
@@ -79,11 +99,13 @@ function startReader(data) {
     const count = results[state.view].length; const total = state.view === 'merged' ? model.groups.length : model.individuals.length;
     status.innerHTML = `Prikazano <strong>${count}</strong> od ${total} ${state.view === 'merged' ? 'cjelina' : 'stavki'}${state.view === 'individual' && state.book ? ' · ' + esc(model.books.get(state.book).name) : ''}`;
     document.getElementById('no-results').hidden = count !== 0;
-    document.getElementById('print-title').textContent = state.view === 'merged' ? 'Evanđelja — objedinjeni pregled' : 'Evanđelja — zasebni pregledi';
+    const gospelName = { MT: 'Mateju', MK: 'Marku', LK: 'Luki', IV: 'Ivanu' }[state.order];
+    orderNote.textContent = `Osnova redoslijeda: Evanđelje po ${gospelName}. Povezani odlomci drugih Evanđelja mogu slijediti drukčiji izvorni redoslijed.`;
+    document.getElementById('print-title').textContent = state.view === 'merged' ? `Evanđelja — povezani pregled po ${gospelName}` : 'Evanđelja — zasebni pregledi';
     if (writeUrl) updateUrl();
   }
   function setView(view) { state.view = view; chapterOptions(); renderFilters(); }
-  function reset() { state.query = ''; state.book = ''; state.stage = ''; state.chapter = ''; search.value = ''; bookSelect.value = ''; chapterOptions(); renderFilters(); }
+  function reset() { state.query = ''; state.book = ''; state.stage = ''; state.chapter = ''; state.order = model.defaultReadingOrder; search.value = ''; bookSelect.value = ''; chapterOptions(); renderFilters(); }
   function goTo(id, scroll = true) {
     id = resolveId(model, id);
     const group = model.groupMap.get(id), original = model.originalMap.get(id) || model.individualMap.get(id);
@@ -107,6 +129,7 @@ function startReader(data) {
   search.addEventListener('input', () => { clearTimeout(searchTimer); state.query = search.value; searchTimer = setTimeout(() => renderFilters(), 100); });
   bookSelect.addEventListener('change', () => { clearTimeout(searchTimer); state.book = bookSelect.value; state.chapter = ''; chapterOptions(); renderFilters(); });
   chapterSelect.addEventListener('change', () => { if (state.view === 'merged') state.stage = chapterSelect.value; else state.chapter = chapterSelect.value; renderFilters(); });
+  orderSelect.addEventListener('change', () => { state.order = orderSelect.value; renderFilters(); });
   document.getElementById('reset-filters').addEventListener('click', reset);
   document.querySelector('[data-reset-reader]').addEventListener('click', reset);
   document.getElementById('print-reader').addEventListener('click', () => window.print());
@@ -119,7 +142,96 @@ function startReader(data) {
   document.querySelectorAll('[data-merged-total]').forEach(node => { node.textContent = model.groups.length; });
   document.querySelectorAll('[data-main-filter-total]').forEach(node => { node.textContent = model.stages.length; });
   document.querySelectorAll('[data-individual-total]').forEach(node => { node.textContent = model.individuals.length; });
+  const hideReferenceTooltip = setupReferenceTooltips(reader);
   search.value = state.query; bookSelect.value = state.book; chapterOptions(); renderFilters();
   reader.hidden = false; document.getElementById('reader-loading').hidden = true;
   if (location.hash) goTo(hashTarget());
+}
+
+function setupReferenceTooltips(reader) {
+  const tooltip = document.createElement('div');
+  tooltip.id = 'reference-tooltip';
+  tooltip.className = 'reference-tooltip';
+  tooltip.setAttribute('role', 'tooltip');
+  tooltip.hidden = true;
+  const book = document.createElement('span');
+  book.className = 'reference-tooltip-book';
+  const title = document.createElement('strong');
+  const label = document.createElement('span');
+  label.className = 'reference-tooltip-label';
+  tooltip.append(book, title, label);
+  document.body.append(tooltip);
+  let active, hideTimer, dismissed;
+
+  function hide() {
+    clearTimeout(hideTimer);
+    tooltip.hidden = true;
+    if (active) {
+      const ids = (active.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== tooltip.id);
+      if (ids.length) active.setAttribute('aria-describedby', ids.join(' '));
+      else active.removeAttribute('aria-describedby');
+    }
+    active = undefined;
+  }
+  function scheduleHide() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hide, 140);
+  }
+  function positionTooltip() {
+    if (!active || tooltip.hidden) return;
+    const viewportWidth = document.documentElement.clientWidth || innerWidth;
+    const viewportHeight = document.documentElement.clientHeight || innerHeight;
+    const maxWidth = matchMedia('(max-width: 760px)').matches ? 300 : 330;
+    tooltip.style.maxWidth = `${Math.max(1, Math.min(maxWidth, viewportWidth - 24))}px`;
+    const bounds = active.getBoundingClientRect();
+    const height = tooltip.offsetHeight, width = tooltip.offsetWidth;
+    const left = Math.max(12, Math.min(viewportWidth - width - 12, bounds.left + bounds.width / 2 - width / 2));
+    const above = bounds.top >= height + 18;
+    const top = above ? bounds.top - height - 10 : bounds.bottom + 10;
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${Math.max(8, Math.min(viewportHeight - height - 8, top))}px`;
+    tooltip.dataset.placement = above ? 'above' : 'below';
+  }
+  function show(ref) {
+    if (!ref || !reader.contains(ref) || dismissed === ref) return;
+    clearTimeout(hideTimer);
+    if (active !== ref) hide();
+    active = ref;
+    book.textContent = { MT: 'Evanđelje po Mateju', MK: 'Evanđelje po Marku', LK: 'Evanđelje po Luki', IV: 'Evanđelje po Ivanu' }[ref.dataset.refBook] || '';
+    title.textContent = ref.dataset.refTitle;
+    label.textContent = ref.dataset.refLabel;
+    tooltip.hidden = false;
+    positionTooltip();
+    const ids = new Set((ref.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+    ids.add(tooltip.id);
+    ref.setAttribute('aria-describedby', [...ids].join(' '));
+  }
+  reader.addEventListener('pointerover', event => {
+    if (event.pointerType !== 'touch') show(event.target.closest('.ref'));
+  });
+  reader.addEventListener('pointerout', event => {
+    const ref = event.target.closest('.ref');
+    if (!ref || ref.contains(event.relatedTarget)) return;
+    if (dismissed === ref) dismissed = undefined;
+    if (!tooltip.contains(event.relatedTarget) && document.activeElement !== ref) scheduleHide();
+  });
+  reader.addEventListener('focusin', event => show(event.target.closest('.ref')));
+  reader.addEventListener('focusout', event => {
+    dismissed = undefined;
+    if (event.target.closest('.ref')) scheduleHide();
+  });
+  tooltip.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+  tooltip.addEventListener('pointerleave', () => {
+    if (document.activeElement !== active) scheduleHide();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && active) { dismissed = active; hide(); }
+  });
+  window.addEventListener('scroll', () => {
+    if (active && document.activeElement === active) positionTooltip();
+    else hide();
+  }, { passive: true, capture: true });
+  window.addEventListener('resize', positionTooltip, { passive: true });
+  window.addEventListener('blur', hide);
+  return hide;
 }

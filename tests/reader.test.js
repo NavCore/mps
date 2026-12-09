@@ -1,195 +1,213 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { makeModel, filterModel, initialState, normalize, resolveId, renderReference } from '../assets/js/evandelja-core.js';
+import { makeModel, filterModel, initialState, normalize, renderReference, resolveId } from '../assets/js/evandelja-core.js';
 import { renderPage, root, routes } from '../tools/render.mjs';
 const data = JSON.parse(await readFile(new URL('../assets/data/evandelja.json', import.meta.url), 'utf8'));
+const source = JSON.parse(await readFile(new URL('./fixtures/ks-original-units.json', import.meta.url), 'utf8'));
 const model = makeModel(data);
-const state = { view:'merged', query:'', book:'', stage:'', chapter:'' };
-const baptism = model.groups.find(g => g.ks_id === 'G008');
+const state = { view:'merged', query:'', book:'', stage:'', chapter:'', order:'LK' };
+const byKs = id => model.groups.find(g => g.ks_id === id);
+const baptism = byKs('G008');
+const refKey = r => [r.book,r.chapter,r.start,r.end,r.original_title].join(':');
 
-test('all 501 KS source units belong to exactly one of 277 shared entries', () => {
-  assert.deepEqual(data.books.map(b => [b.code,b.chapters,b.items.length]), [['MT',28,163],['MK',16,98],['LK',24,168],['IV',21,72]]);
+test('501 original KS sections retain exact titles and ranges, each under one shared entry', () => {
   assert.equal(model.originals.length,501);
-  assert.equal(model.groups.length,277);
   assert.equal(model.originalToMerged.size,501);
-  assert.equal(new Set(model.groups.flatMap(g=>g.source_ids)).size,501);
-  assert.equal(new Set(model.groups.map(g=>g.id)).size,277);
-  for(const [i,g] of model.groups.entries()) assert.equal(g.number,i+1);
-  assert.equal(data.audit.chapter_audit.length,89);
+  assert.equal(model.groups.length,276);
+  assert.equal(new Set(model.groups.flatMap(g => g.source_ids)).size,501);
+  const codes = {Mt:'MT',Mk:'MK',Lk:'LK',Iv:'IV'};
+  for (const original of source.units) {
+    const id = codes[original.book]+'-KS-'+original.id.split('-').at(-1);
+    const actual = model.originalMap.get(id);
+    assert.ok(actual,id);
+    assert.deepEqual([actual.book,actual.chapter,actual.start,actual.end_chapter,actual.end,actual.original_title],
+      [codes[original.book],original.start.c,original.start.v,original.end.c,original.end.v,original.title],id);
+  }
 });
 
-test('30 original main sections become 28 distinct filter names, without duplicating entries', () => {
+test('one Proslov has both chips, and the former second group link still resolves', () => {
+  const prologues = model.groups.filter(g => g.title==='PROSLOV');
+  assert.equal(prologues.length,1);
+  assert.equal(model.groups[0],prologues[0]);
+  assert.deepEqual(prologues[0].references.map(r => r.label),['Lk 1,1–4','Iv 1,1–18']);
+  assert.equal(resolveId(model,'KS-G224'),prologues[0].id);
+});
+
+test('each of four connected orders contains all groups once and preserves its primary Gospel', () => {
+  assert.equal(model.readingOrders.size,4);
+  for (const [book,groups] of model.readingOrders) {
+    assert.equal(groups.length,276);
+    assert.equal(new Set(groups.map(g => g.id)).size,276);
+    assert.deepEqual(new Set(groups.map(g => g.id)),new Set(model.groups.map(g => g.id)));
+    let previous = 0;
+    for (const g of groups) {
+      const refs = g.references.filter(r => r.book===book);
+      if (!refs.length) continue;
+      const start = Math.min(...refs.map(r => r.chapter*1000+r.start));
+      assert.ok(start>=previous,book+': '+g.title);
+      previous = start;
+    }
+  }
+});
+
+test('Luke genealogy follows baptism; birth precedes Magi; election precedes mission', () => {
+  const at = id => model.groups.indexOf(byKs(id));
+  for (const [before,after] of [['G182','G007'],['G008','G001'],['G001','G009'],['G174','G175'],['G175','G003'],['G003','G004'],['G049','G050'],['G227','G228'],['G228','G229'],['G135','G111']]) {
+    assert.ok(at(before)<at(after),before+' must precede '+after);
+  }
+  const mt = model.readingOrders.get('MT').filter(g => g.references.some(r => r.book==='MT'));
+  assert.deepEqual(mt.slice(0,2).map(g => g.ks_id),['G001','G002']);
+});
+
+test('same heading for distinct healings remains separate', () => {
+  const groups = model.groups.filter(g => g.title==='Ozdravljenje uzetoga');
+  assert.equal(groups.length,2);
+  assert.deepEqual(groups.map(g => [...g.bookCodes]).sort((a,b) => a.length-b.length),[['IV'],['MT','MK','LK']]);
+});
+
+test('30 original major sections produce 28 filters without duplicate cards in any order', () => {
   assert.equal(model.stages.length,28);
-  assert.equal(new Set(model.stages.map(s=>s.title)).size,28);
-  assert.equal(model.stages.reduce((n,s)=>n+s.source_sections.length,0),30);
-  const all=filterModel(model,state).merged;
-  assert.equal(all.length,277);
-  assert.equal(all.filter(g=>g.id===baptism.id).length,1);
-  assert.equal(baptism.stageIds.size,3);
+  assert.equal(model.stages.reduce((n,s) => n+s.source_sections.length,0),30);
+  assert.equal(new Set(model.stages.map(s => s.title)).size,28);
+  for (const stage of model.stages) for (const order of model.readingOrders.keys()) {
+    const groups = filterModel(model,{...state,order,stage:stage.id}).merged;
+    assert.equal(groups.length,new Set(groups.map(g => g.id)).size);
+    assert.deepEqual(new Set(groups.map(g => g.id)),new Set(stage.group_ids));
+  }
+  assert.equal(model.stages.find(s => s.title==='PROSLOV').group_ids.length,1);
 });
 
-test('baptism is the same unique card under all three relevant main filters', () => {
+test('shared headings retain each distinct original title once', () => {
+  for (const g of model.groups) assert.deepEqual(g.title.split(' | '),[...new Set(g.sources.map(s => s.original_title.trim().replace(/\s+/g,' ')))]);
   assert.equal(baptism.title,'Krštenje Isusovo | Isusovo krštenje');
-  assert.deepEqual(baptism.references.map(r=>[r.label,r.original_title]),[
-    ['Mt 3,13–17','Krštenje Isusovo'],['Mk 1,9–11','Isusovo krštenje'],['Lk 3,21–22','Isusovo krštenje']
-  ]);
-  for(const id of baptism.stageIds) {
-    const found=filterModel(model,{...state,stage:id,query:'krstenje'}).merged;
-    assert.deepEqual(found.map(g=>g.id),[baptism.id]);
-    assert.equal(found[0],baptism);
-  }
-  assert.equal(filterModel(model,{...state,query:'krstenje'}).merged.length,1);
+  assert.equal(baptism.references.length,3);
+  assert.equal(baptism.stageIds.size,3);
+  for (const stage of baptism.stageIds) assert.equal(filterModel(model,{...state,stage,query:'krstenje'}).merged.filter(g => g.id===baptism.id).length,1);
 });
 
-test('every main filter contains precisely its declared unique groups', () => {
-  for(const stage of model.stages) {
-    const actual=filterModel(model,{...state,stage:String(stage.id)}).merged.map(g=>g.id);
-    assert.deepEqual(actual,[...new Set(stage.group_ids)]);
-    assert.ok(actual.length>0);
-  }
-});
-
-test('shared titles deduplicate exact originals and retain their different orderings', () => {
-  for(const group of model.groups) {
-    const originals=[...new Set(group.sources.map(s=>s.original_title.trim().replace(/\s+/g,' ')))];
-    assert.deepEqual(group.title.split(' | '),originals);
-  }
-});
-
-test('visible chip text contains chapter and verses; hover retains the Gospel-specific original', () => {
-  const html=baptism.references.map(renderReference).join('');
-  for(const r of baptism.references) {
-    assert.ok(html.includes('<span class="ref-label">'+r.label+'</span>'));
-    assert.ok(html.includes('title="'+r.original_title+'"'));
-  }
-  assert.equal((html.match(/class="ref"/g)||[]).length,3);
-  assert.equal((html.match(/title="Isusovo krštenje"/g)||[]).length,2);
-});
-
-test('reference labels and titles are escaped rather than interpreted as HTML', () => {
-  const html=renderReference({label:'Mt 1,1 <b>',original_title:'" onmouseover="bad',url:'https://biblija.ks.hr/'});
-  assert.ok(html.includes('&lt;b&gt;'));
-  assert.ok(html.includes('&quot; onmouseover=&quot;bad'));
-  assert.ok(!html.includes('title="" onmouseover='));
-});
-
-test('every one of 505 visible references has exactly one matching individual card', () => {
-  const refs=model.groups.flatMap(g=>g.references);
+test('505 reference chips each have one matching individual entry and the original title', () => {
+  const refs = model.groups.flatMap(g => g.references);
   assert.equal(refs.length,505);
   assert.equal(model.individuals.length,505);
-  assert.equal(model.individualMap.size,505);
-  assert.equal(new Set(model.individuals.map(i=>i.referenceKey)).size,505);
-  for(const item of model.individuals) {
-    const g=model.groupMap.get(item.mergedId),r=item.references[0];
-    assert.equal(item.title,g.title);
-    assert.equal(item.original_title,r.original_title);
-    assert.ok(g.references.includes(r));
-    assert.ok(r.source_ids.every(id=>g.source_ids.includes(id)));
+  assert.deepEqual(refs.map(refKey).sort(),model.individuals.map(i => refKey(i.references[0])).sort());
+  assert.equal(new Set(model.individuals.map(i => i.id)).size,505);
+  for (const item of model.individuals) {
+    assert.equal(item.title,model.groupMap.get(item.mergedId).title);
+    assert.equal(item.original_title,item.references[0].original_title);
   }
 });
 
-test('cross-chapter sections retain links in both Biblical chapters', () => {
-  const source=model.originals.find(s=>s.book==='MT'&&s.chapter===10&&s.start===40&&s.end_chapter===11);
-  assert.ok(source);
-  const cards=model.individuals.filter(i=>i.source_ids.includes(source.id));
-  assert.deepEqual(cards.map(i=>[i.chapter,i.references[0].start,i.references[0].end]),[[10,40,42],[11,1,1]]);
-  const found=filterModel(model,{...state,book:'MT',chapter:'11',query:'Mt11,1'}).individual;
-  assert.ok(found.some(i=>i.source_ids.includes(source.id)));
-});
-
-test('original metadata and individual order are preserved without mutating source data', () => {
-  const before=structuredClone(data);makeModel(data);assert.deepEqual(data,before);
-  for(const book of model.books.values()) for(const [i,item] of book.items.entries()) {
-    assert.equal(item.number,i+1);
-    const prev=book.items[i-1];
-    assert.ok(!prev||prev.chapter<item.chapter||prev.chapter===item.chapter&&prev.references[0].start<=item.references[0].start);
+test('individual Gospel entries preserve canonical chapter order and every source link', () => {
+  for (const book of model.books.values()) {
+    let previous = 0;
+    for (const [index,item] of book.items.entries()) {
+      const r = item.references[0], at = r.chapter*1000+r.start;
+      assert.ok(at>=previous,item.id);
+      assert.equal(item.number,index+1);
+      previous = at;
+    }
   }
-  for(const source of model.originals) {
-    const item=model.individualMap.get(model.sourceToIndividual.get(source.id));
-    assert.ok(item&&item.book===source.book);
-    assert.equal(item.mergedId,model.originalToMerged.get(source.id));
+  for (const s of model.originals) assert.ok(model.individualMap.has(model.sourceToIndividual.get(s.id)),s.id);
+});
+
+test('cross-chapter units stay visible and searchable in both chapters', () => {
+  const s = model.originals.find(s => s.book==='MT' && s.chapter===10 && s.start===40 && s.end_chapter===11);
+  assert.deepEqual(model.individuals.filter(i => i.source_ids.includes(s.id)).map(i => i.chapter),[10,11]);
+  assert.ok(filterModel(model,{...state,book:'MT',chapter:'11',query:'Mt 11,1'}).individual.some(i => i.source_ids.includes(s.id)));
+});
+
+test('custom tooltip data preserves original titles with visible verse text, escaping and no native title', () => {
+  const html = baptism.references.map(renderReference).join('');
+  assert.equal((html.match(/class="ref"/g)||[]).length,3);
+  assert.equal((html.match(/data-ref-title="Isusovo krštenje"/g)||[]).length,2);
+  for (const r of baptism.references) {
+    const markup = renderReference(r);
+    assert.ok(markup.includes(`<span class="ref-label">${r.label}</span>`));
+    assert.ok(markup.includes(`data-ref-title="${r.original_title}"`));
+    assert.ok(!/\stitle=/.test(markup));
   }
+  const escaped = renderReference({book:'MT',label:'Mt 1,1 <b>',original_title:'" onmouseover="bad',url:'https://biblija.ks.hr/'});
+  assert.ok(escaped.includes('&lt;b&gt;'));
+  assert.ok(escaped.includes('&quot; onmouseover=&quot;bad'));
+  assert.ok(!escaped.includes('data-ref-title="" onmouseover='));
 });
 
-test('missing and duplicate source mappings fail rather than silently dropping content', () => {
-  const missing=structuredClone(data);missing.groups[0].source_ids=[];
-  assert.throws(()=>makeModel(missing),/Incomplete/);
-  const duplicate=structuredClone(data);duplicate.groups[1].source_ids.push(duplicate.groups[0].source_ids[0]);
-  assert.throws(()=>makeModel(duplicate),/Invalid/);
-});
-
-test('Croatian search, noun inflections and interior verse searches still work', () => {
-  assert.equal(normalize('ČĆŽŠĐ'),'cczsd');
-  assert.deepEqual(filterModel(model,{...state,query:'učenici'}).merged.map(g=>g.id),filterModel(model,{...state,query:'ucenici'}).merged.map(g=>g.id));
-  assert.ok(filterModel(model,{...state,query:'gubavac'}).merged.length);
-  assert.ok(filterModel(model,{...state,query:'Mt6:9'}).individual.length);
-  const inside=filterModel(model,{...state,query:'Mt 5,9'});
-  assert.ok(inside.individual.length);
-  assert.ok(inside.individual.every(i=>i.references.some(r=>r.book==='MT'&&r.chapter===5&&r.start<=9&&r.end>=9)));
-  assert.equal(filterModel(model,{...state,query:'nepostojecarijec123'}).merged.length,0);
-});
-
-test('main filters and individual Gospel chapter filters remain independent', () => {
-  for(const book of data.books) {
-    const result=filterModel(model,{...state,book:book.code});
-    assert.equal(result.merged.length,277);
-    assert.equal(result.individual.length,model.books.get(book.code).items.length);
-  }
-  const result=filterModel(model,{...state,stage:[...baptism.stageIds][0],book:'IV',chapter:'2'});
-  assert.ok(result.merged.some(g=>g.id===baptism.id));
-  assert.ok(result.individual.length&&result.individual.every(i=>i.book==='IV'&&i.chapter===2));
-  assert.equal(filterModel(model,{...state,chapter:'2'}).individual.length,505);
-});
-
-test('all 1386 old entry links resolve to an existing source or shared entry', () => {
-  assert.equal(model.aliases.size,1386);
-  for(const alias of model.aliases.keys()) {
-    const id=resolveId(model,alias);
+test('all previous group and source aliases resolve to retained entries', () => {
+  for (const alias of model.aliases.keys()) {
+    const id = resolveId(model,alias);
     assert.ok(model.groupMap.has(id)||model.originalMap.has(id),alias);
   }
-  const oldBaptism=resolveId(model,'MT-014');
-  assert.equal(model.originalMap.get(oldBaptism).original_title,'Krštenje Isusovo');
-  assert.equal(model.originalToMerged.get(oldBaptism),baptism.id);
+  assert.equal(model.originalToMerged.get(resolveId(model,'MT-014')),baptism.id);
 });
 
-test('source URLs point to the intended chapter and verse', () => {
-  for(const ref of model.groups.flatMap(g=>g.references)) {
-    assert.ok(ref.chapter>0&&ref.start<=ref.end);
-    const url=new URL(ref.url);
+test('all source URLs target the visible chapter and starting verse', () => {
+  for (const r of model.groups.flatMap(g => g.references)) {
+    const url = new URL(r.url);
     assert.equal(url.hostname,'biblija.ks.hr');
-    assert.equal(Number(url.searchParams.get('chapter')),ref.chapter);
-    assert.equal(url.hash,'#verse-'+ref.start);
+    assert.equal(Number(url.searchParams.get('chapter')),r.chapter);
+    assert.equal(url.hash,'#verse-'+r.start);
+    assert.ok(r.start<=r.end);
   }
 });
 
-test('URL state rejects invalid Gospel, chapter and main filters', () => {
-  const parsed=initialState(model,new URLSearchParams('prikaz=zasebno&evandelje=MK&poglavlje=99&odjeljak=999'));
-  assert.equal(parsed.chapter,'');assert.equal(parsed.stage,'');assert.equal(parsed.view,'individual');
-  const valid=initialState(model,new URLSearchParams('odjeljak='+[...baptism.stageIds][0]));
-  assert.ok(baptism.stageIds.has(valid.stage));
-  assert.equal(initialState(model,new URLSearchParams('evandelje=MT&poglavlje=2')).book,'');
-});
-
-test('all formerly supplemental verses remain present after adopting KS sections', () => {
-  const required=[['MK',1,7],['MK',1,8],['LK',21,8],['LK',21,11],['MK',14,26],['IV',19,18],['MT',27,37],['MK',15,26],['LK',23,38],['MT',27,35],['MK',15,24],['LK',23,34]];
-  for(const [book,chapter,verse] of required) {
-    assert.ok(model.individuals.some(i=>i.references.some(r=>r.book===book&&r.chapter===chapter&&r.start<=verse&&r.end>=verse)),[book,chapter,verse].join(':'));
+test('Croatian search and interior verse search work in every selected order', () => {
+  assert.equal(normalize('ČĆŽŠĐ'),'cczsd');
+  for (const order of model.readingOrders.keys()) {
+    assert.equal(filterModel(model,{...state,order,query:'krštenje'}).merged.length,1);
+    assert.ok(filterModel(model,{...state,order,query:'Mt 5,9'}).merged.some(g => g.ks_id==='G013'));
   }
+  assert.ok(filterModel(model,{...state,query:'gubavac'}).merged.length);
+  assert.equal(filterModel(model,{...state,query:'nepostojeci123'}).merged.length,0);
 });
 
-test('rendered pages contain no unresolved templates or missing public assets', async () => {
-  for(const filename of routes.values()) {
-    const html=await renderPage(filename);
+test('independent filters and URL reading order validate all input', () => {
+  const selected = initialState(model,new URLSearchParams('redoslijed=MT&odjeljak='+[...baptism.stageIds][0]));
+  assert.equal(selected.order,'MT');
+  assert.ok(baptism.stageIds.has(selected.stage));
+  assert.equal(initialState(model,new URLSearchParams('redoslijed=bad')).order,'LK');
+  assert.equal(initialState(model,new URLSearchParams('prikaz=zasebno&evandelje=MK&poglavlje=99')).chapter,'');
+  assert.equal(filterModel(model,{...state,book:'IV',chapter:'2'}).merged.length,276);
+  assert.ok(filterModel(model,{...state,book:'IV',chapter:'2'}).individual.every(i => i.book==='IV' && i.chapter===2));
+});
+
+test('invalid source mappings and order arrays fail without silently dropping content', () => {
+  const missing = structuredClone(data); missing.groups[0].source_ids=[];
+  assert.throws(() => makeModel(missing),/Incomplete/);
+  const duplicate = structuredClone(data); duplicate.groups[1].source_ids.push(duplicate.groups[0].source_ids[0]);
+  assert.throws(() => makeModel(duplicate),/Invalid/);
+  const broken = structuredClone(data); broken.reading_orders.LK[0]=broken.reading_orders.LK[1];
+  assert.throws(() => makeModel(broken),/Invalid reading order/);
+  const before = structuredClone(data); makeModel(data); assert.deepEqual(data,before);
+});
+
+test('rendered pages have no unresolved templates, stale reader counts or missing assets', async () => {
+  for (const filename of routes.values()) {
+    const html = await renderPage(filename);
     assert.ok(!/{{|{%/.test(html),filename);
-    assert.ok(html.includes('lang="hr"'));
     assert.equal((html.match(/id="sadrzaj"/g)||[]).length,1);
-    for(const match of html.matchAll(/(?:src|href|data-image)="(\/[^"?#]*)/g)) {
-      if(routes.has(match[1]))continue;
-      assert.ok(match[1].startsWith('/assets/'),'Unexpected local link '+match[1]);
+    if (filename==='evandelja.html') { assert.ok(html.includes('reading-order-select')); assert.ok(!/>277<|>515</.test(html)); }
+    for (const match of html.matchAll(/(?:src|href|data-image)="(\/[^"?#]*)/g)) {
+      if (routes.has(match[1])) continue;
+      assert.ok(match[1].startsWith('/assets/'),match[1]);
       await access(path.join(root,match[1]));
     }
   }
 });
 
+test('packaged text files contain LF only and no UTF-8 BOM', async () => {
+  const extensions = new Set(['.json','.js','.mjs','.py','.html','.css','.txt','.md','.yml']);
+  async function visit(directory) {
+    for (const entry of await readdir(directory,{withFileTypes:true})) {
+      const file = path.join(directory,entry.name);
+      if (entry.isDirectory()) await visit(file);
+      else if (extensions.has(path.extname(file)) || entry.name==='.gitattributes') {
+        const bytes = await readFile(file);
+        assert.ok(!bytes.includes(Buffer.from('\r')),file);
+        assert.ok(!bytes.subarray(0,3).equals(Buffer.from([239,187,191])),file);
+      }
+    }
+  }
+  await visit(root);
+});

@@ -52,3 +52,14 @@ a{text-decoration:none}
 #reader .ref-label{overflow-wrap:anywhere}
 #reader .entry-heading h3{overflow-wrap:anywhere}
 #reader .stage-head h2{overflow-wrap:anywhere}
+
+
+/* Connected reading order and accessible original-title tooltips. */
+.reader-filters .order-field{flex:0 1 180px;min-width:130px}
+.reading-order-note{max-width:740px;margin:0 0 12px;color:var(--muted);font-size:12px;line-height:1.7}
+.reference-tooltip{position:fixed;z-index:500;width:max-content;max-width:min(330px,calc(100vw - 24px));padding:14px 17px;border:1px solid #d2c2a2;border-top:3px solid var(--gold);border-radius:10px;background:#fffdf8;color:var(--ink);box-shadow:0 9px 28px #1c344426;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+.reference-tooltip-book{display:block;margin-bottom:5px;color:var(--gold-dark);font-size:10px;font-weight:750;letter-spacing:.07em;text-transform:uppercase}
+.reference-tooltip strong{display:block;font-size:14px;font-weight:650}
+.reference-tooltip-label{display:block;margin-top:6px;color:var(--muted);font-size:11px}
+@media(max-width:760px){.reader-filters .order-field{flex:0 1 125px;min-width:105px}.reading-order-note{font-size:11px}.reference-tooltip{max-width:min(300px,calc(100vw - 24px))}}
+@media print{.reference-tooltip{display:none!important}.reading-order-note{color:#333;font-size:10pt;margin-bottom:10pt}}
