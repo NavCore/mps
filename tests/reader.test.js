@@ -98,7 +98,7 @@ test('505 reference chips each have one matching individual entry and the origin
   assert.deepEqual(refs.map(refKey).sort(),model.individuals.map(i => refKey(i.references[0])).sort());
   assert.equal(new Set(model.individuals.map(i => i.id)).size,505);
   for (const item of model.individuals) {
-    assert.equal(item.title,model.groupMap.get(item.mergedId).title);
+    assert.equal(item.title,item.references[0].original_title);
     assert.equal(item.original_title,item.references[0].original_title);
   }
 });

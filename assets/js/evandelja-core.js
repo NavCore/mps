@@ -37,9 +37,8 @@ export function makeModel(data) {
       const source = originalMap.get(id);
       if (!source || originalToMerged.has(id)) throw new Error('Invalid source mapping: ' + id);
       originalToMerged.set(id, group.id);
-      // The merged outline owns the title in both views and their search results.
+      // Keep each Gospel's own title; only the shared event combines titles.
       source.original_title ||= source.title || group.title;
-      source.title = group.title;
       source.searchIndex = indexText([source.title, source.original_title, source.reference, source.id]);
       return source;
     });
@@ -56,7 +55,9 @@ export function makeModel(data) {
     const sources = reference.source_ids ? reference.source_ids.map(id => originalMap.get(id)).filter(Boolean) : group.sources.filter(source => source.book === reference.book && source.chapter === reference.chapter && source.start <= reference.end && source.end >= reference.start);
     const id = sources.find(source => !sourceToIndividual.has(source.id))?.id || `${reference.book}-${group.id}-${reference.chapter}-${reference.start}`;
     for (const source of sources) if (!sourceToIndividual.has(source.id)) sourceToIndividual.set(source.id, id);
-    return { id, referenceKey, book: reference.book, bookName: data.books.find(book => book.code === reference.book).name, chapter: reference.chapter, sectionId: sources[0]?.ks_section_id, title: group.title, original_title: reference.original_title || group.title, mergedId: group.id, mergedNumber: group.number, source_ids: sources.map(source => source.id), references: [reference] };
+    const originalTitle = reference.original_title || sources[0]?.original_title;
+    if (!originalTitle) throw new Error('Missing individual Gospel title: ' + referenceKey);
+    return { id, referenceKey, book: reference.book, bookName: data.books.find(book => book.code === reference.book).name, chapter: reference.chapter, sectionId: sources[0]?.ks_section_id, title: originalTitle, original_title: originalTitle, mergedId: group.id, mergedNumber: group.number, source_ids: sources.map(source => source.id), references: [reference] };
   }));
   if (sourceToIndividual.size !== originals.length) throw new Error('Missing legacy source links');
   const books = new Map(data.books.map(book => {

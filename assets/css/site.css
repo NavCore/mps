@@ -72,7 +72,7 @@ a{text-decoration:none}
 .stage-chip:hover{background:#f1eee7;border-color:#a5a08f}
 .stage-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .stage-chip[aria-pressed="true"]::before{content:'✓';font-size:12px;flex:0 0 auto;margin-right:7px}
-.reading-toolbar .reader-actions{margin-left:auto}
+
 .main-source-titles{padding:0 0 22px;line-height:2;border-bottom:1px solid var(--line)}
 .main-source-title{display:inline-block;max-width:100%;vertical-align:middle;white-space:normal;background:none;border:0;border-bottom:1px dotted #ac946e;border-radius:0;padding:3px 0;font:600 12px/1.9 system-ui,sans-serif;color:var(--ink);text-align:left;overflow-wrap:anywhere;cursor:help}
 .main-source-title:hover,.main-source-title:focus-visible{color:var(--gold-dark);border-bottom-color:var(--gold-dark)}
@@ -81,3 +81,12 @@ a{text-decoration:none}
 .individual-major-title{margin:26px 0 10px;color:var(--gold-dark);font-size:13px;font-weight:650;letter-spacing:.025em;line-height:1.7;overflow-wrap:anywhere}
 @media(max-width:760px){.main-filters{padding:14px;margin-top:16px}.stage-chip{min-height:44px;font-size:11px;padding:8px 11px}.main-filter-help{margin-top:4px}.main-source-title{font-size:11px}.main-source-titles{padding-bottom:16px}.main-title-separator{margin:0 5px}}
 @media print{.main-filters{display:none!important}.main-source-titles{padding:6pt 0 12pt}.main-source-title{font-size:10pt;border:0;color:#222}.individual-major-title{font-size:11pt;color:#333;break-after:avoid}}
+
+/* Compact reader metadata; the print action shares the KS-reference row. */
+.reading-toolbar{padding:18px 0 0}
+.reading-meta{margin-top:16px}
+.reading-meta-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:4px 0 19px}
+.reading-meta-row .reading-legend{margin:0;flex:1;min-width:0}
+.reading-meta-row .reader-actions{margin-left:auto;flex-shrink:0}
+@media(max-width:760px){.reading-toolbar{padding:16px 0 0}.reading-meta{margin-top:13px}.reading-meta-row{gap:6px 10px;padding-bottom:16px}}
+@media print{.reading-meta{margin-top:0}.reading-meta-row{display:none!important}}

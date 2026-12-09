@@ -1,4 +1,4 @@
-import { makeModel, filterModel, initialState, stateParams, toggleCategory, renderMainTitle, gospelNames, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-groups1';
+import { makeModel, filterModel, initialState, stateParams, toggleCategory, renderMainTitle, gospelNames, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-individual1';
 
 try {
   const response = await fetch(new URL('../data/evandelja.json', import.meta.url), { cache: 'no-cache' });
@@ -17,6 +17,7 @@ function startReader(data) {
   const chapterSelect = document.getElementById('chapter-select');
   const chapterLabel = document.getElementById('chapter-label');
   const individualFilters = document.getElementById('individual-filters');
+  const individualToolbar = document.getElementById('individual-toolbar');
   const mainFilters = document.getElementById('main-filters');
   const stageChips = document.getElementById('stage-chips');
   const status = document.getElementById('reading-status');
@@ -52,6 +53,7 @@ function startReader(data) {
   function chapterOptions() {
     bookField.hidden = state.view !== 'individual';
     individualFilters.hidden = state.view !== 'individual';
+    individualToolbar.hidden = state.view !== 'individual';
     mainFilters.hidden = state.view !== 'merged';
     bookSelect.value = state.book;
     chapterLabel.textContent = 'Poglavlje Evanđelja';
@@ -133,7 +135,7 @@ function startReader(data) {
   const sourceNotes = document.getElementById('source-notes-content');
   const ksSourceUrl = 'https://biblija.ks.hr/';
   const ksSourceLink = '<a class="source-link" href="https://biblija.ks.hr/" target="_blank" rel="noopener noreferrer">Kršćanska sadašnjost</a>';
-  sourceNotes.innerHTML = data.sourceNotes.map(note => `<p>${esc(note).replace(ksSourceUrl, ksSourceLink)}</p>`).join('') + `<p><strong>Obuhvat pregleda:</strong> ${model.groups.length} objedinjenih cjelina i ${model.individuals.length} stavki po Evanđeljima, kroz ${[...model.books.values()].reduce((sum, book) => sum + book.chapters, 0)} poglavlja.</p><p>Svaka referenca u objedinjenom pregledu ima pripadajuću stavku s istim naslovom i referencom u pregledu odgovarajućeg Evanđelja.</p>`;
+  sourceNotes.innerHTML = data.sourceNotes.map(note => `<p>${esc(note).replace(ksSourceUrl, ksSourceLink)}</p>`).join('') + `<p><strong>Obuhvat pregleda:</strong> ${model.groups.length} objedinjenih cjelina i ${model.individuals.length} stavki po Evanđeljima, kroz ${[...model.books.values()].reduce((sum, book) => sum + book.chapters, 0)} poglavlja.</p><p>Svaka referenca u objedinjenom pregledu ima pripadajuću stavku s izvornim naslovom i istom referencom u pregledu odgovarajućeg Evanđelja.</p>`;
   document.querySelectorAll('[data-merged-total]').forEach(node => { node.textContent = model.groups.length; });
   document.querySelectorAll('[data-main-filter-total]').forEach(node => { node.textContent = model.stages.length; });
   document.querySelectorAll('[data-individual-total]').forEach(node => { node.textContent = model.individuals.length; });

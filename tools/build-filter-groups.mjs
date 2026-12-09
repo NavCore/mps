@@ -59,7 +59,7 @@ assert.deepEqual(unified.get('ks-mk-s01'),unified.get('ks-lk-s03'));
 assert.equal(unified.get('ks-lk-s03').size,3);
 assert.ok(!unified.get('ks-lk-s03').has('KS-G001'));
 data.audit.unified_filter_sections = { rule:'Retain a source-section membership only within its block in the shared event order; original Gospel memberships are preserved.', boundaries, relocated_memberships:[...relocations.values()] };
-data.version = '1.9';
+data.version = '1.9.1';
 await writeFile(file,JSON.stringify(data,null,2)+'\n');
 const manifestFile = new URL('../assets/data/manifest.json', import.meta.url);
 const manifest = JSON.parse(await readFile(manifestFile,'utf8'));
