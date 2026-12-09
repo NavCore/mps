@@ -1,4 +1,4 @@
-import { makeModel, filterModel, initialState, stateParams, toggleCategory, renderMainTitle, gospelNames, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-individual1';
+import { makeModel, filterModel, initialState, stateParams, toggleCategory, renderMainTitle, gospelNames, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-search1';
 
 try {
   const response = await fetch(new URL('../data/evandelja.json', import.meta.url), { cache: 'no-cache' });
@@ -12,6 +12,8 @@ function startReader(data) {
   const state = initialState(model, new URLSearchParams(location.search));
   const reader = document.getElementById('reader');
   const search = document.getElementById('gospel-search');
+  const searchForm = document.getElementById('gospel-search-form');
+  const searchFeedback = document.getElementById('search-feedback');
   const bookSelect = document.getElementById('gospel-select');
   const bookField = document.getElementById('gospel-field');
   const chapterSelect = document.getElementById('chapter-select');
@@ -61,11 +63,12 @@ function startReader(data) {
     chapterSelect.innerHTML = book ? '<option value="">Sva poglavlja</option>' + Array.from({ length: book.chapters }, (_, i) => `<option value="${i + 1}">${i + 1}. poglavlje</option>`).join('') : '<option value="">Najprije odaberi Evanđelje</option>';
     chapterSelect.value = book ? state.chapter : '';
   }
-  function updateUrl() {
+  function updateUrl(clearHash = false) {
     const query = stateParams(state).toString();
-    history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+    history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + (clearHash ? '' : location.hash));
   }
   function renderFilters(writeUrl = true) {
+    hideSearchFeedback();
     hideReferenceTooltip();
     hideHeadingTooltip();
     results = filterModel(model, state);
@@ -96,6 +99,28 @@ function startReader(data) {
     document.getElementById('print-title').textContent = state.view === 'merged' ? 'Evanđelja — objedinjeni pregled' : 'Evanđelja — zasebni pregledi';
     if (writeUrl) updateUrl();
   }
+  function hideSearchFeedback() {
+    searchFeedback.hidden = true;
+    searchFeedback.textContent = '';
+  }
+  function submitSearch(event) {
+    event.preventDefault();
+    clearTimeout(searchTimer);
+    state.query = search.value;
+    renderFilters(false); // Flush pending typing before choosing the first result.
+    updateUrl(true); // A previous entry anchor must not override this search on reload.
+    const first = state.query.trim() ? results[state.view][0] : undefined;
+    if (!first) {
+      searchFeedback.textContent = state.query.trim() ? 'Nema rezultata. Pokušaj drugi pojam ili promijeni filtre.' : 'Upiši pojam za pretragu.';
+      searchFeedback.hidden = false;
+      search.focus({ preventScroll:true });
+      return;
+    }
+    // Also dismiss the mobile keyboard after its Search action succeeds.
+    search.blur();
+    const heading = document.getElementById(first.id).querySelector('.entry-heading h3');
+    requestAnimationFrame(() => heading.scrollIntoView({ behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block:'start' }));
+  }
   function setView(view) { state.view = view; chapterOptions(); renderFilters(); }
   function reset() { clearTimeout(searchTimer); state.query = ''; state.book = ''; state.categories = []; state.chapter = ''; search.value = ''; bookSelect.value = ''; chapterOptions(); renderFilters(); }
   function goTo(id, scroll = true) {
@@ -118,7 +143,10 @@ function startReader(data) {
       tabs[target].focus(); setView(tabs[target].dataset.view);
     });
   });
-  search.addEventListener('input', () => { clearTimeout(searchTimer); state.query = search.value; searchTimer = setTimeout(() => renderFilters(), 100); });
+  searchForm.addEventListener('submit', submitSearch);
+  search.addEventListener('input', () => { hideSearchFeedback(); clearTimeout(searchTimer); state.query = search.value; searchTimer = setTimeout(() => renderFilters(), 100); });
+  search.addEventListener('keydown', event => { if (event.key === 'Escape') hideSearchFeedback(); });
+  document.addEventListener('pointerdown', event => { if (!search.closest('.search-control').contains(event.target)) hideSearchFeedback(); });
   bookSelect.addEventListener('change', () => { clearTimeout(searchTimer); state.book = bookSelect.value; state.chapter = ''; chapterOptions(); renderFilters(); });
   chapterSelect.addEventListener('change', () => { state.chapter = chapterSelect.value; renderFilters(); });
   stageChips.addEventListener('click', event => {

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "datasets": {
     "evandelja": {
-      "version": "1.9.1",
+      "version": "1.9.2",
       "schemaVersion": 2,
       "url": "evandelja.json"
     }
