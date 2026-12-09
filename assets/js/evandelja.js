@@ -1,4 +1,4 @@
-import { makeModel, filterModel, initialState, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-ks3';
+import { makeModel, filterModel, initialState, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261209-events1';
 
 try {
   const response = await fetch(new URL('../data/evandelja.json', import.meta.url), { cache: 'no-cache' });
@@ -14,16 +14,13 @@ function startReader(data) {
   const search = document.getElementById('gospel-search');
   const bookSelect = document.getElementById('gospel-select');
   const bookField = document.getElementById('gospel-field');
-  const orderField = document.getElementById('reading-order-field');
-  const orderSelect = document.getElementById('reading-order-select');
-  const orderNote = document.getElementById('reading-order-note');
   const chapterSelect = document.getElementById('chapter-select');
   const chapterLabel = document.getElementById('chapter-label');
   const status = document.getElementById('reading-status');
   const panels = { merged: document.getElementById('panel-merged'), individual: document.getElementById('panel-individual') };
   const tabs = [...document.querySelectorAll('[role="tab"]')];
   const mergedNodes = new Map(), individualNodes = new Map();
-  let results, searchTimer, renderedOrder;
+  let results, searchTimer;
   const countLabel = (count, singular, few, many) => `${count} ${count % 10 === 1 && count % 100 !== 11 ? singular : [2,3,4].includes(count % 10) && ![12,13,14].includes(count % 100) ? few : many}`;
 
   const refHtml = renderReference;
@@ -41,9 +38,6 @@ function startReader(data) {
 
   function chapterOptions() {
     bookField.hidden = state.view !== 'individual';
-    orderField.hidden = state.view !== 'merged';
-    orderNote.hidden = state.view !== 'merged';
-    orderSelect.value = state.order;
     bookSelect.value = state.book;
     if (state.view === 'merged') {
       chapterLabel.textContent = 'Glavni naslov'; chapterSelect.disabled = false;
@@ -64,7 +58,6 @@ function startReader(data) {
       if (state.chapter && state.book) params.set('poglavlje', state.chapter);
     } else {
       if (state.stage) params.set('odjeljak', state.stage);
-      if (state.order !== model.defaultReadingOrder) params.set('redoslijed', state.order);
     }
     if (state.query.trim()) params.set('q', state.query.trim());
     const query = params.toString();
@@ -72,16 +65,6 @@ function startReader(data) {
   }
   function renderFilters(writeUrl = true) {
     hideReferenceTooltip();
-    const ordered = model.readingOrders.get(state.order) || model.groups;
-    if (renderedOrder !== state.order) {
-      const list = panels.merged.querySelector('[data-merged-list]');
-      for (const [index, group] of ordered.entries()) {
-        const node = mergedNodes.get(group.id);
-        node.querySelector('.entry-number').textContent = `${index + 1}.`;
-        list.append(node);
-      }
-      renderedOrder = state.order;
-    }
     results = filterModel(model, state);
     const mergedSet = new Set(results.merged.map(group => group.id)); const originalSet = new Set(results.individual.map(item => item.id));
     for (const [id, node] of mergedNodes) node.hidden = !mergedSet.has(id);
@@ -99,13 +82,11 @@ function startReader(data) {
     const count = results[state.view].length; const total = state.view === 'merged' ? model.groups.length : model.individuals.length;
     status.innerHTML = `Prikazano <strong>${count}</strong> od ${total} ${state.view === 'merged' ? 'cjelina' : 'stavki'}${state.view === 'individual' && state.book ? ' · ' + esc(model.books.get(state.book).name) : ''}`;
     document.getElementById('no-results').hidden = count !== 0;
-    const gospelName = { MT: 'Mateju', MK: 'Marku', LK: 'Luki', IV: 'Ivanu' }[state.order];
-    orderNote.textContent = `Osnova redoslijeda: Evanđelje po ${gospelName}. Povezani odlomci drugih Evanđelja mogu slijediti drukčiji izvorni redoslijed.`;
-    document.getElementById('print-title').textContent = state.view === 'merged' ? `Evanđelja — povezani pregled po ${gospelName}` : 'Evanđelja — zasebni pregledi';
+    document.getElementById('print-title').textContent = state.view === 'merged' ? 'Evanđelja — objedinjeni pregled' : 'Evanđelja — zasebni pregledi';
     if (writeUrl) updateUrl();
   }
   function setView(view) { state.view = view; chapterOptions(); renderFilters(); }
-  function reset() { state.query = ''; state.book = ''; state.stage = ''; state.chapter = ''; state.order = model.defaultReadingOrder; search.value = ''; bookSelect.value = ''; chapterOptions(); renderFilters(); }
+  function reset() { state.query = ''; state.book = ''; state.stage = ''; state.chapter = ''; search.value = ''; bookSelect.value = ''; chapterOptions(); renderFilters(); }
   function goTo(id, scroll = true) {
     id = resolveId(model, id);
     const group = model.groupMap.get(id), original = model.originalMap.get(id) || model.individualMap.get(id);
@@ -129,7 +110,6 @@ function startReader(data) {
   search.addEventListener('input', () => { clearTimeout(searchTimer); state.query = search.value; searchTimer = setTimeout(() => renderFilters(), 100); });
   bookSelect.addEventListener('change', () => { clearTimeout(searchTimer); state.book = bookSelect.value; state.chapter = ''; chapterOptions(); renderFilters(); });
   chapterSelect.addEventListener('change', () => { if (state.view === 'merged') state.stage = chapterSelect.value; else state.chapter = chapterSelect.value; renderFilters(); });
-  orderSelect.addEventListener('change', () => { state.order = orderSelect.value; renderFilters(); });
   document.getElementById('reset-filters').addEventListener('click', reset);
   document.querySelector('[data-reset-reader]').addEventListener('click', reset);
   document.getElementById('print-reader').addEventListener('click', () => window.print());

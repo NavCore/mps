@@ -7,7 +7,7 @@ import { renderPage, root, routes } from '../tools/render.mjs';
 const data = JSON.parse(await readFile(new URL('../assets/data/evandelja.json', import.meta.url), 'utf8'));
 const source = JSON.parse(await readFile(new URL('./fixtures/ks-original-units.json', import.meta.url), 'utf8'));
 const model = makeModel(data);
-const state = { view:'merged', query:'', book:'', stage:'', chapter:'', order:'LK' };
+const state = { view:'merged', query:'', book:'', stage:'', chapter:'' };
 const byKs = id => model.groups.find(g => g.ks_id === id);
 const baptism = byKs('G008');
 const refKey = r => [r.book,r.chapter,r.start,r.end,r.original_title].join(':');
@@ -35,30 +35,31 @@ test('one Proslov has both chips, and the former second group link still resolve
   assert.equal(resolveId(model,'KS-G224'),prologues[0].id);
 });
 
-test('each of four connected orders contains all groups once and preserves its primary Gospel', () => {
-  assert.equal(model.readingOrders.size,4);
-  for (const [book,groups] of model.readingOrders) {
-    assert.equal(groups.length,276);
-    assert.equal(new Set(groups.map(g => g.id)).size,276);
-    assert.deepEqual(new Set(groups.map(g => g.id)),new Set(model.groups.map(g => g.id)));
-    let previous = 0;
-    for (const g of groups) {
-      const refs = g.references.filter(r => r.book===book);
-      if (!refs.length) continue;
-      const start = Math.min(...refs.map(r => r.chapter*1000+r.start));
-      assert.ok(start>=previous,book+': '+g.title);
-      previous = start;
-    }
+test('one event order uses Mt Mk Lk Iv priority and includes every group once', () => {
+  assert.deepEqual(data.event_order.gospel_priority,['MT','MK','LK','IV']);
+  assert.equal(data.reading_orders,undefined);
+  assert.equal(new Set(model.groups.map(g => g.id)).size,276);
+  const mt = model.groups.filter(g => g.references.some(r => r.book==='MT'));
+  let previous = 0;
+  for (const group of mt) {
+    const first = Math.min(...group.references.filter(r=>r.book==='MT').map(r=>r.chapter*1000+r.start));
+    assert.ok(first>=previous,group.title);
+    previous=first;
+  }
+  for (const group of model.groups) {
+    const ranks=group.references.map(r=>['MT','MK','LK','IV'].indexOf(r.book));
+    assert.deepEqual(ranks,[...ranks].sort((a,b)=>a-b));
   }
 });
 
-test('Luke genealogy follows baptism; birth precedes Magi; election precedes mission', () => {
-  const at = id => model.groups.indexOf(byKs(id));
-  for (const [before,after] of [['G182','G007'],['G008','G001'],['G001','G009'],['G174','G175'],['G175','G003'],['G003','G004'],['G049','G050'],['G227','G228'],['G228','G229'],['G135','G111']]) {
+test('Proslov opens the list; both genealogies appear once at Matthew first placement', () => {
+  assert.deepEqual(model.groups.slice(0,7).map(g=>g.ks_id),['G167','G001','G168','G169','G002','G170','G171']);
+  assert.deepEqual(byKs('G001').references.map(r=>[r.book,r.chapter,r.start]),[['MT',1,1],['LK',3,23]]);
+  assert.equal(model.groups.filter(g=>g.ks_id==='G001').length,1);
+  const at=id=>model.groups.indexOf(byKs(id));
+  for (const [before,after] of [['G001','G008'],['G174','G175'],['G175','G003'],['G003','G004'],['G049','G050'],['G227','G228'],['G228','G229']]) {
     assert.ok(at(before)<at(after),before+' must precede '+after);
   }
-  const mt = model.readingOrders.get('MT').filter(g => g.references.some(r => r.book==='MT'));
-  assert.deepEqual(mt.slice(0,2).map(g => g.ks_id),['G001','G002']);
 });
 
 test('same heading for distinct healings remains separate', () => {
@@ -67,12 +68,12 @@ test('same heading for distinct healings remains separate', () => {
   assert.deepEqual(groups.map(g => [...g.bookCodes]).sort((a,b) => a.length-b.length),[['IV'],['MT','MK','LK']]);
 });
 
-test('30 original major sections produce 28 filters without duplicate cards in any order', () => {
+test('30 original major sections produce 28 filters without duplicate cards in the single event order', () => {
   assert.equal(model.stages.length,28);
   assert.equal(model.stages.reduce((n,s) => n+s.source_sections.length,0),30);
   assert.equal(new Set(model.stages.map(s => s.title)).size,28);
-  for (const stage of model.stages) for (const order of model.readingOrders.keys()) {
-    const groups = filterModel(model,{...state,order,stage:stage.id}).merged;
+  for (const stage of model.stages) {
+    const groups = filterModel(model,{...state,stage:stage.id}).merged;
     assert.equal(groups.length,new Set(groups.map(g => g.id)).size);
     assert.deepEqual(new Set(groups.map(g => g.id)),new Set(stage.group_ids));
   }
@@ -152,33 +153,31 @@ test('all source URLs target the visible chapter and starting verse', () => {
   }
 });
 
-test('Croatian search and interior verse search work in every selected order', () => {
+test('Croatian search and interior verse search work in the event list', () => {
   assert.equal(normalize('ČĆŽŠĐ'),'cczsd');
-  for (const order of model.readingOrders.keys()) {
-    assert.equal(filterModel(model,{...state,order,query:'krštenje'}).merged.length,1);
-    assert.ok(filterModel(model,{...state,order,query:'Mt 5,9'}).merged.some(g => g.ks_id==='G013'));
-  }
+  assert.equal(filterModel(model,{...state,query:'krštenje'}).merged.length,1);
+  assert.ok(filterModel(model,{...state,query:'Mt 5,9'}).merged.some(g => g.ks_id==='G013'));
   assert.ok(filterModel(model,{...state,query:'gubavac'}).merged.length);
   assert.equal(filterModel(model,{...state,query:'nepostojeci123'}).merged.length,0);
 });
 
-test('independent filters and URL reading order validate all input', () => {
+test('independent filters and legacy URL parameters validate all input', () => {
   const selected = initialState(model,new URLSearchParams('redoslijed=MT&odjeljak='+[...baptism.stageIds][0]));
-  assert.equal(selected.order,'MT');
+  assert.equal(selected.order,undefined);
   assert.ok(baptism.stageIds.has(selected.stage));
-  assert.equal(initialState(model,new URLSearchParams('redoslijed=bad')).order,'LK');
+  assert.equal(initialState(model,new URLSearchParams('redoslijed=LK')).order,undefined);
   assert.equal(initialState(model,new URLSearchParams('prikaz=zasebno&evandelje=MK&poglavlje=99')).chapter,'');
   assert.equal(filterModel(model,{...state,book:'IV',chapter:'2'}).merged.length,276);
   assert.ok(filterModel(model,{...state,book:'IV',chapter:'2'}).individual.every(i => i.book==='IV' && i.chapter===2));
 });
 
-test('invalid source mappings and order arrays fail without silently dropping content', () => {
+test('invalid source mappings and entry IDs fail without silently dropping content', () => {
   const missing = structuredClone(data); missing.groups[0].source_ids=[];
   assert.throws(() => makeModel(missing),/Incomplete/);
   const duplicate = structuredClone(data); duplicate.groups[1].source_ids.push(duplicate.groups[0].source_ids[0]);
   assert.throws(() => makeModel(duplicate),/Invalid/);
-  const broken = structuredClone(data); broken.reading_orders.LK[0]=broken.reading_orders.LK[1];
-  assert.throws(() => makeModel(broken),/Invalid reading order/);
+  const broken = structuredClone(data); broken.groups[1].id=broken.groups[0].id;
+  assert.throws(() => makeModel(broken),/Duplicate merged entry ID/);
   const before = structuredClone(data); makeModel(data); assert.deepEqual(data,before);
 });
 
@@ -187,7 +186,7 @@ test('rendered pages have no unresolved templates, stale reader counts or missin
     const html = await renderPage(filename);
     assert.ok(!/{{|{%/.test(html),filename);
     assert.equal((html.match(/id="sadrzaj"/g)||[]).length,1);
-    if (filename==='evandelja.html') { assert.ok(html.includes('reading-order-select')); assert.ok(!/>277<|>515</.test(html)); }
+    if (filename==='evandelja.html') { assert.ok(!html.includes('reading-order-select')); assert.ok(!html.includes('Osnova redoslijeda')); assert.ok(!/>277<|>515</.test(html)); }
     for (const match of html.matchAll(/(?:src|href|data-image)="(\/[^"?#]*)/g)) {
       if (routes.has(match[1])) continue;
       assert.ok(match[1].startsWith('/assets/'),match[1]);

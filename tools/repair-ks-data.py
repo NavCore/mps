@@ -1,8 +1,5 @@
-"""Rebuild connected reading orders without treating an overlapping verse as a date.
-
-Each Gospel has its own narrative order. Preserve the chosen Gospel's first
-occurrences, then weave the other Gospels into that order. Conflicting source
-orders are recorded, never silently described as a single historical chronology.
+"""One merged event list. Gospel priority is always Mt, Mk, Lk, Iv.
+An already-covered parallel never moves the event later or creates a second card.
 """
 from collections import defaultdict
 from pathlib import Path
@@ -29,14 +26,14 @@ def phase(ref):
     return next((value for boundary, value in limits[book] if at < boundary), 9)
 
 
-def build_order(groups, primary):
-    priority = list(dict.fromkeys([primary, 'LK', 'IV', 'MK', 'MT']))
+def build_order(groups):
+    priority = list(CODES)
+    primary = priority[0]
     by_id = {g['id']: g for g in groups}
-    phases = {}
+    phases, owners = {}, {}
     for group in groups:
-        # Without a primary-Gospel parallel, retain John's placement of an
-        # episode before adopting a differently arranged synoptic placement.
         book = next(b for b in priority if any(r['book'] == b for r in group['references']))
+        owners[group['id']] = priority.index(book)
         phases[group['id']] = phase(min((r for r in group['references'] if r['book'] == book), key=position))
     edges = {g['id']: set() for g in groups}
     rejected = []
@@ -68,7 +65,11 @@ def build_order(groups, primary):
             same_period = [g for g in sequence if phases[g['id']] == period]
             for before, after in zip(same_period, same_period[1:]):
                 a, b = before['id'], after['id']
-                if reachable(b, a):
+                already_covered_earlier = (
+                    owners[b] < priority.index(book)
+                    and by_id[a].get('chronology_anchor', 1000) > by_id[b].get('chronology_anchor', 1000)
+                )
+                if already_covered_earlier or reachable(b, a):
                     assert book != primary
                     conflict = {'book': book, 'before': a, 'after': b}
                     if conflict not in rejected:
@@ -112,37 +113,39 @@ def main():
     main_prologue['match_type'] = 'zajednicki_naslov'
     main_prologue['notes'] = ['Dva izvorna proslova pod jednim zajedničkim naslovom; nisu isti tekst.']
     main_prologue['titles'] = ['PROSLOV']
-    data['default_reading_order'] = 'LK'
-    data['reading_orders'], conflicts = {}, {}
-    for book in CODES:
-        data['reading_orders'][book], conflicts[book] = build_order(data['groups'], book)
-    order = {key: index for index, key in enumerate(data['reading_orders']['LK'])}
+    event_ids, conflicts = build_order(data['groups'])
+    data.pop('reading_orders', None)
+    data.pop('default_reading_order', None)
+    data['event_order'] = {'gospel_priority': list(CODES), 'rule': 'An event appears once; all Gospel parallels are attached at its first placement.'}
+    order = {key: index for index, key in enumerate(event_ids)}
     data['groups'].sort(key=lambda g: order[g['id']])
     for number, group in enumerate(data['groups'], 1):
         group['number'] = number
     for stage in data['stages']:
         stage['group_ids'] = [g['id'] for g in data['groups'] if stage['id'] in g['stage_ids']]
     data['stages'].sort(key=lambda stage: min(order[key] for key in stage['group_ids']))
-    data['version'] = '1.7.1'
+    data['version'] = '1.8'
     data['sourceNotes'] = [
         'Izvorni naslovi i veliki naslovi preuzeti su iz mrežne Biblije Kršćanske sadašnjosti: https://biblija.ks.hr/ .',
-        'Povezani odlomci imaju jedan zajednički naslov. Svaki različiti izvorni naslov naveden je jednom, odvojen znakom |. Jednaki naslovi različitih događaja ostaju zasebno.',
-        'Odabir Redoslijed određuje osnovno Evanđelje povezanoga pregleda; početno je odabrana Luka. Odlomci tog Evanđelja slijede svoj izvorni redoslijed, prema početku odlomka. Ostali su uklopljeni između njih.',
-        'Evanđelisti poneke povezane događaje i pouke donose različitim slijedom. Spojeni pregled zato nije jedinstvena povijesna kronologija. Za neprekinuti izvorni slijed svih odlomaka odaberi Po evanđelistima.',
+        'Svaki povezani događaj ili pouka prikazan je jednom. Uz njega su odmah pridružene sve njegove paralele u ostalim Evanđeljima. Već prikazani odlomak kasnije se ne ponavlja.',
+        'Prednost pri povezivanju te redoslijed naslova i referenci slijede biblijski red: Matej, Marko, Luka, Ivan. Proslovi otvaraju pregled, a oba rodoslovlja stoje zajedno uz Matejev početak.',
+        'Svaki različiti izvorni naslov naveden je jednom, odvojen znakom |. Jednaki naslovi različitih događaja ostaju zasebno.',
+        'Chip drugog Evanđelja vodi na paralelni odlomak bez obzira na to gdje se on nalazi u njegovu izvornom slijedu. Za neprekinuti izvorni slijed odaberi Po evanđelistima.',
         'Glavni naslovi služe kao filteri. Jedna povezana stavka može pripadati više izvornih velikih cjelina, ali se u prikazu Sve pojavljuje samo jednom.',
         'Na referenci su uvijek vidljivi Evanđelje, poglavlje i redci. Oblačić na hoveru ili fokusu prikazuje izvorni naslov baš tog Evanđelja.',
         'Kad se odlomak proteže preko dva biblijska poglavlja, svako poglavlje ima zasebnu referencu. Kad jedan izvorni naslov obuhvaća više paralelnih odlomaka, svi izvorni naslovi i reference ostaju sačuvani.',
     ]
     data['audit'].update(merged_group_count=len(data['groups']), main_filter_count=len(data['stages']),
                          multi_gospel_groups=sum(len({r['book'] for r in g['references']}) > 1 for g in data['groups']),
-                         reading_order_method='Primary Gospel first occurrence, then compatible source order within narrative periods',
-                         source_order_conflicts=conflicts)
+                         reading_order_method='One connected event order; canonical Gospel priority MT MK LK IV; previously covered parallels do not move an event later',
+                         parallel_position_differences=conflicts)
+    data['audit'].pop('source_order_conflicts', None)
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n')
     manifest_path = ROOT / 'assets/data/manifest.json'
     manifest = json.loads(manifest_path.read_text())
     manifest['datasets']['evandelja']['version'] = data['version']
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', newline='\n')
-    print(json.dumps({'groups': len(data['groups']), 'order_conflicts': {k: len(v) for k, v in conflicts.items()}}, ensure_ascii=False))
+    print(json.dumps({'groups': len(data['groups']), 'parallel_position_differences': len(conflicts)}))
 
 
 if __name__ == '__main__':
