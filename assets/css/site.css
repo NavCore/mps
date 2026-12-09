@@ -48,3 +48,7 @@ a{text-decoration:none}
 @page{size:A4;margin:17mm}
 }
 .dialog-close{position:relative;padding:0;font-size:0}.dialog-close::before,.dialog-close::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:1.5px;background:currentColor;border-radius:1px;pointer-events:none}.dialog-close::before{transform:translate(-50%,-50%) rotate(45deg)}.dialog-close::after{transform:translate(-50%,-50%) rotate(-45deg)}.help-trigger{text-decoration:none}.help-label{text-decoration:underline;text-underline-offset:4px}
+#reader .ref{max-width:100%;white-space:normal;text-align:left}
+#reader .ref-label{overflow-wrap:anywhere}
+#reader .entry-heading h3{overflow-wrap:anywhere}
+#reader .stage-head h2{overflow-wrap:anywhere}
