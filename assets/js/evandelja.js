@@ -43,7 +43,7 @@ function startReader(data) {
     }
     return `<section class="individual-chapter" data-book-chapter="${chapter}"><h3 class="chapter-heading">${chapter}. poglavlje</h3>${[...sections].map(([id, items]) => `<section class="individual-major" data-source-section="${esc(id)}"><h4 class="individual-major-title">${esc(model.sectionMap.get(id)?.title || '')}</h4>${items.map(originalCard).join('')}</section>`).join('')}</section>`;
   }
-  panels.merged.innerHTML = `<section class="reading-stage" data-merged-list><header class="stage-head"><div><span class="stage-no" id="merged-context">SVA POGLAVLJA</span><h2 id="merged-heading">Proputuj Evanđeljima</h2></div><span class="stage-count">${model.groups.length} cjelina</span></header><div class="main-source-titles" id="merged-main-titles" aria-label="Izvorni glavni naslovi odabranih grupa" hidden></div>${model.groups.map(mergedCard).join('')}</section>`;
+  panels.merged.innerHTML = `<section class="reading-stage" data-merged-list><header class="stage-head"><div><span class="stage-no" id="merged-context">SVE BIBLIJSKE CJELINE</span><h2 id="merged-heading">Proputuj Evanđeljima</h2></div><span class="stage-count">${model.groups.length} odlomaka</span></header><div class="main-source-titles" id="merged-main-titles" aria-label="Izvorni glavni naslovi odabranih biblijskih cjelina" hidden></div>${model.groups.map(mergedCard).join('')}</section>`;
   panels.individual.innerHTML = [...model.books.values()].map(book => `<section class="individual-book" data-book="${book.code}"><header class="book-heading"><h2>Evanđelje po ${{ MT: 'Mateju', MK: 'Marku', LK: 'Luki', IV: 'Ivanu' }[book.code]}</h2><p>${book.chapters} poglavlja · ${countLabel(book.items.length, 'stavka', 'stavke', 'stavki')} · redoslijed izvornoga teksta</p></header>${Array.from({ length: book.chapters }, (_, index) => originalChapter(book,index+1)).join('')}</section>`).join('');
   panels.merged.querySelectorAll('[data-entry]').forEach(node => mergedNodes.set(node.id, node));
   panels.individual.querySelectorAll('[data-entry]').forEach(node => individualNodes.set(node.id, node));
@@ -78,7 +78,7 @@ function startReader(data) {
     stageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category ? state.categories.includes(button.dataset.category) : !state.categories.length)));
     const selected = state.categories.map(id => model.categoryMap.get(id));
     document.getElementById('merged-heading').textContent = selected.length === 1 ? selected[0].title : 'Proputuj Evanđeljima';
-    document.getElementById('merged-context').textContent = selected.length ? 'ODABRANE GRUPE GLAVNIH NASLOVA' : 'SVA POGLAVLJA';
+    document.getElementById('merged-context').textContent = selected.length ? 'ODABRANE BIBLIJSKE CJELINE' : 'SVE BIBLIJSKE CJELINE';
     const nextHeadingKey = state.categories.join(',');
     if (headingKey !== nextHeadingKey) {
       headingKey = nextHeadingKey;
@@ -86,12 +86,16 @@ function startReader(data) {
       mainTitles.innerHTML = ids.map(id => renderMainTitle(model.stageMap.get(id))).join('<span class="main-title-separator" aria-hidden="true"> | </span>');
     }
     mainTitles.hidden = !selected.length;
-    panels.merged.querySelector('.stage-count').textContent = countLabel(results.merged.length, 'cjelina', 'cjeline', 'cjelina');
+    panels.merged.querySelector('.stage-count').textContent = countLabel(results.merged.length, 'odlomak', 'odlomka', 'odlomaka');
     panels.individual.querySelectorAll('[data-source-section], [data-book-chapter]').forEach(section => { section.hidden = !section.querySelector('.entry:not([hidden])'); });
     panels.individual.querySelectorAll('.individual-book').forEach(section => { section.hidden = !section.querySelector('.entry:not([hidden])'); });
     panels.merged.hidden = state.view !== 'merged'; panels.individual.hidden = state.view !== 'individual';
     const count = results[state.view].length; const total = state.view === 'merged' ? model.groups.length : model.books.get(state.book).items.length;
-    status.innerHTML = `Prikazano <strong>${count}</strong> od ${total} ${state.view === 'merged' ? 'cjelina' : 'stavki'}${state.view === 'individual' && state.book ? ' · ' + esc(model.books.get(state.book).name) : ''}`;
+    status.textContent = count === 0
+      ? 'Nema pronađenih biblijskih odlomaka'
+      : count === total
+        ? `Prikazano svih ${total} biblijskih odlomaka`
+        : `Prikazano ${count}/${total} biblijskih odlomaka`;
     document.getElementById('no-results').hidden = count !== 0;
     document.getElementById('print-title').textContent = state.book ? 'Proputuj Evanđeljima — ' + model.books.get(state.book).name : 'Proputuj Evanđeljima';
     if (writeUrl) updateUrl();
@@ -157,7 +161,7 @@ function startReader(data) {
   function hashTarget() { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }
   window.addEventListener('hashchange', () => goTo(hashTarget()));
   const sourceNotes = document.getElementById('source-notes-content');
-  sourceNotes.innerHTML = '<p><strong>SVI</strong> prikazuje objedinjene cjeline uz paralelne reference. Odabir imena prikazuje odlomke redom kojim idu u tom Evanđelju.</p><p>U objedinjenom pregledu odaberi jednu ili više grupa glavnih naslova. <strong>SVE</strong> vraća sve grupe. Kad je odabran evanđelist, pregled možeš suziti na njegovo poglavlje.</p><p>Na dugmetu s referencom vidiš Evanđelje, poglavlje i retke. Njime otvaraš odlomak u Bibliji KS. Izvorni naslov vidiš prelaskom miša ili fokusom. Kad odlomak prelazi u sljedeće poglavlje, svako poglavlje ima zasebnu referencu.</p><p>Izvorni i glavni naslovi preuzeti su iz <a href="https://biblija.ks.hr/">mrežne Biblije Kršćanske sadašnjosti</a>.</p>';
+  sourceNotes.innerHTML = '<p><strong>SVI</strong> prikazuje objedinjene odlomke uz paralelne reference. Odabir imena prikazuje odlomke redom kojim idu u tom Evanđelju.</p><p>U objedinjenom pregledu odaberi jednu ili više biblijskih cjelina. <strong>SVE</strong> vraća prikaz svih biblijskih cjelina. Kad je odabran evanđelist, pregled možeš suziti na njegovo poglavlje.</p><p>Na dugmetu s referencom vidiš Evanđelje, poglavlje i retke. Njime otvaraš odlomak u Bibliji KS. Izvorni naslov vidiš prelaskom miša ili fokusom. Kad odlomak prelazi u sljedeće poglavlje, svako poglavlje ima zasebnu referencu.</p><p>Izvorni i glavni naslovi preuzeti su iz <a href="https://biblija.ks.hr/">mrežne Biblije Kršćanske sadašnjosti</a>.</p>';
   const hideReferenceTooltip = setupReferenceTooltips(reader);
   const hideHeadingTooltip = setupHeadingTooltips(reader, hideReferenceTooltip);
   search.value = state.query; chapterOptions(); renderFilters();
