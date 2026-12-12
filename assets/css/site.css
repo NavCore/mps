@@ -117,3 +117,5 @@ a{text-decoration:none}
 .reference-tooltip-section{display:block;margin-top:6px;color:var(--gold-dark);font-size:11px}
 @media(max-width:430px){.reading-list-head{gap:10px}.reading-list-head .stage-count{min-width:94px}}
 @media print{.print-title{display:none!important}}
+
+.reading-list-head + #panel-merged > .reading-stage{margin-top:0}
