@@ -91,7 +91,11 @@ function startReader(data) {
     panels.individual.querySelectorAll('.individual-book').forEach(section => { section.hidden = !section.querySelector('.entry:not([hidden])'); });
     panels.merged.hidden = state.view !== 'merged'; panels.individual.hidden = state.view !== 'individual';
     const count = results[state.view].length; const total = state.view === 'merged' ? model.groups.length : model.books.get(state.book).items.length;
-    status.innerHTML = `<strong>${count} / ${total}</strong> biblijskih odlomaka`;
+    status.innerHTML = count === 0
+      ? '<strong>0</strong> biblijskih odlomaka'
+      : count === total
+        ? `Svih <strong>${total}</strong> biblijskih odlomaka`
+        : `<strong>${count} / ${total}</strong> biblijskih odlomaka`;
     document.getElementById('no-results').hidden = count !== 0;
     document.getElementById('print-title').textContent = state.book ? 'Proputuj Evanđeljima — ' + model.books.get(state.book).name : 'Proputuj Evanđeljima';
     if (writeUrl) updateUrl();
