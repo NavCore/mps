@@ -1,4 +1,4 @@
-import { makeModel, filterModel, initialState, stateParams, toggleCategory, renderMainTitle, gospelNames, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261212-put1';
+import { makeModel, filterModel, initialState, stateParams, toggleCategory, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261212-izvor-cjeline';
 
 try {
   const response = await fetch(new URL('../data/evandelja.json', import.meta.url), { cache: 'no-cache' });
@@ -25,10 +25,16 @@ function startReader(data) {
   const status = document.getElementById('reading-status');
   const panels = { merged: document.getElementById('panel-merged'), individual: document.getElementById('panel-individual') };
   const mergedNodes = new Map(), individualNodes = new Map();
-  let results, searchTimer, headingKey;
+  let results, searchTimer;
   const countLabel = (count, singular, few, many) => `${count} ${count % 10 === 1 && count % 100 !== 11 ? singular : [2,3,4].includes(count % 10) && ![12,13,14].includes(count % 100) ? few : many}`;
 
-  const refHtml = renderReference;
+  function refHtml(ref) {
+    const sections = (ref.source_ids || []).flatMap(id => {
+      const section = model.sectionMap.get(model.originalMap.get(id)?.ks_section_id);
+      return section?.book === ref.book ? [section.title] : [];
+    });
+    return renderReference(ref, { sectionTitles: [...new Set(sections)] });
+  }
   function mergedCard(group) {
     return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div><div class="entry-heading"><h3>${esc(group.title)}</h3></div><div class="entry-refs">${group.references.map(refHtml).join('')}</div></div></article>`;
   }
@@ -43,7 +49,7 @@ function startReader(data) {
     }
     return `<section class="individual-chapter" data-book-chapter="${chapter}"><h3 class="chapter-heading">${chapter}. poglavlje</h3>${[...sections].map(([id, items]) => `<section class="individual-major" data-source-section="${esc(id)}"><h4 class="individual-major-title">${esc(model.sectionMap.get(id)?.title || '')}</h4>${items.map(originalCard).join('')}</section>`).join('')}</section>`;
   }
-  panels.merged.innerHTML = `<section class="reading-stage" data-merged-list><header class="stage-head"><div><span class="stage-no" id="merged-context">SVE BIBLIJSKE CJELINE</span><h2 id="merged-heading">Proputuj Evanđeljima</h2></div><span class="stage-count">${model.groups.length} odlomaka</span></header><div class="main-source-titles" id="merged-main-titles" aria-label="Izvorni glavni naslovi odabranih biblijskih cjelina" hidden></div>${model.groups.map(mergedCard).join('')}</section>`;
+  panels.merged.innerHTML = `<section class="reading-stage" data-merged-list>${model.groups.map(mergedCard).join('')}</section>`;
   panels.individual.innerHTML = [...model.books.values()].map(book => `<section class="individual-book" data-book="${book.code}"><header class="book-heading"><h2>Evanđelje po ${{ MT: 'Mateju', MK: 'Marku', LK: 'Luki', IV: 'Ivanu' }[book.code]}</h2><p>${book.chapters} poglavlja · ${countLabel(book.items.length, 'stavka', 'stavke', 'stavki')} · redoslijed izvornoga teksta</p></header>${Array.from({ length: book.chapters }, (_, index) => originalChapter(book,index+1)).join('')}</section>`).join('');
   panels.merged.querySelectorAll('[data-entry]').forEach(node => mergedNodes.set(node.id, node));
   panels.individual.querySelectorAll('[data-entry]').forEach(node => individualNodes.set(node.id, node));
@@ -70,32 +76,22 @@ function startReader(data) {
   function renderFilters(writeUrl = true) {
     hideSearchFeedback();
     hideReferenceTooltip();
-    hideHeadingTooltip();
     results = filterModel(model, state);
     const mergedSet = new Set(results.merged.map(group => group.id)); const originalSet = new Set(results.individual.map(item => item.id));
     for (const [id, node] of mergedNodes) node.hidden = !mergedSet.has(id);
     for (const [id, node] of individualNodes) node.hidden = !originalSet.has(id);
     stageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category ? state.categories.includes(button.dataset.category) : !state.categories.length)));
     const selected = state.categories.map(id => model.categoryMap.get(id));
-    document.getElementById('merged-heading').textContent = selected.length === 1 ? selected[0].title : 'Proputuj Evanđeljima';
-    document.getElementById('merged-context').textContent = selected.length ? 'ODABRANE BIBLIJSKE CJELINE' : 'SVE BIBLIJSKE CJELINE';
-    const nextHeadingKey = state.categories.join(',');
-    if (headingKey !== nextHeadingKey) {
-      headingKey = nextHeadingKey;
-      const ids = [...new Set(selected.flatMap(category => category.stage_ids))];
-      mainTitles.innerHTML = ids.map(id => renderMainTitle(model.stageMap.get(id))).join('<span class="main-title-separator" aria-hidden="true"> | </span>');
-    }
-    mainTitles.hidden = !selected.length;
-    panels.merged.querySelector('.stage-count').textContent = countLabel(results.merged.length, 'odlomak', 'odlomka', 'odlomaka');
+    const context = document.getElementById('merged-context');
+    context.textContent = selected.length ? 'ODABRANE BIBLIJSKE CJELINE' : 'SVE BIBLIJSKE CJELINE';
+    context.hidden = Boolean(state.book);
+    mainTitles.textContent = selected.map(category => category.title).join(' · ');
+    mainTitles.hidden = Boolean(state.book) || !selected.length;
     panels.individual.querySelectorAll('[data-source-section], [data-book-chapter]').forEach(section => { section.hidden = !section.querySelector('.entry:not([hidden])'); });
     panels.individual.querySelectorAll('.individual-book').forEach(section => { section.hidden = !section.querySelector('.entry:not([hidden])'); });
     panels.merged.hidden = state.view !== 'merged'; panels.individual.hidden = state.view !== 'individual';
     const count = results[state.view].length; const total = state.view === 'merged' ? model.groups.length : model.books.get(state.book).items.length;
-    status.textContent = count === 0
-      ? 'Nema pronađenih biblijskih odlomaka'
-      : count === total
-        ? `Prikazano svih ${total} biblijskih odlomaka`
-        : `Prikazano ${count}/${total} biblijskih odlomaka`;
+    status.innerHTML = `<strong>${count} / ${total}</strong> biblijskih odlomaka`;
     document.getElementById('no-results').hidden = count !== 0;
     document.getElementById('print-title').textContent = state.book ? 'Proputuj Evanđeljima — ' + model.books.get(state.book).name : 'Proputuj Evanđeljima';
     if (writeUrl) updateUrl();
@@ -161,9 +157,8 @@ function startReader(data) {
   function hashTarget() { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }
   window.addEventListener('hashchange', () => goTo(hashTarget()));
   const sourceNotes = document.getElementById('source-notes-content');
-  sourceNotes.innerHTML = '<p><strong>SVI</strong> prikazuje objedinjene odlomke uz paralelne reference. Odabir imena prikazuje odlomke redom kojim idu u tom Evanđelju.</p><p>U objedinjenom pregledu odaberi jednu ili više biblijskih cjelina. <strong>SVE</strong> vraća prikaz svih biblijskih cjelina. Kad je odabran evanđelist, pregled možeš suziti na njegovo poglavlje.</p><p>Na dugmetu s referencom vidiš Evanđelje, poglavlje i retke. Njime otvaraš odlomak u Bibliji KS. Izvorni naslov vidiš prelaskom miša ili fokusom. Kad odlomak prelazi u sljedeće poglavlje, svako poglavlje ima zasebnu referencu.</p><p>Izvorni i glavni naslovi preuzeti su iz <a href="https://biblija.ks.hr/">mrežne Biblije Kršćanske sadašnjosti</a>.</p>';
+  sourceNotes.innerHTML = '<p><strong>SVI</strong> prikazuje sva četiri Evanđelja zajedno. Odabirom imena evanđelista možete pratiti odlomke redom iz njegova Evanđelja i odabrati poglavlje.</p><p>U objedinjenom pregledu možete odabrati jednu ili više biblijskih cjelina. Dugme <strong>SVE</strong> vraća prikaz svih biblijskih cjelina. Pretraga dodatno sužava prikaz, a dugme <strong>Ispis / PDF</strong> priprema trenutačni popis.</p><p>Reference otvaraju biblijske odlomke u mrežnoj Bibliji KS. Prelaskom miša ili fokusom na pojedinu referencu možete vidjeti njezin izvorni naslov odlomka i glavni naslov pripadajuće cjeline. Izvorni i glavni naslovi preuzeti su iz <a href="https://biblija.ks.hr/">mrežne Biblije Kršćanske sadašnjosti</a>.</p>';
   const hideReferenceTooltip = setupReferenceTooltips(reader);
-  const hideHeadingTooltip = setupHeadingTooltips(reader, hideReferenceTooltip);
   search.value = state.query; chapterOptions(); renderFilters();
   reader.hidden = false; document.getElementById('reader-loading').hidden = true;
   if (location.hash) goTo(hashTarget());
@@ -180,7 +175,9 @@ function setupReferenceTooltips(reader) {
   const title = document.createElement('strong');
   const label = document.createElement('span');
   label.className = 'reference-tooltip-label';
-  tooltip.append(book, title, label);
+  const section = document.createElement('span');
+  section.className = 'reference-tooltip-section';
+  tooltip.append(book, title, section, label);
   document.body.append(tooltip);
   let active, hideTimer, dismissed;
 
@@ -220,6 +217,8 @@ function setupReferenceTooltips(reader) {
     active = ref;
     book.textContent = { MT: 'Evanđelje po Mateju', MK: 'Evanđelje po Marku', LK: 'Evanđelje po Luki', IV: 'Evanđelje po Ivanu' }[ref.dataset.refBook] || '';
     title.textContent = ref.dataset.refTitle;
+    section.textContent = ref.dataset.refSection ? 'Biblijska cjelina: ' + ref.dataset.refSection : '';
+    section.hidden = !ref.dataset.refSection;
     label.textContent = ref.dataset.refLabel;
     tooltip.hidden = false;
     positionTooltip();
@@ -254,79 +253,5 @@ function setupReferenceTooltips(reader) {
   }, { passive: true, capture: true });
   window.addEventListener('resize', positionTooltip, { passive: true });
   window.addEventListener('blur', hide);
-  return hide;
-}
-
-function setupHeadingTooltips(reader, hideReferenceTooltip) {
-  const tooltip = document.createElement('div');
-  tooltip.id = 'heading-tooltip';
-  tooltip.className = 'reference-tooltip heading-tooltip';
-  tooltip.setAttribute('role', 'tooltip');
-  tooltip.hidden = true;
-  const label = document.createElement('span');
-  label.className = 'reference-tooltip-book';
-  label.textContent = 'Izvor glavnog naslova';
-  const names = document.createElement('strong');
-  tooltip.append(label, names);
-  document.body.append(tooltip);
-  let active, hideTimer, dismissed;
-  function hide() {
-    clearTimeout(hideTimer);
-    tooltip.hidden = true;
-    if (active) {
-      const ids = (active.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== tooltip.id);
-      if (ids.length) active.setAttribute('aria-describedby', ids.join(' '));
-      else active.removeAttribute('aria-describedby');
-    }
-    active = undefined;
-  }
-  function scheduleHide() { clearTimeout(hideTimer); hideTimer = setTimeout(hide,140); }
-  function position() {
-    if (!active || tooltip.hidden) return;
-    const width = document.documentElement.clientWidth || innerWidth;
-    const height = document.documentElement.clientHeight || innerHeight;
-    tooltip.style.maxWidth = `${Math.max(1,Math.min(330,width-24))}px`;
-    const bounds = active.getBoundingClientRect();
-    const left = bounds.left + bounds.width/2 - tooltip.offsetWidth/2;
-    const top = bounds.top >= tooltip.offsetHeight+18 ? bounds.top-tooltip.offsetHeight-10 : bounds.bottom+10;
-    tooltip.style.left = `${Math.max(12,Math.min(width-tooltip.offsetWidth-12,left))}px`;
-    tooltip.style.top = `${Math.max(8,Math.min(height-tooltip.offsetHeight-8,top))}px`;
-  }
-  function show(heading) {
-    if (!heading || !reader.contains(heading) || heading === dismissed) return;
-    clearTimeout(hideTimer);
-    if (active !== heading) hide();
-    hideReferenceTooltip();
-    active = heading;
-    names.textContent = gospelNames(heading.dataset.headingBooks.split(',')).join('\n');
-    tooltip.hidden = false;
-    position();
-    const ids = new Set((heading.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
-    ids.add(tooltip.id);
-    heading.setAttribute('aria-describedby',[...ids].join(' '));
-  }
-  reader.addEventListener('pointerover',event => {
-    if (event.target.closest('.ref')) hide();
-    if (event.pointerType !== 'touch') show(event.target.closest('[data-heading-books]'));
-  });
-  reader.addEventListener('pointerout',event => {
-    const heading = event.target.closest('[data-heading-books]');
-    if (!heading || heading.contains(event.relatedTarget)) return;
-    if (dismissed === heading) dismissed = undefined;
-    if (!tooltip.contains(event.relatedTarget) && document.activeElement !== heading) scheduleHide();
-  });
-  reader.addEventListener('focusin',event => {
-    if (event.target.closest('.ref')) hide();
-    show(event.target.closest('[data-heading-books]'));
-  });
-  reader.addEventListener('focusout',event => { dismissed = undefined; if (event.target.closest('[data-heading-books]')) scheduleHide(); });
-  reader.addEventListener('click',event => show(event.target.closest('[data-heading-books]')));
-  tooltip.addEventListener('pointerenter',() => clearTimeout(hideTimer));
-  tooltip.addEventListener('pointerleave',() => { if (document.activeElement !== active) scheduleHide(); });
-  document.addEventListener('pointerdown',event => { if (!event.target.closest('[data-heading-books]') && !tooltip.contains(event.target)) hide(); });
-  document.addEventListener('keydown',event => { if (event.key === 'Escape' && active) { dismissed = active; hide(); } });
-  window.addEventListener('scroll',() => { if (active && document.activeElement === active) position(); else hide(); },{ passive:true, capture:true });
-  window.addEventListener('resize',position,{ passive:true });
-  window.addEventListener('blur',hide);
   return hide;
 }

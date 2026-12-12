@@ -158,7 +158,9 @@ export function resolveId(model, id) {
   }
   return id;
 }
-export function renderReference(ref) {
+export function renderReference(ref, { sectionTitles = [] } = {}) {
   const label = ref.label || ref.reference, title = ref.original_title || ref.title || '';
-  return `<a class="ref" href="${escapeHtml(ref.url || ref.source_url)}" data-ref-title="${escapeHtml(title)}" data-ref-label="${escapeHtml(label)}" data-ref-book="${escapeHtml(ref.book)}" aria-label="${escapeHtml(label + (title ? ' — ' + title : ''))}" target="_blank" rel="noopener noreferrer"><span class="ref-label">${escapeHtml(label)}</span><span class="external" aria-hidden="true">↗</span></a>`;
+  const sections = sectionTitles.join(' · ');
+  const sectionAttribute = sections ? ` data-ref-section="${escapeHtml(sections)}"` : '';
+  return `<a class="ref" href="${escapeHtml(ref.url || ref.source_url)}" data-ref-title="${escapeHtml(title)}" data-ref-label="${escapeHtml(label)}" data-ref-book="${escapeHtml(ref.book)}"${sectionAttribute} aria-label="${escapeHtml(label + (title ? ' — ' + title : ''))}" target="_blank" rel="noopener noreferrer"><span class="ref-label">${escapeHtml(label)}</span><span class="external" aria-hidden="true">↗</span></a>`;
 }

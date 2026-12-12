@@ -110,3 +110,10 @@ a{text-decoration:none}
 .gospel-options input:focus-visible+span{outline:2px solid var(--gold-dark);outline-offset:2px}
 .reading-practice{font-size:13px;color:var(--muted);margin:12px 0 18px}
 @media print{.gospel-options,.reading-practice{display:none!important}}
+
+.reading-list-head{align-items:flex-start}
+.reading-list-head .stage-count{display:block;text-align:right;white-space:normal}
+.selected-categories{color:var(--muted);font-size:13px;margin:6px 0 0}
+.reference-tooltip-section{display:block;margin-top:6px;color:var(--gold-dark);font-size:11px}
+@media(max-width:430px){.reading-list-head{gap:10px}.reading-list-head .stage-count{min-width:94px}}
+@media print{.print-title{display:none!important}}
