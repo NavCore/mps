@@ -25,7 +25,7 @@ const boundaries = [], relocations = new Map();
 // The individual Gospel section assignment is deliberately retained verbatim.
 for (const book of data.books) {
   const sections = new Map();
-  for (const item of book.items) {
+  for (const item of (book.items || data.groups.flatMap(group => group.sources).filter(item => item.book === book.code).sort((a, b) => a.number - b.number))) {
     if (!sections.has(item.ks_section_id)) sections.set(item.ks_section_id,[]);
     sections.get(item.ks_section_id).push(bySource.get(item.id));
   }

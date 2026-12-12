@@ -28,7 +28,9 @@ function mergeReferences(references) {
   return merged.map(reference => ({ ...reference, label: `${abbreviations[reference.book]} ${reference.chapter},${reference.start}${reference.end === reference.start ? '' : '–' + reference.end}` }));
 }
 export function makeModel(data) {
-  const originals = data.books.flatMap(book => book.items.map(item => ({ ...item, book: book.code, bookName: book.name })));
+  const originals = data.schemaVersion === 3
+    ? data.groups.flatMap(group => group.sources.map(item => ({ ...item, bookName: data.books.find(book => book.code === item.book).name })))
+    : data.books.flatMap(book => book.items.map(item => ({ ...item, book: book.code, bookName: book.name })));
   const originalMap = new Map(originals.map(item => [item.id, item]));
   const originalToMerged = new Map();
   const groupRows = data.groups || data.stages.flatMap(stage => stage.groups.map(group => ({ ...group, stage_ids: [String(stage.id)] })));
@@ -43,7 +45,7 @@ export function makeModel(data) {
       return source;
     });
     const references = mergeReferences([...group.references, ...(group.supplemental_references || [])]);
-    return { ...group, references, stage: String((group.stage_ids || [group.stage])[0]), stageIds: new Set((group.unified_stage_ids || group.stage_ids || [group.stage]).map(String)), sources, bookCodes: new Set(references.map(ref => ref.book)), searchIndex: indexText([group.title, group.id, ...references.map(ref => ref.label), ...sources.flatMap(source => [source.title, source.reference])]) };
+    return { ...group, references, stage: String((group.stage_ids || [group.stage])[0]), stageIds: new Set((group.unified_stage_ids || group.stage_ids || [group.stage]).map(String)), sources, bookCodes: new Set(references.map(ref => ref.book)), searchIndex: indexText([group.title, group.id, group.number, ...references.map(ref => ref.label), ...sources.flatMap(source => [source.title, source.reference])]) };
   });
   if (originalToMerged.size !== originals.length) throw new Error('Incomplete source mapping');
   const sourceToIndividual = new Map();
@@ -62,10 +64,10 @@ export function makeModel(data) {
   if (sourceToIndividual.size !== originals.length) throw new Error('Missing legacy source links');
   const books = new Map(data.books.map(book => {
     // Both views use the same visible references, including formerly supplemental ones.
-    const items = entries.filter(item => item.book === book.code).sort((a, b) => a.chapter - b.chapter || a.references[0].start - b.references[0].start || a.mergedNumber - b.mergedNumber || a.references[0].end - b.references[0].end);
+    const items = entries.filter(item => item.book === book.code).sort((a, b) => (a.references[0].bookOrder - b.references[0].bookOrder || 0) || a.chapter - b.chapter || a.references[0].start - b.references[0].start || a.mergedNumber - b.mergedNumber || a.references[0].end - b.references[0].end);
     for (const [index, item] of items.entries()) {
       item.number = index + 1;
-      item.searchIndex = indexText([item.title, item.mergedId, ...item.references.map(ref => ref.label), ...item.source_ids]);
+      item.searchIndex = indexText([item.title, item.mergedId, item.number, ...item.references.map(ref => ref.label), ...item.source_ids]);
     }
     return [book.code, { ...book, items }];
   }));
@@ -116,7 +118,7 @@ export function filterModel(model, state) {
   return { merged, individual };
 }
 export function initialState(model, params) {
-  const view = params.get('prikaz') === 'zasebno' ? 'individual' : 'merged';
+  const view = (params.get('prikaz') === 'zasebno' || model.books.has(params.get('evandelje'))) ? 'individual' : 'merged';
   const book = view === 'individual' && model.books.has(params.get('evandelje')) ? params.get('evandelje') : '';
   const max = book ? model.books.get(book).chapters : 0;
   const chapter = params.get('poglavlje') || '';

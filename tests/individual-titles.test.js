@@ -15,7 +15,7 @@ test('each of 505 individual cards uses a title from its own Gospel source', () 
     assert.ok(ownSources.some(source => source.original_title === item.title),item.id);
     assert.equal(item.title,item.references[0].original_title,item.id);
   }
-  for (const book of data.books) for (const original of book.items) {
+  for (const group of data.groups) for (const original of group.sources) {
     assert.equal(model.originalMap.get(original.id).title,original.title,original.id);
   }
 });
