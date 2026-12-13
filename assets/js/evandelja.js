@@ -23,6 +23,7 @@ function startReader(data) {
   const mainFilters = document.getElementById('main-filters');
   const stageChips = document.getElementById('stage-chips');
   const status = document.getElementById('reading-status');
+  const printButton = document.getElementById('print-reader');
   const panels = { merged: document.getElementById('panel-merged'), individual: document.getElementById('panel-individual') };
   const mergedNodes = new Map(), individualNodes = new Map();
   let results, searchTimer;
@@ -97,6 +98,7 @@ function startReader(data) {
         ? `Svih <strong>${total}</strong> biblijskih odlomaka`
         : `<strong>${count} / ${total}</strong> biblijskih odlomaka`;
     document.getElementById('no-results').hidden = count !== 0;
+    printButton.hidden = count === 0;
     document.getElementById('print-title').textContent = state.book ? 'Proputuj Evanđeljima — ' + model.books.get(state.book).name : 'Proputuj Evanđeljima';
     if (writeUrl) updateUrl();
   }
@@ -157,7 +159,7 @@ function startReader(data) {
   });
   document.getElementById('reset-filters').addEventListener('click', reset);
   document.querySelector('[data-reset-reader]').addEventListener('click', reset);
-  document.getElementById('print-reader').addEventListener('click', () => window.print());
+  printButton.addEventListener('click', () => window.print());
   function hashTarget() { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }
   window.addEventListener('hashchange', () => goTo(hashTarget()));
   const sourceNotes = document.getElementById('source-notes-content');
