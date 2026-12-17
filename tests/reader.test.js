@@ -15,7 +15,7 @@ const refKey = r => [r.book,r.chapter,r.start,r.end,r.original_title].join(':');
 test('501 original KS sections retain exact titles and ranges, each under one shared entry', () => {
   assert.equal(model.originals.length,501);
   assert.equal(model.originalToMerged.size,501);
-  assert.equal(model.groups.length,276);
+  assert.equal(model.groups.length,323);
   assert.equal(new Set(model.groups.flatMap(g => g.source_ids)).size,501);
   const codes = {Mt:'MT',Mk:'MK',Lk:'LK',Iv:'IV'};
   for (const original of source.units) {
@@ -38,7 +38,7 @@ test('one Proslov has both chips, and the former second group link still resolve
 test('one event order uses Mt Mk Lk Iv priority and includes every group once', () => {
   assert.deepEqual(data.event_order.gospel_priority,['MT','MK','LK','IV']);
   assert.equal(data.reading_orders,undefined);
-  assert.equal(new Set(model.groups.map(g => g.id)).size,276);
+  assert.equal(new Set(model.groups.map(g => g.id)).size,323);
   const mt = model.groups.filter(g => g.references.some(r => r.book==='MT'));
   let previous = 0;
   for (const group of mt) {
@@ -83,9 +83,14 @@ test('30 original major sections retain 28 distinct headings and separate shared
   assert.equal(model.stages.find(s => s.title==='PROSLOV').group_ids.length,1);
 });
 
-test('shared headings retain each distinct original title once', () => {
-  for (const g of model.groups) assert.deepEqual(g.title.split(' | '),[...new Set(g.sources.map(s => s.original_title.trim().replace(/\s+/g,' ')))]);
-  assert.equal(baptism.title,'Krštenje Isusovo | Isusovo krštenje');
+test('merged headings use one verbatim KS title and retain every alternative', () => {
+  for (const g of model.groups) {
+    assert.deepEqual(g.titles,[...new Set(g.sources.map(s => s.original_title))]);
+    assert.equal(g.title,g.sources[0].original_title,g.id);
+    assert.equal(g.title,g.references[0].original_title,g.id);
+    for (const s of g.sources) assert.equal(s.title,s.original_title,s.id);
+  }
+  assert.equal(baptism.title,'Krštenje Isusovo');
   assert.equal(baptism.references.length,3);
   assert.equal(baptism.stageIds.size,3);
   for (const stage of baptism.stageIds) assert.equal(filterModel(model,{...state,stage,query:'krstenje'}).merged.filter(g => g.id===baptism.id).length,1);
@@ -171,7 +176,7 @@ test('independent filters and legacy URL parameters validate all input', () => {
   assert.equal(selected.categories.length,1);
   assert.equal(initialState(model,new URLSearchParams('redoslijed=LK')).order,undefined);
   assert.equal(initialState(model,new URLSearchParams('prikaz=zasebno&evandelje=MK&poglavlje=99')).chapter,'');
-  assert.equal(filterModel(model,{...state,book:'IV',chapter:'2'}).merged.length,276);
+  assert.equal(filterModel(model,{...state,book:'IV',chapter:'2'}).merged.length,323);
   assert.ok(filterModel(model,{...state,book:'IV',chapter:'2'}).individual.every(i => i.book==='IV' && i.chapter===2));
 });
 
@@ -213,4 +218,25 @@ test('packaged text files contain LF only and no UTF-8 BOM', async () => {
     }
   }
   await visit(root);
+});
+
+test('distinct passages keep their own KS titles while intact KS units remain whole', () => {
+  const expected = [
+    ['Mt 7,15–20','Lažni proroci'],
+    ['Mt 12,33–37','»Iz obilja srca usta govore«'],
+    ['Lk 6,43–45','Stablo se pozna po plodovima'],
+    ['Mt 13,44–46','Blago i dragocjeni biser'],
+    ['Mt 22,1–14','Prispodoba o svadbenoj gozbi'],
+    ['Lk 14,15–24','Prispodoba o uzvanicima'],
+    ['Mt 25,14–30','Prispodoba o talentima'],
+    ['Lk 19,11–27','Prispodoba o mnama']
+  ];
+  for (const [label,title] of expected) {
+    const matches = model.groups.filter(g=>g.references.some(r=>r.label===label));
+    assert.equal(matches.length,1,label);
+    assert.equal(matches[0].title,title);
+    assert.equal(matches[0].references.length,1);
+  }
+  const sower = model.groups.find(g=>g.title==='Sijač');
+  assert.deepEqual(sower.references.map(r=>r.label),['Mt 13,3–9','Mk 4,3–9','Lk 8,4–8']);
 });

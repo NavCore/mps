@@ -20,14 +20,14 @@ test('each of 505 individual cards uses a title from its own Gospel source', () 
   }
 });
 
-test('genealogies and baptism retain individual names while their shared titles stay combined', () => {
+test('genealogies and baptism retain individual names and show the first source heading in the merged view', () => {
   const genealogy = model.groups.find(group => group.ks_id === 'G001');
-  assert.equal(genealogy.title,'Kraljevsko rodoslovlje Isusovo | Zakonsko podrijetlo Isusovo');
+  assert.equal(genealogy.title,'Kraljevsko rodoslovlje Isusovo');
   assert.deepEqual(model.individuals.filter(item => item.mergedId === genealogy.id).map(item => [item.book,item.title]),[
     ['MT','Kraljevsko rodoslovlje Isusovo'],['LK','Zakonsko podrijetlo Isusovo']
   ]);
   const baptism = model.groups.find(group => group.ks_id === 'G008');
-  assert.equal(baptism.title,'Krštenje Isusovo | Isusovo krštenje');
+  assert.equal(baptism.title,'Krštenje Isusovo');
   assert.deepEqual(model.individuals.filter(item => item.mergedId === baptism.id).map(item => [item.book,item.title]),[
     ['MT','Krštenje Isusovo'],['MK','Isusovo krštenje'],['LK','Isusovo krštenje']
   ]);
