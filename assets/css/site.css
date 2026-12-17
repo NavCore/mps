@@ -122,13 +122,13 @@ a{text-decoration:none}
 
 /* Boje Evanđelja za naslove, izbore knjige i reference. */
 #reader :is([data-gospel="MT"], [data-ref-book="MT"], label:has(input[value="MT"])),
-.related-title-popup [data-gospel="MT"]{--gospel-bg:#ffd2bd;--gospel-ink:#7c3525;--gospel-edge:#bb6952}
+.reference-tooltip [data-gospel="MT"]{--gospel-bg:#ffd2bd;--gospel-ink:#7c3525;--gospel-edge:#bb6952}
 #reader :is([data-gospel="MK"], [data-ref-book="MK"], label:has(input[value="MK"])),
-.related-title-popup [data-gospel="MK"]{--gospel-bg:#c9ebcf;--gospel-ink:#265641;--gospel-edge:#629a77}
+.reference-tooltip [data-gospel="MK"]{--gospel-bg:#c9ebcf;--gospel-ink:#265641;--gospel-edge:#629a77}
 #reader :is([data-gospel="LK"], [data-ref-book="LK"], label:has(input[value="LK"])),
-.related-title-popup [data-gospel="LK"]{--gospel-bg:#c9e7ff;--gospel-ink:#235473;--gospel-edge:#6397bf}
+.reference-tooltip [data-gospel="LK"]{--gospel-bg:#c9e7ff;--gospel-ink:#235473;--gospel-edge:#6397bf}
 #reader :is([data-gospel="IV"], [data-ref-book="IV"], label:has(input[value="IV"])),
-.related-title-popup [data-gospel="IV"]{--gospel-bg:#e6d9fa;--gospel-ink:#593977;--gospel-edge:#9275b4}
+.reference-tooltip [data-gospel="IV"]{--gospel-bg:#e6d9fa;--gospel-ink:#593977;--gospel-edge:#9275b4}
 #reader .entry-refs,#reader .gospel-options .stage-chips{gap:8px 7px}
 #reader :is(.ref[data-ref-book],.gospel-options label:has(input[value]:not([value=""])) .stage-chip){
   color:var(--gospel-ink);background:var(--gospel-bg);border-color:var(--gospel-edge);
@@ -151,7 +151,7 @@ a{text-decoration:none}
 #reader .more-titles[aria-expanded="true"] .title-arrow{transform:rotate(180deg)}
 .related-title-popup{max-height:min(260px,calc(100dvh - 24px));overflow:auto;animation:related-in 180ms ease-out both}
 .related-title-popup > div + div{margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
-.related-title-popup .reference-tooltip-book[data-gospel]{color:var(--gospel-ink)}
+.reference-tooltip-book[data-gospel],.reference-tooltip-book [data-gospel]{color:var(--gospel-ink)}
 @keyframes related-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.related-title-popup{animation:none}#reader .title-arrow{transition:none}}
 @media print{#reader .more-titles{display:none!important}}

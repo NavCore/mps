@@ -233,6 +233,7 @@ function setupReferenceTooltips(reader) {
     clearTimeout(hideTimer);
     if (active !== ref) hide();
     active = ref;
+    book.dataset.gospel = ref.dataset.refBook;
     book.textContent = bookNames[ref.dataset.refBook] || '';
     title.textContent = ref.dataset.refTitle;
     section.textContent = ref.dataset.refSection ? 'Biblijska cjelina: ' + ref.dataset.refSection : '';
@@ -320,8 +321,13 @@ function setupRelatedTitles(reader, titles, hideReferenceTooltip) {
       const item = document.createElement('div');
       const book = document.createElement('span');
       book.className = 'reference-tooltip-book';
-      book.textContent = [...entry.books].map(code => bookNames[code]).join(' · ');
-      book.dataset.gospel = gospelPriority.find(code => entry.books.has(code));
+      for (const code of gospelPriority.filter(code => entry.books.has(code))) {
+        if (book.childNodes.length) book.append(' · ');
+        const name = document.createElement('span');
+        name.dataset.gospel = code;
+        name.textContent = bookNames[code];
+        book.append(name);
+      }
       const title = document.createElement('strong');
       title.textContent = entry.title;
       item.append(book, title);
