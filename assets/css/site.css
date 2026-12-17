@@ -151,7 +151,11 @@ a{text-decoration:none}
 #reader .more-titles[aria-expanded="true"] .title-arrow{transform:rotate(180deg)}
 .related-title-popup{max-height:min(260px,calc(100dvh - 24px));overflow:auto;animation:related-in 180ms ease-out both}
 .related-title-popup > div + div{margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
-.reference-tooltip-book[data-gospel],.reference-tooltip-book [data-gospel]{color:var(--gospel-ink)}
+.reference-tooltip-book{display:flex;flex-wrap:wrap;gap:5px}
+.reference-tooltip-book .gospel-book-chip{
+  color:var(--gospel-ink);background:var(--gospel-bg);border-color:var(--gospel-edge);
+  font-weight:inherit;letter-spacing:.07em;text-transform:uppercase;
+}
 @keyframes related-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.related-title-popup{animation:none}#reader .title-arrow{transition:none}}
 @media print{#reader .more-titles{display:none!important}}

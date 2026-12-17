@@ -4,6 +4,14 @@ const gospelPriority = ['MT', 'MK', 'LK', 'IV'];
 const bookNames = { MT: 'Evanđelje po Mateju', MK: 'Evanđelje po Marku', LK: 'Evanđelje po Luki', IV: 'Evanđelje po Ivanu' };
 const titleArrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10H5m0-4h14m-5 8H5m0 4h6"/><path class="title-arrow" d="M18 14v6m-3-3 3 3 3-3"/></svg>';
 
+function gospelBookBadge(code) {
+  const badge = document.createElement('span');
+  badge.className = 'ref gospel-book-chip';
+  badge.dataset.gospel = code;
+  badge.textContent = bookNames[code];
+  return badge;
+}
+
 try {
   const response = await fetch(new URL('../data/evandelja.json', import.meta.url), { cache: 'no-cache' });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -233,8 +241,7 @@ function setupReferenceTooltips(reader) {
     clearTimeout(hideTimer);
     if (active !== ref) hide();
     active = ref;
-    book.dataset.gospel = ref.dataset.refBook;
-    book.textContent = bookNames[ref.dataset.refBook] || '';
+    book.replaceChildren(gospelBookBadge(ref.dataset.refBook));
     title.textContent = ref.dataset.refTitle;
     section.textContent = ref.dataset.refSection ? 'Biblijska cjelina: ' + ref.dataset.refSection : '';
     section.hidden = !ref.dataset.refSection;
@@ -321,13 +328,7 @@ function setupRelatedTitles(reader, titles, hideReferenceTooltip) {
       const item = document.createElement('div');
       const book = document.createElement('span');
       book.className = 'reference-tooltip-book';
-      for (const code of gospelPriority.filter(code => entry.books.has(code))) {
-        if (book.childNodes.length) book.append(' · ');
-        const name = document.createElement('span');
-        name.dataset.gospel = code;
-        name.textContent = bookNames[code];
-        book.append(name);
-      }
+      book.append(...gospelPriority.filter(code => entry.books.has(code)).map(gospelBookBadge));
       const title = document.createElement('strong');
       title.textContent = entry.title;
       item.append(book, title);
