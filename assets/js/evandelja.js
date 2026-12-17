@@ -1,5 +1,6 @@
 import { makeModel, filterModel, initialState, stateParams, toggleCategory, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261212-izvor-cjeline';
 
+const gospelPriority = ['MT', 'MK', 'LK', 'IV'];
 const bookNames = { MT: 'Evanđelje po Mateju', MK: 'Evanđelje po Marku', LK: 'Evanđelje po Luki', IV: 'Evanđelje po Ivanu' };
 const titleArrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10H5m0-4h14m-5 8H5m0 4h6"/><path class="title-arrow" d="M18 14v6m-3-3 3 3 3-3"/></svg>';
 
@@ -49,7 +50,7 @@ function startReader(data) {
       titles.get(key).books.add(ref.book);
     }
     const [primary, ...alternatives] = titles.values();
-    const accent = primary.books.size === 1 ? [...primary.books][0] : '';
+    const accent = gospelPriority.find(book => primary.books.has(book));
     let heading = `<span class="gospel-title" data-gospel="${accent}">${esc(primary.title)}</span>`;
     if (alternatives.length) {
       relatedTitles.set(group.id, alternatives);
@@ -320,7 +321,7 @@ function setupRelatedTitles(reader, titles, hideReferenceTooltip) {
       const book = document.createElement('span');
       book.className = 'reference-tooltip-book';
       book.textContent = [...entry.books].map(code => bookNames[code]).join(' · ');
-      if (entry.books.size === 1) book.dataset.gospel = [...entry.books][0];
+      book.dataset.gospel = gospelPriority.find(code => entry.books.has(code));
       const title = document.createElement('strong');
       title.textContent = entry.title;
       item.append(book, title);
