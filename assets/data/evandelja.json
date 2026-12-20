@@ -1,5 +1,5 @@
 {
-  "version": "1.11.3",
+  "version": "1.11.4",
   "schemaVersion": 3,
   "books": [
     {
@@ -4795,11 +4795,13 @@
       "titles": [
         "Ozdravljenje Petrove punice i drugih bolesnika",
         "Ozdravljenje Petrove punice",
+        "Druga ozdravljenja",
         "Ozdravljenje Šimunove punice i drugih bolesnika"
       ],
       "source_ids": [
         "MT-KS-041",
         "MK-KS-007",
+        "MK-KS-008",
         "LK-KS-023"
       ],
       "references": [
@@ -4830,6 +4832,19 @@
           "bookOrder": 7
         },
         {
+          "book": "MK",
+          "chapter": 1,
+          "start": 32,
+          "end": 34,
+          "label": "Mk 1,32–34",
+          "url": "https://biblija.ks.hr/?book=evandelje-po-marku&chapter=1#verse-32",
+          "original_title": "Druga ozdravljenja",
+          "source_ids": [
+            "MK-KS-008"
+          ],
+          "bookOrder": 8
+        },
+        {
           "book": "LK",
           "chapter": 4,
           "start": 38,
@@ -4847,9 +4862,9 @@
         "ks-mt-s03",
         "ks-mk-s02"
       ],
-      "match_type": "paralela",
+      "match_type": "podjela",
       "notes": [
-        "Ista epizoda ozdravljenja punice. KS u Mateju i Luki pod tim naslovom obuhvaća i druga ozdravljenja."
+        "Matej i Luka imaju punicu i druga ozdravljenja pod jednim naslovom, Marko pod dva."
       ],
       "chronology_anchor": 72,
       "unified_stage_ids": [
@@ -4886,6 +4901,20 @@
           "book": "MK"
         },
         {
+          "id": "MK-KS-008",
+          "number": 8,
+          "chapter": 1,
+          "start": 32,
+          "end": 34,
+          "end_chapter": 1,
+          "title": "Druga ozdravljenja",
+          "original_title": "Druga ozdravljenja",
+          "reference": "Mk 1,32–34",
+          "source_url": "https://biblija.ks.hr/?book=evandelje-po-marku&chapter=1#verse-32",
+          "ks_section_id": "Mk-S02",
+          "book": "MK"
+        },
+        {
           "id": "LK-KS-023",
           "number": 24,
           "chapter": 4,
@@ -4908,67 +4937,9 @@
       }
     },
     {
-      "id": "KS-G038-MK-KS-008",
-      "ks_id": "G038-MK-KS-008",
-      "number": 73,
-      "title": "Druga ozdravljenja",
-      "titles": [
-        "Druga ozdravljenja"
-      ],
-      "source_ids": [
-        "MK-KS-008"
-      ],
-      "references": [
-        {
-          "book": "MK",
-          "chapter": 1,
-          "start": 32,
-          "end": 34,
-          "label": "Mk 1,32–34",
-          "url": "https://biblija.ks.hr/?book=evandelje-po-marku&chapter=1#verse-32",
-          "original_title": "Druga ozdravljenja",
-          "source_ids": [
-            "MK-KS-008"
-          ],
-          "bookOrder": 8
-        }
-      ],
-      "stage_ids": [
-        "ks-mk-s02"
-      ],
-      "match_type": "samostalna",
-      "notes": [],
-      "chronology_anchor": 72,
-      "unified_stage_ids": [
-        "ks-mk-s02"
-      ],
-      "sources": [
-        {
-          "id": "MK-KS-008",
-          "number": 8,
-          "chapter": 1,
-          "start": 32,
-          "end": 34,
-          "end_chapter": 1,
-          "title": "Druga ozdravljenja",
-          "original_title": "Druga ozdravljenja",
-          "reference": "Mk 1,32–34",
-          "source_url": "https://biblija.ks.hr/?book=evandelje-po-marku&chapter=1#verse-32",
-          "ks_section_id": "Mk-S02",
-          "book": "MK"
-        }
-      ],
-      "bookOrder": {
-        "MT": null,
-        "MK": 8,
-        "LK": null,
-        "IV": null
-      }
-    },
-    {
       "id": "KS-G183",
       "ks_id": "G183",
-      "number": 74,
+      "number": 73,
       "title": "Uskrišenje sina udovice iz Naina",
       "titles": [
         "Uskrišenje sina udovice iz Naina"
@@ -5026,7 +4997,7 @@
     {
       "id": "KS-G039",
       "ks_id": "G039",
-      "number": 75,
+      "number": 74,
       "title": "Zahtjevi apostolskog zvanja",
       "titles": [
         "Zahtjevi apostolskog zvanja"
@@ -5084,7 +5055,7 @@
     {
       "id": "KS-G040",
       "ks_id": "G040",
-      "number": 76,
+      "number": 75,
       "title": "Stišana oluja",
       "titles": [
         "Stišana oluja"
@@ -5200,7 +5171,7 @@
     {
       "id": "KS-G041",
       "ks_id": "G041",
-      "number": 77,
+      "number": 76,
       "title": "Opsjednuti iz Gadare",
       "titles": [
         "Opsjednuti iz Gadare",
@@ -5318,7 +5289,7 @@
     {
       "id": "KS-G042",
       "ks_id": "G042",
-      "number": 78,
+      "number": 77,
       "title": "Ozdravljenje uzetoga",
       "titles": [
         "Ozdravljenje uzetoga"
@@ -5434,7 +5405,7 @@
     {
       "id": "KS-G043",
       "ks_id": "G043",
-      "number": 79,
+      "number": 78,
       "title": "Poziv Mateja",
       "titles": [
         "Poziv Mateja",
@@ -5552,7 +5523,7 @@
     {
       "id": "KS-G044",
       "ks_id": "G044",
-      "number": 80,
+      "number": 79,
       "title": "Rasprava o postu",
       "titles": [
         "Rasprava o postu"
@@ -5668,7 +5639,7 @@
     {
       "id": "KS-G045",
       "ks_id": "G045",
-      "number": 81,
+      "number": 80,
       "title": "Ozdravljenje bolesne žene i uskrišenje Jairove kćeri",
       "titles": [
         "Ozdravljenje bolesne žene i uskrišenje Jairove kćeri",
@@ -5785,7 +5756,7 @@
     {
       "id": "KS-G046",
       "ks_id": "G046",
-      "number": 82,
+      "number": 81,
       "title": "Dva slijepca",
       "titles": [
         "Dva slijepca"
@@ -5843,7 +5814,7 @@
     {
       "id": "KS-G047",
       "ks_id": "G047",
-      "number": 83,
+      "number": 82,
       "title": "Opsjednuti njemak",
       "titles": [
         "Opsjednuti njemak"
@@ -5901,7 +5872,7 @@
     {
       "id": "KS-G048",
       "ks_id": "G048",
-      "number": 84,
+      "number": 83,
       "title": "Ovce bez pastira",
       "titles": [
         "Ovce bez pastira"
@@ -5959,7 +5930,7 @@
     {
       "id": "KS-G049",
       "ks_id": "G049",
-      "number": 85,
+      "number": 84,
       "title": "Ustanovljenje dvanaestorice",
       "titles": [
         "Ustanovljenje dvanaestorice",
@@ -6076,7 +6047,7 @@
     {
       "id": "KS-G050",
       "ks_id": "G050",
-      "number": 86,
+      "number": 85,
       "title": "Poslanje dvanaestorice",
       "titles": [
         "Poslanje dvanaestorice",
@@ -6193,7 +6164,7 @@
     {
       "id": "KS-G051",
       "ks_id": "G051",
-      "number": 87,
+      "number": 86,
       "title": "Apostole čeka progonstvo",
       "titles": [
         "Apostole čeka progonstvo"
@@ -6251,7 +6222,7 @@
     {
       "id": "KS-G052",
       "ks_id": "G052",
-      "number": 88,
+      "number": 87,
       "title": "Propovijedati treba otvoreno i smjelo",
       "titles": [
         "Propovijedati treba otvoreno i smjelo"
@@ -6309,7 +6280,7 @@
     {
       "id": "KS-G053",
       "ks_id": "G053",
-      "number": 89,
+      "number": 88,
       "title": "Veliko dijeljenje svijeta: zašto progon apostola",
       "titles": [
         "Veliko dijeljenje svijeta: zašto progon apostola"
@@ -6367,7 +6338,7 @@
     {
       "id": "KS-G054",
       "ks_id": "G054",
-      "number": 90,
+      "number": 89,
       "title": "Treba se odreći svega",
       "titles": [
         "Treba se odreći svega"
@@ -6425,7 +6396,7 @@
     {
       "id": "KS-G055",
       "ks_id": "G055",
-      "number": 91,
+      "number": 90,
       "title": "Zaključak apostolske besjede",
       "titles": [
         "Zaključak apostolske besjede"
@@ -6496,7 +6467,7 @@
     {
       "id": "KS-G056",
       "ks_id": "G056",
-      "number": 92,
+      "number": 91,
       "title": "Pitanje i svjedočanstvo Ivanovo",
       "titles": [
         "Pitanje i svjedočanstvo Ivanovo",
@@ -6585,7 +6556,7 @@
     {
       "id": "KS-G057",
       "ks_id": "G057",
-      "number": 93,
+      "number": 92,
       "title": "Isusov sud o suvremenicima",
       "titles": [
         "Isusov sud o suvremenicima"
@@ -6673,7 +6644,7 @@
     {
       "id": "KS-G058",
       "ks_id": "G058",
-      "number": 94,
+      "number": 93,
       "title": "Prijetnja neobraćenim gradovima",
       "titles": [
         "Prijetnja neobraćenim gradovima"
@@ -6731,7 +6702,7 @@
     {
       "id": "KS-G059",
       "ks_id": "G059",
-      "number": 95,
+      "number": 94,
       "title": "Evanđelje jednostavnima",
       "titles": [
         "Evanđelje jednostavnima"
@@ -6789,7 +6760,7 @@
     {
       "id": "KS-G060",
       "ks_id": "G060",
-      "number": 96,
+      "number": 95,
       "title": "Spasiteljski poziv",
       "titles": [
         "Spasiteljski poziv"
@@ -6847,7 +6818,7 @@
     {
       "id": "KS-G061",
       "ks_id": "G061",
-      "number": 97,
+      "number": 96,
       "title": "Trganje klasja u subotu",
       "titles": [
         "Trganje klasja u subotu"
@@ -6963,7 +6934,7 @@
     {
       "id": "KS-G062",
       "ks_id": "G062",
-      "number": 98,
+      "number": 97,
       "title": "Ozdravljenje u subotu",
       "titles": [
         "Ozdravljenje u subotu"
@@ -7079,7 +7050,7 @@
     {
       "id": "KS-G063",
       "ks_id": "G063",
-      "number": 99,
+      "number": 98,
       "title": "Isus »Sluga Jahvin«",
       "titles": [
         "Isus »Sluga Jahvin«"
@@ -7137,7 +7108,7 @@
     {
       "id": "KS-G184",
       "ks_id": "G184",
-      "number": 100,
+      "number": 99,
       "title": "Isusov odnos prema grešnicima",
       "titles": [
         "Isusov odnos prema grešnicima"
@@ -7195,7 +7166,7 @@
     {
       "id": "KS-G185",
       "ks_id": "G185",
-      "number": 101,
+      "number": 100,
       "title": "Žene u službi Isusovoj",
       "titles": [
         "Žene u službi Isusovoj"
@@ -7253,7 +7224,7 @@
     {
       "id": "KS-G064",
       "ks_id": "G064",
-      "number": 102,
+      "number": 101,
       "title": "Odakle Isusu snaga",
       "titles": [
         "Odakle Isusu snaga",
@@ -7372,7 +7343,7 @@
     {
       "id": "KS-G065",
       "ks_id": "G065",
-      "number": 103,
+      "number": 102,
       "title": "Grijeh protiv istine",
       "titles": [
         "Grijeh protiv istine"
@@ -7430,7 +7401,7 @@
     {
       "id": "KS-G379",
       "ks_id": "G379",
-      "number": 104,
+      "number": 103,
       "title": "»Iz obilja srca usta govore«",
       "titles": [
         "»Iz obilja srca usta govore«"
@@ -7488,7 +7459,7 @@
     {
       "id": "KS-G066",
       "ks_id": "G066",
-      "number": 105,
+      "number": 104,
       "title": "Znak Jonin",
       "titles": [
         "Znak Jonin",
@@ -7578,7 +7549,7 @@
     {
       "id": "KS-G067",
       "ks_id": "G067",
-      "number": 106,
+      "number": 105,
       "title": "Ponovni pad",
       "titles": [
         "Ponovni pad"
@@ -7665,7 +7636,7 @@
     {
       "id": "KS-G068",
       "ks_id": "G068",
-      "number": 107,
+      "number": 106,
       "title": "Prava rodbina Isusova",
       "titles": [
         "Prava rodbina Isusova"
@@ -7781,7 +7752,7 @@
     {
       "id": "KS-G388",
       "ks_id": "G388",
-      "number": 108,
+      "number": 107,
       "title": "Uvod",
       "titles": [
         "Uvod",
@@ -7870,7 +7841,7 @@
     {
       "id": "KS-G069",
       "ks_id": "G069",
-      "number": 109,
+      "number": 108,
       "title": "Sijač",
       "titles": [
         "Sijač",
@@ -7987,7 +7958,7 @@
     {
       "id": "KS-G070",
       "ks_id": "G070",
-      "number": 110,
+      "number": 109,
       "title": "Zašto Isus govori u prispodobama",
       "titles": [
         "Zašto Isus govori u prispodobama",
@@ -8104,7 +8075,7 @@
     {
       "id": "KS-G389",
       "ks_id": "G389",
-      "number": 111,
+      "number": 110,
       "title": "Tumačenje prispodobe o sijaču",
       "titles": [
         "Tumačenje prispodobe o sijaču"
@@ -8192,7 +8163,7 @@
     {
       "id": "KS-G156",
       "ks_id": "G156",
-      "number": 112,
+      "number": 111,
       "title": "Prispodoba o svjetiljci i o mjeri: shvaćanje evanđelja",
       "titles": [
         "Prispodoba o svjetiljci i o mjeri: shvaćanje evanđelja",
@@ -8279,7 +8250,7 @@
     {
       "id": "KS-G157",
       "ks_id": "G157",
-      "number": 113,
+      "number": 112,
       "title": "Prispodoba o sjemenu koje samo raste",
       "titles": [
         "Prispodoba o sjemenu koje samo raste"
@@ -8337,7 +8308,7 @@
     {
       "id": "KS-G071",
       "ks_id": "G071",
-      "number": 114,
+      "number": 113,
       "title": "Kukolj",
       "titles": [
         "Kukolj"
@@ -8395,7 +8366,7 @@
     {
       "id": "KS-G072",
       "ks_id": "G072",
-      "number": 115,
+      "number": 114,
       "title": "Zrno gorušičino",
       "titles": [
         "Zrno gorušičino",
@@ -8513,7 +8484,7 @@
     {
       "id": "KS-G073",
       "ks_id": "G073",
-      "number": 116,
+      "number": 115,
       "title": "Kvasac",
       "titles": [
         "Kvasac",
@@ -8601,7 +8572,7 @@
     {
       "id": "KS-G074",
       "ks_id": "G074",
-      "number": 117,
+      "number": 116,
       "title": "Isus poučava narod u prispodobama",
       "titles": [
         "Isus poučava narod u prispodobama",
@@ -8690,7 +8661,7 @@
     {
       "id": "KS-G075",
       "ks_id": "G075",
-      "number": 118,
+      "number": 117,
       "title": "Isus tumači prispodobu o kukolju",
       "titles": [
         "Isus tumači prispodobu o kukolju"
@@ -8748,7 +8719,7 @@
     {
       "id": "KS-G076",
       "ks_id": "G076",
-      "number": 119,
+      "number": 118,
       "title": "Blago i dragocjeni biser",
       "titles": [
         "Blago i dragocjeni biser"
@@ -8806,7 +8777,7 @@
     {
       "id": "KS-G077",
       "ks_id": "G077",
-      "number": 120,
+      "number": 119,
       "title": "Ribarska mreža",
       "titles": [
         "Ribarska mreža"
@@ -8864,7 +8835,7 @@
     {
       "id": "KS-G078",
       "ks_id": "G078",
-      "number": 121,
+      "number": 120,
       "title": "Završetak prispodoba: nove i stare istine",
       "titles": [
         "Završetak prispodoba: nove i stare istine"
@@ -8922,7 +8893,7 @@
     {
       "id": "KS-G079",
       "ks_id": "G079",
-      "number": 122,
+      "number": 121,
       "title": "Posjet Nazaretu",
       "titles": [
         "Posjet Nazaretu",
@@ -9011,7 +8982,7 @@
     {
       "id": "KS-G234",
       "ks_id": "G234",
-      "number": 123,
+      "number": 122,
       "title": "Ozdravljenje uzetoga",
       "titles": [
         "Ozdravljenje uzetoga"
@@ -9069,7 +9040,7 @@
     {
       "id": "KS-G235",
       "ks_id": "G235",
-      "number": 124,
+      "number": 123,
       "title": "Besjeda o Sinovljevim djelima",
       "titles": [
         "Besjeda o Sinovljevim djelima"
@@ -9127,7 +9098,7 @@
     {
       "id": "KS-G080",
       "ks_id": "G080",
-      "number": 125,
+      "number": 124,
       "title": "Herod i Isus",
       "titles": [
         "Herod i Isus",
@@ -9246,7 +9217,7 @@
     {
       "id": "KS-G081",
       "ks_id": "G081",
-      "number": 126,
+      "number": 125,
       "title": "Isus hrani pet tisuća ljudi",
       "titles": [
         "Isus hrani pet tisuća ljudi"
@@ -9392,7 +9363,7 @@
     {
       "id": "KS-G082",
       "ks_id": "G082",
-      "number": 127,
+      "number": 126,
       "title": "Isus hoda po vodi",
       "titles": [
         "Isus hoda po vodi",
@@ -9511,7 +9482,7 @@
     {
       "id": "KS-G083",
       "ks_id": "G083",
-      "number": 128,
+      "number": 127,
       "title": "Ozdravljenja u genezaretskom kraju",
       "titles": [
         "Ozdravljenja u genezaretskom kraju",
@@ -9600,7 +9571,7 @@
     {
       "id": "KS-G236",
       "ks_id": "G236",
-      "number": 129,
+      "number": 128,
       "title": "Besjeda u Kafarnaumu: Isus kruh života",
       "titles": [
         "Besjeda u Kafarnaumu: Isus kruh života"
@@ -9658,7 +9629,7 @@
     {
       "id": "KS-G237",
       "ks_id": "G237",
-      "number": 130,
+      "number": 129,
       "title": "Petrova ispovijest",
       "titles": [
         "Petrova ispovijest"
@@ -9718,7 +9689,7 @@
     {
       "id": "KS-G084",
       "ks_id": "G084",
-      "number": 131,
+      "number": 130,
       "title": "Prepirke o farizejskim predajama",
       "titles": [
         "Prepirke o farizejskim predajama",
@@ -9807,7 +9778,7 @@
     {
       "id": "KS-G085",
       "ks_id": "G085",
-      "number": 132,
+      "number": 131,
       "title": "Strankinja vjeruje u Isusa",
       "titles": [
         "Strankinja vjeruje u Isusa",
@@ -9896,7 +9867,7 @@
     {
       "id": "KS-G158",
       "ks_id": "G158",
-      "number": 133,
+      "number": 132,
       "title": "Ozdravljenje gluhog mucavca",
       "titles": [
         "Ozdravljenje gluhog mucavca"
@@ -9954,7 +9925,7 @@
     {
       "id": "KS-G086",
       "ks_id": "G086",
-      "number": 134,
+      "number": 133,
       "title": "Mnoga ozdravljenja uz Galilejsko more",
       "titles": [
         "Mnoga ozdravljenja uz Galilejsko more"
@@ -10012,7 +9983,7 @@
     {
       "id": "KS-G087",
       "ks_id": "G087",
-      "number": 135,
+      "number": 134,
       "title": "Isus hrani četiri tisuće ljudi",
       "titles": [
         "Isus hrani četiri tisuće ljudi"
@@ -10100,7 +10071,7 @@
     {
       "id": "KS-G088",
       "ks_id": "G088",
-      "number": 136,
+      "number": 135,
       "title": "Znak Jonin",
       "titles": [
         "Znak Jonin",
@@ -10189,7 +10160,7 @@
     {
       "id": "KS-G089",
       "ks_id": "G089",
-      "number": 137,
+      "number": 136,
       "title": "Kvasac farizejski i saducejski",
       "titles": [
         "Kvasac farizejski i saducejski",
@@ -10278,7 +10249,7 @@
     {
       "id": "KS-G159",
       "ks_id": "G159",
-      "number": 138,
+      "number": 137,
       "title": "Ozdravljenje slijepca iz Betsaide",
       "titles": [
         "Ozdravljenje slijepca iz Betsaide"
@@ -10336,7 +10307,7 @@
     {
       "id": "KS-G090",
       "ks_id": "G090",
-      "number": 139,
+      "number": 138,
       "title": "Ispovijest Petrova",
       "titles": [
         "Ispovijest Petrova",
@@ -10455,7 +10426,7 @@
     {
       "id": "KS-G091",
       "ks_id": "G091",
-      "number": 140,
+      "number": 139,
       "title": "Prvi navještaj muke i uskrsnuća",
       "titles": [
         "Prvi navještaj muke i uskrsnuća"
@@ -10573,7 +10544,7 @@
     {
       "id": "KS-G092",
       "ks_id": "G092",
-      "number": 141,
+      "number": 140,
       "title": "Uvjeti nasljedovanja Isusova",
       "titles": [
         "Uvjeti nasljedovanja Isusova",
@@ -10610,7 +10581,8 @@
           "source_ids": [
             "MK-KS-046"
           ],
-          "bookOrder": 46
+          "bookOrder": 46,
+          "chip_label": "Mk (8, 34–38) + (9, 1)"
         },
         {
           "book": "MK",
@@ -10623,7 +10595,8 @@
           "source_ids": [
             "MK-KS-046"
           ],
-          "bookOrder": 47
+          "bookOrder": 47,
+          "chip_continuation": true
         },
         {
           "book": "LK",
@@ -10708,7 +10681,7 @@
     {
       "id": "KS-G093",
       "ks_id": "G093",
-      "number": 142,
+      "number": 141,
       "title": "Preobraženje",
       "titles": [
         "Preobraženje"
@@ -10826,7 +10799,7 @@
     {
       "id": "KS-G094",
       "ks_id": "G094",
-      "number": 143,
+      "number": 142,
       "title": "Opsjednuti padavičar",
       "titles": [
         "Opsjednuti padavičar",
@@ -10945,7 +10918,7 @@
     {
       "id": "KS-G095",
       "ks_id": "G095",
-      "number": 144,
+      "number": 143,
       "title": "Drugi navještaj muke i uskrsnuća",
       "titles": [
         "Drugi navještaj muke i uskrsnuća"
@@ -11063,7 +11036,7 @@
     {
       "id": "KS-G096",
       "ks_id": "G096",
-      "number": 145,
+      "number": 144,
       "title": "Hramski porez",
       "titles": [
         "Hramski porez"
@@ -11121,7 +11094,7 @@
     {
       "id": "KS-G097",
       "ks_id": "G097",
-      "number": 146,
+      "number": 145,
       "title": "Tko je najveći",
       "titles": [
         "Tko je najveći",
@@ -11240,7 +11213,7 @@
     {
       "id": "KS-G160",
       "ks_id": "G160",
-      "number": 147,
+      "number": 146,
       "title": "»Tko nije protiv nas, za nas je«",
       "titles": [
         "»Tko nije protiv nas, za nas je«",
@@ -11331,7 +11304,7 @@
     {
       "id": "KS-G385",
       "ks_id": "G385",
-      "number": 148,
+      "number": 147,
       "title": "Ljubav prema učenicima",
       "titles": [
         "Ljubav prema učenicima"
@@ -11389,7 +11362,7 @@
     {
       "id": "KS-G098",
       "ks_id": "G098",
-      "number": 149,
+      "number": 148,
       "title": "Sablazan",
       "titles": [
         "Sablazan"
@@ -11477,7 +11450,7 @@
     {
       "id": "KS-G099",
       "ks_id": "G099",
-      "number": 150,
+      "number": 149,
       "title": "Izgubljena ovca",
       "titles": [
         "Izgubljena ovca",
@@ -11565,7 +11538,7 @@
     {
       "id": "KS-G100",
       "ks_id": "G100",
-      "number": 151,
+      "number": 150,
       "title": "Bratska opomena i zajednička molitva",
       "titles": [
         "Bratska opomena i zajednička molitva"
@@ -11623,7 +11596,7 @@
     {
       "id": "KS-G101",
       "ks_id": "G101",
-      "number": 152,
+      "number": 151,
       "title": "Oproštenje uvreda",
       "titles": [
         "Oproštenje uvreda"
@@ -11681,7 +11654,7 @@
     {
       "id": "KS-G102",
       "ks_id": "G102",
-      "number": 153,
+      "number": 152,
       "title": "Prispodoba o okrutnom dužniku",
       "titles": [
         "Prispodoba o okrutnom dužniku"
@@ -11739,7 +11712,7 @@
     {
       "id": "KS-G186",
       "ks_id": "G186",
-      "number": 154,
+      "number": 153,
       "title": "Negostoljubivi Samarijanci",
       "titles": [
         "Negostoljubivi Samarijanci"
@@ -11797,7 +11770,7 @@
     {
       "id": "KS-G381",
       "ks_id": "G381",
-      "number": 155,
+      "number": 154,
       "title": "Zahtjevi apostolskog poziva",
       "titles": [
         "Zahtjevi apostolskog poziva"
@@ -11855,7 +11828,7 @@
     {
       "id": "KS-G187",
       "ks_id": "G187",
-      "number": 156,
+      "number": 155,
       "title": "Poslanje sedamdesetdvojice",
       "titles": [
         "Poslanje sedamdesetdvojice"
@@ -11913,7 +11886,7 @@
     {
       "id": "KS-G386",
       "ks_id": "G386",
-      "number": 157,
+      "number": 156,
       "title": "Prijetnja neobraćenim gradovima",
       "titles": [
         "Prijetnja neobraćenim gradovima"
@@ -11971,7 +11944,7 @@
     {
       "id": "KS-G188",
       "ks_id": "G188",
-      "number": 158,
+      "number": 157,
       "title": "Pravi razlog apostolske radosti",
       "titles": [
         "Pravi razlog apostolske radosti"
@@ -12029,7 +12002,7 @@
     {
       "id": "KS-G387",
       "ks_id": "G387",
-      "number": 159,
+      "number": 158,
       "title": "Evanđelje objavljeno jednostavnima",
       "titles": [
         "Evanđelje objavljeno jednostavnima"
@@ -12087,7 +12060,7 @@
     {
       "id": "KS-G397",
       "ks_id": "G397",
-      "number": 160,
+      "number": 159,
       "title": "Zapovijed ljubavi",
       "titles": [
         "Zapovijed ljubavi"
@@ -12145,7 +12118,7 @@
     {
       "id": "KS-G189",
       "ks_id": "G189",
-      "number": 161,
+      "number": 160,
       "title": "Milosrdni Samarijanac",
       "titles": [
         "Milosrdni Samarijanac"
@@ -12203,7 +12176,7 @@
     {
       "id": "KS-G190",
       "ks_id": "G190",
-      "number": 162,
+      "number": 161,
       "title": "Marta i Marija",
       "titles": [
         "Marta i Marija"
@@ -12261,7 +12234,7 @@
     {
       "id": "KS-G372",
       "ks_id": "G372",
-      "number": 163,
+      "number": 162,
       "title": "Pouka o molitvi",
       "titles": [
         "Pouka o molitvi"
@@ -12319,7 +12292,7 @@
     {
       "id": "KS-G191",
       "ks_id": "G191",
-      "number": 164,
+      "number": 163,
       "title": "Pravo blaženstvo",
       "titles": [
         "Pravo blaženstvo"
@@ -12377,7 +12350,7 @@
     {
       "id": "KS-G375",
       "ks_id": "G375",
-      "number": 165,
+      "number": 164,
       "title": "Druga prispodoba o svjetiljci",
       "titles": [
         "Druga prispodoba o svjetiljci"
@@ -12435,7 +12408,7 @@
     {
       "id": "KS-G399",
       "ks_id": "G399",
-      "number": 166,
+      "number": 165,
       "title": "Protiv farizejâ i zakonoznanaca",
       "titles": [
         "Protiv farizejâ i zakonoznanaca"
@@ -12493,7 +12466,7 @@
     {
       "id": "KS-G192",
       "ks_id": "G192",
-      "number": 167,
+      "number": 166,
       "title": "Protiv licemjerja",
       "titles": [
         "Protiv licemjerja"
@@ -12551,7 +12524,7 @@
     {
       "id": "KS-G382",
       "ks_id": "G382",
-      "number": 168,
+      "number": 167,
       "title": "Koga se treba bojati",
       "titles": [
         "Koga se treba bojati"
@@ -12609,7 +12582,7 @@
     {
       "id": "KS-G193",
       "ks_id": "G193",
-      "number": 169,
+      "number": 168,
       "title": "Priznati se Kristovim pred ljudima",
       "titles": [
         "Priznati se Kristovim pred ljudima"
@@ -12667,7 +12640,7 @@
     {
       "id": "KS-G238",
       "ks_id": "G238",
-      "number": 170,
+      "number": 169,
       "title": "Isus ide u Jeruzalem",
       "titles": [
         "Isus ide u Jeruzalem"
@@ -12725,7 +12698,7 @@
     {
       "id": "KS-G239",
       "ks_id": "G239",
-      "number": 171,
+      "number": 170,
       "title": "Isus proglašuje svoje božansko poslanje",
       "titles": [
         "Isus proglašuje svoje božansko poslanje"
@@ -12783,7 +12756,7 @@
     {
       "id": "KS-G240",
       "ks_id": "G240",
-      "number": 172,
+      "number": 171,
       "title": "Rasprave o Isusovu podrijetlu",
       "titles": [
         "Rasprave o Isusovu podrijetlu"
@@ -12841,7 +12814,7 @@
     {
       "id": "KS-G241",
       "ks_id": "G241",
-      "number": 173,
+      "number": 172,
       "title": "Isus navješćuje svoj odlazak",
       "titles": [
         "Isus navješćuje svoj odlazak"
@@ -12899,7 +12872,7 @@
     {
       "id": "KS-G242",
       "ks_id": "G242",
-      "number": 174,
+      "number": 173,
       "title": "Obećanje Duha Svetoga",
       "titles": [
         "Obećanje Duha Svetoga"
@@ -12957,7 +12930,7 @@
     {
       "id": "KS-G243",
       "ks_id": "G243",
-      "number": 175,
+      "number": 174,
       "title": "Ponovne rasprave o Kristovu podrijetlu",
       "titles": [
         "Ponovne rasprave o Kristovu podrijetlu"
@@ -13015,7 +12988,7 @@
     {
       "id": "KS-G244",
       "ks_id": "G244",
-      "number": 176,
+      "number": 175,
       "title": "Preljubnica",
       "titles": [
         "Preljubnica"
@@ -13073,7 +13046,7 @@
     {
       "id": "KS-G245",
       "ks_id": "G245",
-      "number": 177,
+      "number": 176,
       "title": "Isus – svjetlost svijeta",
       "titles": [
         "Isus – svjetlost svijeta"
@@ -13131,7 +13104,7 @@
     {
       "id": "KS-G246",
       "ks_id": "G246",
-      "number": 178,
+      "number": 177,
       "title": "Upozorenje nevjernim Židovima",
       "titles": [
         "Upozorenje nevjernim Židovima"
@@ -13189,7 +13162,7 @@
     {
       "id": "KS-G247",
       "ks_id": "G247",
-      "number": 179,
+      "number": 178,
       "title": "Vjera u Isusa daje slobodu",
       "titles": [
         "Vjera u Isusa daje slobodu"
@@ -13247,7 +13220,7 @@
     {
       "id": "KS-G248",
       "ks_id": "G248",
-      "number": 180,
+      "number": 179,
       "title": "Ozdravljenje slijepa od rođenja",
       "titles": [
         "Ozdravljenje slijepa od rođenja"
@@ -13305,7 +13278,7 @@
     {
       "id": "KS-G249",
       "ks_id": "G249",
-      "number": 181,
+      "number": 180,
       "title": "Isus – Dobri pastir",
       "titles": [
         "Isus – Dobri pastir"
@@ -13363,7 +13336,7 @@
     {
       "id": "KS-G194",
       "ks_id": "G194",
-      "number": 182,
+      "number": 181,
       "title": "Zgrtanje varava bogatstva",
       "titles": [
         "Zgrtanje varava bogatstva"
@@ -13421,7 +13394,7 @@
     {
       "id": "KS-G374",
       "ks_id": "G374",
-      "number": 183,
+      "number": 182,
       "title": "Pouzdanje u providnost",
       "titles": [
         "Pouzdanje u providnost"
@@ -13479,7 +13452,7 @@
     {
       "id": "KS-G402",
       "ks_id": "G402",
-      "number": 184,
+      "number": 183,
       "title": "Budni sluge",
       "titles": [
         "Budni sluge"
@@ -13537,7 +13510,7 @@
     {
       "id": "KS-G383",
       "ks_id": "G383",
-      "number": 185,
+      "number": 184,
       "title": "Veliko dijeljenje svijeta",
       "titles": [
         "Veliko dijeljenje svijeta"
@@ -13595,7 +13568,7 @@
     {
       "id": "KS-G195",
       "ks_id": "G195",
-      "number": 186,
+      "number": 185,
       "title": "Znakovi vremena",
       "titles": [
         "Znakovi vremena"
@@ -13653,7 +13626,7 @@
     {
       "id": "KS-G369",
       "ks_id": "G369",
-      "number": 187,
+      "number": 186,
       "title": "Nagoditi se s protivnikom",
       "titles": [
         "Nagoditi se s protivnikom"
@@ -13711,7 +13684,7 @@
     {
       "id": "KS-G196",
       "ks_id": "G196",
-      "number": 188,
+      "number": 187,
       "title": "Brzo promijenite život!",
       "titles": [
         "Brzo promijenite život!"
@@ -13769,7 +13742,7 @@
     {
       "id": "KS-G197",
       "ks_id": "G197",
-      "number": 189,
+      "number": 188,
       "title": "Neplodna smokva",
       "titles": [
         "Neplodna smokva"
@@ -13827,7 +13800,7 @@
     {
       "id": "KS-G198",
       "ks_id": "G198",
-      "number": 190,
+      "number": 189,
       "title": "Ozdravljenje zgrbljene žene u subotu",
       "titles": [
         "Ozdravljenje zgrbljene žene u subotu"
@@ -13885,7 +13858,7 @@
     {
       "id": "KS-G378",
       "ks_id": "G378",
-      "number": 191,
+      "number": 190,
       "title": "Odbačenje nevjernih Židova. Poziv poganima",
       "titles": [
         "Odbačenje nevjernih Židova. Poziv poganima"
@@ -13943,7 +13916,7 @@
     {
       "id": "KS-G199",
       "ks_id": "G199",
-      "number": 192,
+      "number": 191,
       "title": "Herod lisica",
       "titles": [
         "Herod lisica"
@@ -14001,7 +13974,7 @@
     {
       "id": "KS-G400",
       "ks_id": "G400",
-      "number": 193,
+      "number": 192,
       "title": "Prijetnja Jeruzalemu",
       "titles": [
         "Prijetnja Jeruzalemu"
@@ -14059,7 +14032,7 @@
     {
       "id": "KS-G250",
       "ks_id": "G250",
-      "number": 194,
+      "number": 193,
       "title": "Isus se proglašava Sinom Božjim",
       "titles": [
         "Isus se proglašava Sinom Božjim"
@@ -14117,7 +14090,7 @@
     {
       "id": "KS-G251",
       "ks_id": "G251",
-      "number": 195,
+      "number": 194,
       "title": "Isus se povlači u Pereju",
       "titles": [
         "Isus se povlači u Pereju"
@@ -14175,7 +14148,7 @@
     {
       "id": "KS-G103",
       "ks_id": "G103",
-      "number": 196,
+      "number": 195,
       "title": "Nerazrješivost ženidbe",
       "titles": [
         "Nerazrješivost ženidbe"
@@ -14263,7 +14236,7 @@
     {
       "id": "KS-G104",
       "ks_id": "G104",
-      "number": 197,
+      "number": 196,
       "title": "Dragovoljna uzdržljivost",
       "titles": [
         "Dragovoljna uzdržljivost"
@@ -14321,7 +14294,7 @@
     {
       "id": "KS-G200",
       "ks_id": "G200",
-      "number": 198,
+      "number": 197,
       "title": "Opet ozdravljenje u subotu",
       "titles": [
         "Opet ozdravljenje u subotu"
@@ -14379,7 +14352,7 @@
     {
       "id": "KS-G201",
       "ks_id": "G201",
-      "number": 199,
+      "number": 198,
       "title": "Pouka o poniznosti",
       "titles": [
         "Pouka o poniznosti"
@@ -14437,7 +14410,7 @@
     {
       "id": "KS-G202",
       "ks_id": "G202",
-      "number": 200,
+      "number": 199,
       "title": "Izbor uzvanika",
       "titles": [
         "Izbor uzvanika"
@@ -14495,7 +14468,7 @@
     {
       "id": "KS-G396",
       "ks_id": "G396",
-      "number": 201,
+      "number": 200,
       "title": "Prispodoba o uzvanicima",
       "titles": [
         "Prispodoba o uzvanicima"
@@ -14553,7 +14526,7 @@
     {
       "id": "KS-G384",
       "ks_id": "G384",
-      "number": 202,
+      "number": 201,
       "title": "Odreći se svega",
       "titles": [
         "Odreći se svega"
@@ -14611,7 +14584,7 @@
     {
       "id": "KS-G203",
       "ks_id": "G203",
-      "number": 203,
+      "number": 202,
       "title": "Tri prispodobe o milosrđu",
       "titles": [
         "Tri prispodobe o milosrđu"
@@ -14669,7 +14642,7 @@
     {
       "id": "KS-G204",
       "ks_id": "G204",
-      "number": 204,
+      "number": 203,
       "title": "Izgubljena i nađena drahma",
       "titles": [
         "Izgubljena i nađena drahma"
@@ -14727,7 +14700,7 @@
     {
       "id": "KS-G205",
       "ks_id": "G205",
-      "number": 205,
+      "number": 204,
       "title": "Izgubljeni i nađeni sin",
       "titles": [
         "Izgubljeni i nađeni sin"
@@ -14785,7 +14758,7 @@
     {
       "id": "KS-G206",
       "ks_id": "G206",
-      "number": 206,
+      "number": 205,
       "title": "Nepošteni upravitelj",
       "titles": [
         "Nepošteni upravitelj"
@@ -14843,7 +14816,7 @@
     {
       "id": "KS-G376",
       "ks_id": "G376",
-      "number": 207,
+      "number": 206,
       "title": "Ne može se služiti dvojici gospodara",
       "titles": [
         "Ne može se služiti dvojici gospodara"
@@ -14901,7 +14874,7 @@
     {
       "id": "KS-G207",
       "ks_id": "G207",
-      "number": 208,
+      "number": 207,
       "title": "Protiv pohlepnih farizeja",
       "titles": [
         "Protiv pohlepnih farizeja"
@@ -14959,7 +14932,7 @@
     {
       "id": "KS-G368",
       "ks_id": "G368",
-      "number": 209,
+      "number": 208,
       "title": "Vječnost Zakona",
       "titles": [
         "Vječnost Zakona"
@@ -15017,7 +14990,7 @@
     {
       "id": "KS-G370",
       "ks_id": "G370",
-      "number": 210,
+      "number": 209,
       "title": "Nerazrješivost ženidbe",
       "titles": [
         "Nerazrješivost ženidbe"
@@ -15075,7 +15048,7 @@
     {
       "id": "KS-G208",
       "ks_id": "G208",
-      "number": 211,
+      "number": 210,
       "title": "Bogataš i Lazar",
       "titles": [
         "Bogataš i Lazar"
@@ -15133,7 +15106,7 @@
     {
       "id": "KS-G391",
       "ks_id": "G391",
-      "number": 212,
+      "number": 211,
       "title": "Sablazan",
       "titles": [
         "Sablazan"
@@ -15191,7 +15164,7 @@
     {
       "id": "KS-G392",
       "ks_id": "G392",
-      "number": 213,
+      "number": 212,
       "title": "Bratska opomena",
       "titles": [
         "Bratska opomena"
@@ -15249,7 +15222,7 @@
     {
       "id": "KS-G209",
       "ks_id": "G209",
-      "number": 214,
+      "number": 213,
       "title": "Moć vjere",
       "titles": [
         "Moć vjere"
@@ -15307,7 +15280,7 @@
     {
       "id": "KS-G210",
       "ks_id": "G210",
-      "number": 215,
+      "number": 214,
       "title": "Služiti ponizno",
       "titles": [
         "Služiti ponizno"
@@ -15365,7 +15338,7 @@
     {
       "id": "KS-G211",
       "ks_id": "G211",
-      "number": 216,
+      "number": 215,
       "title": "Deset gubavaca",
       "titles": [
         "Deset gubavaca"
@@ -15423,7 +15396,7 @@
     {
       "id": "KS-G212",
       "ks_id": "G212",
-      "number": 217,
+      "number": 216,
       "title": "Bog će uspostaviti svoje kraljevstvo",
       "titles": [
         "Bog će uspostaviti svoje kraljevstvo"
@@ -15481,7 +15454,7 @@
     {
       "id": "KS-G213",
       "ks_id": "G213",
-      "number": 218,
+      "number": 217,
       "title": "Ustrajnost u molitvi",
       "titles": [
         "Ustrajnost u molitvi"
@@ -15539,7 +15512,7 @@
     {
       "id": "KS-G214",
       "ks_id": "G214",
-      "number": 219,
+      "number": 218,
       "title": "Farizej i carinik",
       "titles": [
         "Farizej i carinik"
@@ -15597,7 +15570,7 @@
     {
       "id": "KS-G252",
       "ks_id": "G252",
-      "number": 220,
+      "number": 219,
       "title": "Lazarova bolest i smrt",
       "titles": [
         "Lazarova bolest i smrt"
@@ -15655,7 +15628,7 @@
     {
       "id": "KS-G253",
       "ks_id": "G253",
-      "number": 221,
+      "number": 220,
       "title": "Isus je život",
       "titles": [
         "Isus je život"
@@ -15713,7 +15686,7 @@
     {
       "id": "KS-G254",
       "ks_id": "G254",
-      "number": 222,
+      "number": 221,
       "title": "Uskrišenje Lazarovo",
       "titles": [
         "Uskrišenje Lazarovo"
@@ -15771,7 +15744,7 @@
     {
       "id": "KS-G255",
       "ks_id": "G255",
-      "number": 223,
+      "number": 222,
       "title": "Židovski glavari izglasaše smrt Isusovu",
       "titles": [
         "Židovski glavari izglasaše smrt Isusovu"
@@ -15829,7 +15802,7 @@
     {
       "id": "KS-G105",
       "ks_id": "G105",
-      "number": 224,
+      "number": 223,
       "title": "Isus i djeca",
       "titles": [
         "Isus i djeca"
@@ -15947,7 +15920,7 @@
     {
       "id": "KS-G106",
       "ks_id": "G106",
-      "number": 225,
+      "number": 224,
       "title": "Bogati mladić",
       "titles": [
         "Bogati mladić",
@@ -16066,7 +16039,7 @@
     {
       "id": "KS-G393",
       "ks_id": "G393",
-      "number": 226,
+      "number": 225,
       "title": "Opasnost od bogatstva",
       "titles": [
         "Opasnost od bogatstva"
@@ -16124,7 +16097,7 @@
     {
       "id": "KS-G394",
       "ks_id": "G394",
-      "number": 227,
+      "number": 226,
       "title": "Nagrada Isusovim sljedbenicima",
       "titles": [
         "Nagrada Isusovim sljedbenicima"
@@ -16182,7 +16155,7 @@
     {
       "id": "KS-G107",
       "ks_id": "G107",
-      "number": 228,
+      "number": 227,
       "title": "Radnici posljednjeg sata",
       "titles": [
         "Radnici posljednjeg sata"
@@ -16240,7 +16213,7 @@
     {
       "id": "KS-G108",
       "ks_id": "G108",
-      "number": 229,
+      "number": 228,
       "title": "Treći navještaj muke i uskrsnuća",
       "titles": [
         "Treći navještaj muke i uskrsnuća"
@@ -16358,7 +16331,7 @@
     {
       "id": "KS-G109",
       "ks_id": "G109",
-      "number": 230,
+      "number": 229,
       "title": "Ne gospodujte, nego služite!",
       "titles": [
         "Ne gospodujte, nego služite!",
@@ -16447,7 +16420,7 @@
     {
       "id": "KS-G110",
       "ks_id": "G110",
-      "number": 231,
+      "number": 230,
       "title": "Dva jerihonska slijepca",
       "titles": [
         "Dva jerihonska slijepca",
@@ -16567,7 +16540,7 @@
     {
       "id": "KS-G215",
       "ks_id": "G215",
-      "number": 232,
+      "number": 231,
       "title": "Zakej carinik",
       "titles": [
         "Zakej carinik"
@@ -16625,7 +16598,7 @@
     {
       "id": "KS-G403",
       "ks_id": "G403",
-      "number": 233,
+      "number": 232,
       "title": "Prispodoba o mnama",
       "titles": [
         "Prispodoba o mnama"
@@ -16683,7 +16656,7 @@
     {
       "id": "KS-G111",
       "ks_id": "G111",
-      "number": 234,
+      "number": 233,
       "title": "Mesijanski ulazak u Jeruzalem",
       "titles": [
         "Mesijanski ulazak u Jeruzalem",
@@ -16831,7 +16804,7 @@
     {
       "id": "KS-G216",
       "ks_id": "G216",
-      "number": 235,
+      "number": 234,
       "title": "Isus plače nad Jeruzalemom",
       "titles": [
         "Isus plače nad Jeruzalemom"
@@ -16889,7 +16862,7 @@
     {
       "id": "KS-G112",
       "ks_id": "G112",
-      "number": 236,
+      "number": 235,
       "title": "Izgon trgovaca iz Hrama",
       "titles": [
         "Izgon trgovaca iz Hrama"
@@ -17009,7 +16982,7 @@
     {
       "id": "KS-G113",
       "ks_id": "G113",
-      "number": 237,
+      "number": 236,
       "title": "Neplodna smokva",
       "titles": [
         "Neplodna smokva"
@@ -17097,7 +17070,7 @@
     {
       "id": "KS-G395",
       "ks_id": "G395",
-      "number": 238,
+      "number": 237,
       "title": "Osušena smokva. Vjera i molitva",
       "titles": [
         "Osušena smokva. Vjera i molitva"
@@ -17155,7 +17128,7 @@
     {
       "id": "KS-G217",
       "ks_id": "G217",
-      "number": 239,
+      "number": 238,
       "title": "Poučavanje u Hramu",
       "titles": [
         "Poučavanje u Hramu"
@@ -17213,7 +17186,7 @@
     {
       "id": "KS-G114",
       "ks_id": "G114",
-      "number": 240,
+      "number": 239,
       "title": "Odakle Isusu vlast?",
       "titles": [
         "Odakle Isusu vlast?"
@@ -17331,7 +17304,7 @@
     {
       "id": "KS-G115",
       "ks_id": "G115",
-      "number": 241,
+      "number": 240,
       "title": "Prispodoba o dva sina",
       "titles": [
         "Prispodoba o dva sina"
@@ -17389,7 +17362,7 @@
     {
       "id": "KS-G116",
       "ks_id": "G116",
-      "number": 242,
+      "number": 241,
       "title": "Vinogradari ubojice",
       "titles": [
         "Vinogradari ubojice"
@@ -17507,7 +17480,7 @@
     {
       "id": "KS-G117",
       "ks_id": "G117",
-      "number": 243,
+      "number": 242,
       "title": "Prispodoba o svadbenoj gozbi",
       "titles": [
         "Prispodoba o svadbenoj gozbi"
@@ -17565,7 +17538,7 @@
     {
       "id": "KS-G118",
       "ks_id": "G118",
-      "number": 244,
+      "number": 243,
       "title": "Porez caru",
       "titles": [
         "Porez caru"
@@ -17683,7 +17656,7 @@
     {
       "id": "KS-G119",
       "ks_id": "G119",
-      "number": 245,
+      "number": 244,
       "title": "Uskrsnuće mrtvih",
       "titles": [
         "Uskrsnuće mrtvih"
@@ -17801,7 +17774,7 @@
     {
       "id": "KS-G120",
       "ks_id": "G120",
-      "number": 246,
+      "number": 245,
       "title": "Najveća zapovijed",
       "titles": [
         "Najveća zapovijed"
@@ -17889,7 +17862,7 @@
     {
       "id": "KS-G121",
       "ks_id": "G121",
-      "number": 247,
+      "number": 246,
       "title": "Krist, sin i Gospodin Davidov",
       "titles": [
         "Krist, sin i Gospodin Davidov",
@@ -18008,7 +17981,7 @@
     {
       "id": "KS-G122",
       "ks_id": "G122",
-      "number": 248,
+      "number": 247,
       "title": "Licemjerje i taština pismoznanaca i farizeja",
       "titles": [
         "Licemjerje i taština pismoznanaca i farizeja",
@@ -18129,7 +18102,7 @@
     {
       "id": "KS-G123",
       "ks_id": "G123",
-      "number": 249,
+      "number": 248,
       "title": "»Jao vama, pismoznanci i farizeji!«",
       "titles": [
         "»Jao vama, pismoznanci i farizeji!«"
@@ -18187,7 +18160,7 @@
     {
       "id": "KS-G398",
       "ks_id": "G398",
-      "number": 250,
+      "number": 249,
       "title": "Skora kazna",
       "titles": [
         "Skora kazna"
@@ -18245,7 +18218,7 @@
     {
       "id": "KS-G124",
       "ks_id": "G124",
-      "number": 251,
+      "number": 250,
       "title": "Prijekor Jeruzalemu",
       "titles": [
         "Prijekor Jeruzalemu"
@@ -18303,7 +18276,7 @@
     {
       "id": "KS-G161",
       "ks_id": "G161",
-      "number": 252,
+      "number": 251,
       "title": "Udovičin novčić",
       "titles": [
         "Udovičin novčić",
@@ -18392,7 +18365,7 @@
     {
       "id": "KS-G125",
       "ks_id": "G125",
-      "number": 253,
+      "number": 252,
       "title": "Uvod",
       "titles": [
         "Uvod",
@@ -18513,7 +18486,7 @@
     {
       "id": "KS-G126",
       "ks_id": "G126",
-      "number": 254,
+      "number": 253,
       "title": "Početak nevolja",
       "titles": [
         "Početak nevolja",
@@ -18632,7 +18605,7 @@
     {
       "id": "KS-G127",
       "ks_id": "G127",
-      "number": 255,
+      "number": 254,
       "title": "Razorenje Jeruzalema",
       "titles": [
         "Razorenje Jeruzalema",
@@ -18751,7 +18724,7 @@
     {
       "id": "KS-G128",
       "ks_id": "G128",
-      "number": 256,
+      "number": 255,
       "title": "Dolazak Sina Čovječjega",
       "titles": [
         "Dolazak Sina Čovječjega",
@@ -18870,7 +18843,7 @@
     {
       "id": "KS-G129",
       "ks_id": "G129",
-      "number": 257,
+      "number": 256,
       "title": "Iznenadnost ovih događaja",
       "titles": [
         "Iznenadnost ovih događaja",
@@ -18989,7 +18962,7 @@
     {
       "id": "KS-G401",
       "ks_id": "G401",
-      "number": 258,
+      "number": 257,
       "title": "»Bdijte!«",
       "titles": [
         "»Bdijte!«",
@@ -19078,7 +19051,7 @@
     {
       "id": "KS-G130",
       "ks_id": "G130",
-      "number": 259,
+      "number": 258,
       "title": "Prispodoba o budnom upravitelju",
       "titles": [
         "Prispodoba o budnom upravitelju"
@@ -19136,7 +19109,7 @@
     {
       "id": "KS-G131",
       "ks_id": "G131",
-      "number": 260,
+      "number": 259,
       "title": "Prispodoba o deset djevica",
       "titles": [
         "Prispodoba o deset djevica"
@@ -19194,7 +19167,7 @@
     {
       "id": "KS-G132",
       "ks_id": "G132",
-      "number": 261,
+      "number": 260,
       "title": "Prispodoba o talentima",
       "titles": [
         "Prispodoba o talentima"
@@ -19252,7 +19225,7 @@
     {
       "id": "KS-G133",
       "ks_id": "G133",
-      "number": 262,
+      "number": 261,
       "title": "Posljednji sud",
       "titles": [
         "Posljednji sud"
@@ -19310,7 +19283,7 @@
     {
       "id": "KS-G218",
       "ks_id": "G218",
-      "number": 263,
+      "number": 262,
       "title": "Posljednji dani Isusovi",
       "titles": [
         "Posljednji dani Isusovi"
@@ -19368,7 +19341,7 @@
     {
       "id": "KS-G256",
       "ks_id": "G256",
-      "number": 264,
+      "number": 263,
       "title": "Neki Grci traže Isusa",
       "titles": [
         "Neki Grci traže Isusa"
@@ -19426,7 +19399,7 @@
     {
       "id": "KS-G257",
       "ks_id": "G257",
-      "number": 265,
+      "number": 264,
       "title": "Isus tumači smisao svoje smrti",
       "titles": [
         "Isus tumači smisao svoje smrti"
@@ -19484,7 +19457,7 @@
     {
       "id": "KS-G258",
       "ks_id": "G258",
-      "number": 266,
+      "number": 265,
       "title": "Zaključak: nevjerovanje židovsko",
       "titles": [
         "Zaključak: nevjerovanje židovsko"
@@ -19542,7 +19515,7 @@
     {
       "id": "KS-G134",
       "ks_id": "G134",
-      "number": 267,
+      "number": 266,
       "title": "Zavjera protiv Isusa",
       "titles": [
         "Zavjera protiv Isusa",
@@ -19661,7 +19634,7 @@
     {
       "id": "KS-G135",
       "ks_id": "G135",
-      "number": 268,
+      "number": 267,
       "title": "Pomazanje u Betaniji",
       "titles": [
         "Pomazanje u Betaniji"
@@ -19779,7 +19752,7 @@
     {
       "id": "KS-G404",
       "ks_id": "G404",
-      "number": 269,
+      "number": 268,
       "title": "Judina izdaja",
       "titles": [
         "Judina izdaja"
@@ -19867,7 +19840,7 @@
     {
       "id": "KS-G405",
       "ks_id": "G405",
-      "number": 270,
+      "number": 269,
       "title": "Priprava za pashalnu večeru",
       "titles": [
         "Priprava za pashalnu večeru"
@@ -19925,7 +19898,7 @@
     {
       "id": "KS-G136",
       "ks_id": "G136",
-      "number": 271,
+      "number": 270,
       "title": "Pashalna večera",
       "titles": [
         "Pashalna večera"
@@ -20043,7 +20016,7 @@
     {
       "id": "KS-G259",
       "ks_id": "G259",
-      "number": 272,
+      "number": 271,
       "title": "Isus pere noge učenicima",
       "titles": [
         "Isus pere noge učenicima"
@@ -20101,7 +20074,7 @@
     {
       "id": "KS-G406",
       "ks_id": "G406",
-      "number": 273,
+      "number": 272,
       "title": "Izdajica prokazan",
       "titles": [
         "Izdajica prokazan"
@@ -20159,7 +20132,7 @@
     {
       "id": "KS-G137",
       "ks_id": "G137",
-      "number": 274,
+      "number": 273,
       "title": "Ustanovljenje euharistije – večere Gospodnje",
       "titles": [
         "Ustanovljenje euharistije – večere Gospodnje"
@@ -20279,7 +20252,7 @@
     {
       "id": "KS-G219",
       "ks_id": "G219",
-      "number": 275,
+      "number": 274,
       "title": "Tko je najveći?",
       "titles": [
         "Tko je najveći?"
@@ -20337,7 +20310,7 @@
     {
       "id": "KS-G220",
       "ks_id": "G220",
-      "number": 276,
+      "number": 275,
       "title": "Nagrada apostolima",
       "titles": [
         "Nagrada apostolima"
@@ -20395,7 +20368,7 @@
     {
       "id": "KS-G260",
       "ks_id": "G260",
-      "number": 277,
+      "number": 276,
       "title": "Rastanak: nova zapovijed",
       "titles": [
         "Rastanak: nova zapovijed"
@@ -20453,7 +20426,7 @@
     {
       "id": "KS-G138",
       "ks_id": "G138",
-      "number": 278,
+      "number": 277,
       "title": "Proroštvo o Petrovoj zataji",
       "titles": [
         "Proroštvo o Petrovoj zataji",
@@ -20602,7 +20575,7 @@
     {
       "id": "KS-G221",
       "ks_id": "G221",
-      "number": 279,
+      "number": 278,
       "title": "Čas odlučne borbe",
       "titles": [
         "Čas odlučne borbe"
@@ -20660,7 +20633,7 @@
     {
       "id": "KS-G261",
       "ks_id": "G261",
-      "number": 280,
+      "number": 279,
       "title": "Isus – put do Oca",
       "titles": [
         "Isus – put do Oca"
@@ -20718,7 +20691,7 @@
     {
       "id": "KS-G262",
       "ks_id": "G262",
-      "number": 281,
+      "number": 280,
       "title": "Obećanje Duha",
       "titles": [
         "Obećanje Duha"
@@ -20776,7 +20749,7 @@
     {
       "id": "KS-G263",
       "ks_id": "G263",
-      "number": 282,
+      "number": 281,
       "title": "Trs i loza",
       "titles": [
         "Trs i loza"
@@ -20834,7 +20807,7 @@
     {
       "id": "KS-G264",
       "ks_id": "G264",
-      "number": 283,
+      "number": 282,
       "title": "Mržnja svijeta na Isusove učenike",
       "titles": [
         "Mržnja svijeta na Isusove učenike"
@@ -20905,7 +20878,7 @@
     {
       "id": "KS-G265",
       "ks_id": "G265",
-      "number": 284,
+      "number": 283,
       "title": "Djelovanje Duha Svetoga",
       "titles": [
         "Djelovanje Duha Svetoga"
@@ -20963,7 +20936,7 @@
     {
       "id": "KS-G266",
       "ks_id": "G266",
-      "number": 285,
+      "number": 284,
       "title": "»Opet ćete me vidjeti«",
       "titles": [
         "»Opet ćete me vidjeti«"
@@ -21021,7 +20994,7 @@
     {
       "id": "KS-G267",
       "ks_id": "G267",
-      "number": 286,
+      "number": 285,
       "title": "Završetak govora: pobjeda nad svijetom",
       "titles": [
         "Završetak govora: pobjeda nad svijetom"
@@ -21079,7 +21052,7 @@
     {
       "id": "KS-G268",
       "ks_id": "G268",
-      "number": 287,
+      "number": 286,
       "title": "Isusova svećenička molitva",
       "titles": [
         "Isusova svećenička molitva"
@@ -21137,7 +21110,7 @@
     {
       "id": "KS-G139",
       "ks_id": "G139",
-      "number": 288,
+      "number": 287,
       "title": "Molitva u Getsemanskom vrtu",
       "titles": [
         "Molitva u Getsemanskom vrtu",
@@ -21256,7 +21229,7 @@
     {
       "id": "KS-G140",
       "ks_id": "G140",
-      "number": 289,
+      "number": 288,
       "title": "Isus uhvaćen",
       "titles": [
         "Isus uhvaćen",
@@ -21405,7 +21378,7 @@
     {
       "id": "KS-G269",
       "ks_id": "G269",
-      "number": 290,
+      "number": 289,
       "title": "Isus pred Anom",
       "titles": [
         "Isus pred Anom"
@@ -21463,7 +21436,7 @@
     {
       "id": "KS-G141",
       "ks_id": "G141",
-      "number": 291,
+      "number": 290,
       "title": "Isus pred Vijećem",
       "titles": [
         "Isus pred Vijećem",
@@ -21583,7 +21556,7 @@
     {
       "id": "KS-G407",
       "ks_id": "G407",
-      "number": 292,
+      "number": 291,
       "title": "Prva zlostavljanja",
       "titles": [
         "Prva zlostavljanja"
@@ -21641,7 +21614,7 @@
     {
       "id": "KS-G142",
       "ks_id": "G142",
-      "number": 293,
+      "number": 292,
       "title": "Petar se odriče Isusa",
       "titles": [
         "Petar se odriče Isusa",
@@ -21790,7 +21763,7 @@
     {
       "id": "KS-G270",
       "ks_id": "G270",
-      "number": 294,
+      "number": 293,
       "title": "Veliki svećenik ispituje Isusa",
       "titles": [
         "Veliki svećenik ispituje Isusa"
@@ -21850,7 +21823,7 @@
     {
       "id": "KS-G408",
       "ks_id": "G408",
-      "number": 295,
+      "number": 294,
       "title": "Petar ponovno zatajuje Isusa",
       "titles": [
         "Petar ponovno zatajuje Isusa"
@@ -21908,7 +21881,7 @@
     {
       "id": "KS-G409",
       "ks_id": "G409",
-      "number": 296,
+      "number": 295,
       "title": "Isus predan Pilatu",
       "titles": [
         "Isus predan Pilatu"
@@ -21966,7 +21939,7 @@
     {
       "id": "KS-G144",
       "ks_id": "G144",
-      "number": 297,
+      "number": 296,
       "title": "Judina smrt",
       "titles": [
         "Judina smrt"
@@ -22024,7 +21997,7 @@
     {
       "id": "KS-G143",
       "ks_id": "G143",
-      "number": 298,
+      "number": 297,
       "title": "Pred Pilatom",
       "titles": [
         "Pred Pilatom",
@@ -22173,7 +22146,7 @@
     {
       "id": "KS-G222",
       "ks_id": "G222",
-      "number": 299,
+      "number": 298,
       "title": "Isus pred Herodom",
       "titles": [
         "Isus pred Herodom"
@@ -22231,7 +22204,7 @@
     {
       "id": "KS-G410",
       "ks_id": "G410",
-      "number": 300,
+      "number": 299,
       "title": "Pilat osuđuje Isusa na smrt",
       "titles": [
         "Pilat osuđuje Isusa na smrt",
@@ -22333,7 +22306,7 @@
     {
       "id": "KS-G145",
       "ks_id": "G145",
-      "number": 301,
+      "number": 300,
       "title": "Trnova kruna",
       "titles": [
         "Trnova kruna",
@@ -22422,7 +22395,7 @@
     {
       "id": "KS-G411",
       "ks_id": "G411",
-      "number": 302,
+      "number": 301,
       "title": "Križni put",
       "titles": [
         "Križni put"
@@ -22480,7 +22453,7 @@
     {
       "id": "KS-G146",
       "ks_id": "G146",
-      "number": 303,
+      "number": 302,
       "title": "Raspeće",
       "titles": [
         "Raspeće"
@@ -22628,7 +22601,7 @@
     {
       "id": "KS-G412",
       "ks_id": "G412",
-      "number": 304,
+      "number": 303,
       "title": "Dioba odjeće",
       "titles": [
         "Dioba odjeće"
@@ -22686,7 +22659,7 @@
     {
       "id": "KS-G413",
       "ks_id": "G413",
-      "number": 305,
+      "number": 304,
       "title": "Dobri razbojnik",
       "titles": [
         "Dobri razbojnik"
@@ -22744,7 +22717,7 @@
     {
       "id": "KS-G271",
       "ks_id": "G271",
-      "number": 306,
+      "number": 305,
       "title": "Majka Isusova – majka učenika",
       "titles": [
         "Majka Isusova – majka učenika"
@@ -22802,7 +22775,7 @@
     {
       "id": "KS-G147",
       "ks_id": "G147",
-      "number": 307,
+      "number": 306,
       "title": "Isusova smrt",
       "titles": [
         "Isusova smrt"
@@ -22950,7 +22923,7 @@
     {
       "id": "KS-G162",
       "ks_id": "G162",
-      "number": 308,
+      "number": 307,
       "title": "Žene na Golgoti",
       "titles": [
         "Žene na Golgoti"
@@ -23008,7 +22981,7 @@
     {
       "id": "KS-G272",
       "ks_id": "G272",
-      "number": 309,
+      "number": 308,
       "title": "Probodeni bok",
       "titles": [
         "Probodeni bok"
@@ -23066,7 +23039,7 @@
     {
       "id": "KS-G148",
       "ks_id": "G148",
-      "number": 310,
+      "number": 309,
       "title": "Ukop",
       "titles": [
         "Ukop",
@@ -23216,7 +23189,7 @@
     {
       "id": "KS-G149",
       "ks_id": "G149",
-      "number": 311,
+      "number": 310,
       "title": "Straža na grobu",
       "titles": [
         "Straža na grobu"
@@ -23274,7 +23247,7 @@
     {
       "id": "KS-G150",
       "ks_id": "G150",
-      "number": 312,
+      "number": 311,
       "title": "Uskrsnuće Isusovo",
       "titles": [
         "Uskrsnuće Isusovo",
@@ -23423,7 +23396,7 @@
     {
       "id": "KS-G163",
       "ks_id": "G163",
-      "number": 313,
+      "number": 312,
       "title": "Ukazanje Mariji Magdaleni",
       "titles": [
         "Ukazanje Mariji Magdaleni"
@@ -23511,7 +23484,7 @@
     {
       "id": "KS-G151",
       "ks_id": "G151",
-      "number": 314,
+      "number": 313,
       "title": "Prijevara židovskih glavara",
       "titles": [
         "Prijevara židovskih glavara"
@@ -23569,7 +23542,7 @@
     {
       "id": "KS-G164",
       "ks_id": "G164",
-      "number": 315,
+      "number": 314,
       "title": "Ukazanje dvojici učenika",
       "titles": [
         "Ukazanje dvojici učenika",
@@ -23658,7 +23631,7 @@
     {
       "id": "KS-G165",
       "ks_id": "G165",
-      "number": 316,
+      "number": 315,
       "title": "Sveopće poslanje",
       "titles": [
         "Sveopće poslanje"
@@ -23718,7 +23691,7 @@
     {
       "id": "KS-G223",
       "ks_id": "G223",
-      "number": 317,
+      "number": 316,
       "title": "Isus se ukazuje apostolima",
       "titles": [
         "Isus se ukazuje apostolima",
@@ -23809,7 +23782,7 @@
     {
       "id": "KS-G273",
       "ks_id": "G273",
-      "number": 318,
+      "number": 317,
       "title": "Ukazanje u nazočnosti Tominoj",
       "titles": [
         "Ukazanje u nazočnosti Tominoj"
@@ -23867,7 +23840,7 @@
     {
       "id": "KS-G274",
       "ks_id": "G274",
-      "number": 319,
+      "number": 318,
       "title": "Zaključak: svrha ove knjige",
       "titles": [
         "Zaključak: svrha ove knjige"
@@ -23925,7 +23898,7 @@
     {
       "id": "KS-G275",
       "ks_id": "G275",
-      "number": 320,
+      "number": 319,
       "title": "Ukazanje Isusovo kod Tiberijadskog jezera",
       "titles": [
         "Ukazanje Isusovo kod Tiberijadskog jezera"
@@ -23983,7 +23956,7 @@
     {
       "id": "KS-G276",
       "ks_id": "G276",
-      "number": 321,
+      "number": 320,
       "title": "Isus podjeljuje Petru prvenstvo",
       "titles": [
         "Isus podjeljuje Petru prvenstvo"
@@ -24041,7 +24014,7 @@
     {
       "id": "KS-G152",
       "ks_id": "G152",
-      "number": 322,
+      "number": 321,
       "title": "Ukazanje u Galileji. Sveopće poslanje",
       "titles": [
         "Ukazanje u Galileji. Sveopće poslanje"
@@ -24101,7 +24074,7 @@
     {
       "id": "KS-G166",
       "ks_id": "G166",
-      "number": 323,
+      "number": 322,
       "title": "Uzašašće Isusovo",
       "titles": [
         "Uzašašće Isusovo",
@@ -24190,7 +24163,7 @@
     {
       "id": "KS-G277",
       "ks_id": "G277",
-      "number": 324,
+      "number": 323,
       "title": "Zaključak",
       "titles": [
         "Zaključak"
@@ -24630,7 +24603,6 @@
         "KS-G036",
         "KS-G037",
         "KS-G038",
-        "KS-G038-MK-KS-008",
         "KS-G183",
         "KS-G040",
         "KS-G041",
@@ -24687,7 +24659,6 @@
         "KS-G036",
         "KS-G037",
         "KS-G038",
-        "KS-G038-MK-KS-008",
         "KS-G183",
         "KS-G040",
         "KS-G041",
@@ -27257,16 +27228,17 @@
     "E-513": "KS-G166",
     "E-514": "KS-G274",
     "E-515": "KS-G277",
-    "KS-G224": "KS-G167"
+    "KS-G224": "KS-G167",
+    "KS-G038-MK-KS-008": "KS-G038"
   },
   "audit": {
     "source": "KS online",
     "source_page_count": 89,
     "source_unit_count": 501,
-    "merged_group_count": 324,
+    "merged_group_count": 323,
     "main_filter_count": 28,
     "raw_main_section_count": 30,
-    "visible_reference_count": 505,
+    "visible_reference_count": 504,
     "multi_gospel_groups": 105,
     "chapter_audit": [
       {
@@ -27945,27 +27917,27 @@
         {
           "source_section_id": "Mt-S03",
           "first_number": 70,
-          "last_number": 91
+          "last_number": 90
         },
         {
           "source_section_id": "Mt-S04",
-          "first_number": 92,
-          "last_number": 121
+          "first_number": 91,
+          "last_number": 120
         },
         {
           "source_section_id": "Mt-S05",
-          "first_number": 122,
-          "last_number": 195
+          "first_number": 121,
+          "last_number": 194
         },
         {
           "source_section_id": "Mt-S06",
-          "first_number": 196,
-          "last_number": 266
+          "first_number": 195,
+          "last_number": 265
         },
         {
           "source_section_id": "Mt-S07",
-          "first_number": 267,
-          "last_number": 324
+          "first_number": 266,
+          "last_number": 323
         },
         {
           "source_section_id": "Mk-S01",
@@ -27975,22 +27947,22 @@
         {
           "source_section_id": "Mk-S02",
           "first_number": 35,
-          "last_number": 131
+          "last_number": 130
         },
         {
           "source_section_id": "Mk-S03",
-          "first_number": 132,
-          "last_number": 233
+          "first_number": 131,
+          "last_number": 232
         },
         {
           "source_section_id": "Mk-S04",
-          "first_number": 234,
-          "last_number": 266
+          "first_number": 233,
+          "last_number": 265
         },
         {
           "source_section_id": "Mk-S05",
-          "first_number": 267,
-          "last_number": 324
+          "first_number": 266,
+          "last_number": 323
         },
         {
           "source_section_id": "Lk-S01",
@@ -28010,32 +27982,32 @@
         {
           "source_section_id": "Lk-S04",
           "first_number": 35,
-          "last_number": 153
+          "last_number": 152
         },
         {
           "source_section_id": "Lk-S05",
-          "first_number": 154,
-          "last_number": 233
+          "first_number": 153,
+          "last_number": 232
         },
         {
           "source_section_id": "Lk-S06",
-          "first_number": 234,
-          "last_number": 252
+          "first_number": 233,
+          "last_number": 251
         },
         {
           "source_section_id": "Lk-S07",
-          "first_number": 253,
-          "last_number": 266
+          "first_number": 252,
+          "last_number": 265
         },
         {
           "source_section_id": "Lk-S08",
-          "first_number": 267,
-          "last_number": 311
+          "first_number": 266,
+          "last_number": 310
         },
         {
           "source_section_id": "Lk-S09",
-          "first_number": 312,
-          "last_number": 324
+          "first_number": 311,
+          "last_number": 323
         },
         {
           "source_section_id": "Iv-S01",
@@ -28050,37 +28022,37 @@
         {
           "source_section_id": "Iv-S03",
           "first_number": 32,
-          "last_number": 122
+          "last_number": 121
         },
         {
           "source_section_id": "Iv-S04",
-          "first_number": 123,
-          "last_number": 125
+          "first_number": 122,
+          "last_number": 124
         },
         {
           "source_section_id": "Iv-S05",
-          "first_number": 126,
-          "last_number": 169
+          "first_number": 125,
+          "last_number": 168
         },
         {
           "source_section_id": "Iv-S06",
-          "first_number": 170,
-          "last_number": 193
+          "first_number": 169,
+          "last_number": 192
         },
         {
           "source_section_id": "Iv-S07",
-          "first_number": 194,
-          "last_number": 263
+          "first_number": 193,
+          "last_number": 262
         },
         {
           "source_section_id": "Iv-S08",
-          "first_number": 264,
-          "last_number": 311
+          "first_number": 263,
+          "last_number": 310
         },
         {
           "source_section_id": "Iv-S09",
-          "first_number": 312,
-          "last_number": 324
+          "first_number": 311,
+          "last_number": 323
         }
       ],
       "relocated_memberships": [

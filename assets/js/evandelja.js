@@ -59,15 +59,15 @@ function startReader(data) {
     }
     const [primary, ...alternatives] = titles.values();
     const accent = gospelPriority.find(book => primary.books.has(book));
-    let heading = `<span class="gospel-title" data-gospel="${accent}">${esc(primary.title)}</span>`;
+    let more = '';
     if (alternatives.length) {
       relatedTitles.set(group.id, alternatives);
-      const lastSpace = primary.title.lastIndexOf(' ');
-      const start = lastSpace < 0 ? '' : primary.title.slice(0, lastSpace);
-      const last = primary.title.slice(lastSpace + 1);
-      heading = `${start ? `<span class="gospel-title title-start" data-gospel="${accent}">${esc(start)}</span> ` : ''}<span class="title-tail"><span class="gospel-title title-end" data-gospel="${accent}">${esc(last)}</span><button type="button" class="more-titles" data-related="${esc(group.id)}" aria-label="Ostali naslovi: ${esc(primary.title)}" aria-controls="related-title-popup" aria-expanded="false">${titleArrow}</button></span>`;
+      more = `&#8288;<button type="button" class="more-titles" data-related="${esc(group.id)}" aria-label="Ostali naslovi: ${esc(primary.title)}" aria-controls="related-title-popup" aria-expanded="false">${titleArrow}</button>`;
     }
-    return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div><div class="entry-heading"><h3>${heading}</h3></div><div class="entry-refs">${group.references.map(refHtml).join('')}</div></div></article>`;
+    const heading = `<span class="gospel-title" data-gospel="${accent}">${esc(primary.title)}</span>${more}`;
+    const references = group.references.filter(ref => !ref.chip_continuation)
+      .map(ref => refHtml(ref.chip_label ? { ...ref, label: ref.chip_label } : ref)).join('');
+    return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div><div class="entry-heading"><h3>${heading}</h3></div><div class="entry-refs">${references}</div></div></article>`;
   }
   function originalCard(item) {
     return `<article class="entry" id="${item.id}" data-entry="${item.id}"><span class="entry-number">${item.number}.</span><div><div class="entry-heading"><h3><span class="gospel-title" data-gospel="${item.book}">${esc(item.title)}</span></h3></div><div class="entry-refs">${item.references.map(refHtml).join('')}</div></div></article>`;

@@ -142,8 +142,7 @@ a{text-decoration:none}
   color:var(--gospel-ink);background:var(--gospel-bg);border-radius:4px;padding:1px 4px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
-#reader .title-tail{display:inline-flex;align-items:center;gap:4px;vertical-align:baseline;white-space:nowrap}
-#reader .more-titles{position:relative;display:grid;place-items:center;width:24px;height:23px;padding:0;border:0;border-radius:5px;color:var(--ink);background:transparent}
+#reader .more-titles{position:relative;display:inline-grid;place-items:center;vertical-align:middle;margin-inline-start:4px;width:24px;height:23px;padding:0;border:0;border-radius:5px;color:var(--ink);background:transparent}
 #reader .more-titles::before{content:"";position:absolute;inset:-6px -4px}
 #reader .more-titles svg{width:18px;height:18px}
 #reader .more-titles:hover,#reader .more-titles[aria-expanded="true"]{background:#dce6ec}
