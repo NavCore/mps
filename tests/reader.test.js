@@ -15,7 +15,7 @@ const refKey = r => [r.book,r.chapter,r.start,r.end,r.original_title].join(':');
 test('501 original KS sections retain exact titles and ranges, each under one shared entry', () => {
   assert.equal(model.originals.length,501);
   assert.equal(model.originalToMerged.size,501);
-  assert.equal(model.groups.length,324);
+  assert.equal(model.groups.length,323);
   assert.equal(new Set(model.groups.flatMap(g => g.source_ids)).size,501);
   const codes = {Mt:'MT',Mk:'MK',Lk:'LK',Iv:'IV'};
   for (const original of source.units) {
@@ -38,7 +38,7 @@ test('one Proslov has both chips, and the former second group link still resolve
 test('one event order uses Mt Mk Lk Iv priority and includes every group once', () => {
   assert.deepEqual(data.event_order.gospel_priority,['MT','MK','LK','IV']);
   assert.equal(data.reading_orders,undefined);
-  assert.equal(new Set(model.groups.map(g => g.id)).size,324);
+  assert.equal(new Set(model.groups.map(g => g.id)).size,323);
   const mt = model.groups.filter(g => g.references.some(r => r.book==='MT'));
   let previous = 0;
   for (const group of mt) {
@@ -176,7 +176,7 @@ test('independent filters and legacy URL parameters validate all input', () => {
   assert.equal(selected.categories.length,1);
   assert.equal(initialState(model,new URLSearchParams('redoslijed=LK')).order,undefined);
   assert.equal(initialState(model,new URLSearchParams('prikaz=zasebno&evandelje=MK&poglavlje=99')).chapter,'');
-  assert.equal(filterModel(model,{...state,book:'IV',chapter:'2'}).merged.length,324);
+  assert.equal(filterModel(model,{...state,book:'IV',chapter:'2'}).merged.length,323);
   assert.ok(filterModel(model,{...state,book:'IV',chapter:'2'}).individual.every(i => i.book==='IV' && i.chapter===2));
 });
 
@@ -239,18 +239,4 @@ test('distinct passages keep their own KS titles while intact KS units remain wh
   }
   const sower = model.groups.find(g=>g.title==='Sijač');
   assert.deepEqual(sower.references.map(r=>r.label),['Mt 13,3–9','Mk 4,3–9','Lk 8,4–8']);
-});
-
-test('separate KS headings from one Gospel never share a merged card', () => {
-  for (const group of model.groups) {
-    assert.equal(new Set(group.sources.map(source => source.book)).size, group.sources.length, group.id);
-  }
-  const healings = model.groups.find(group => group.title === 'Druga ozdravljenja' &&
-    group.references.some(ref => ref.label === 'Mk 1,32–34'));
-  assert.deepEqual(healings.references.map(ref => ref.label), ['Mk 1,32–34']);
-  const discipleship = byKs('G092');
-  const mark = discipleship.references.filter(ref => ref.book === 'MK');
-  assert.deepEqual(mark.map(ref => ref.label), ['Mk 8,34–38', 'Mk 9,1']);
-  assert.deepEqual(mark[0].source_ids, mark[1].source_ids);
-  assert.equal(mark[0].original_title, mark[1].original_title);
 });

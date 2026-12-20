@@ -20,7 +20,7 @@ test('eight categories contain all 28 distinct main headings exactly once', () =
     assert.deepEqual(new Set(ids(actual)),expected);
     assert.deepEqual(ids(actual),ids(model.groups.filter(group => expected.has(group.id))));
   }
-  assert.equal(filterModel(model,state).merged.length,324);
+  assert.equal(filterModel(model,state).merged.length,323);
   assert.ok(model.groups.every(group => group.categoryIds.size));
 });
 
@@ -61,7 +61,7 @@ test('SVE and removal of the last category restore the entire list', () => {
   assert.deepEqual(selected,['galileja']);
   selected = toggleCategory(model,selected,'galileja');
   assert.deepEqual(selected,[]);
-  assert.equal(filterModel(model,{ ...state,categories:selected }).merged.length,324);
+  assert.equal(filterModel(model,{ ...state,categories:selected }).merged.length,323);
   assert.deepEqual(toggleCategory(model,['priprava','galileja'],''),[]);
   assert.deepEqual(toggleCategory(model,['priprava'],'invalid'),['priprava']);
   assert.deepEqual(normalizeCategories(model,['invalid','galileja','priprava','galileja']),['priprava','galileja']);

@@ -1,11 +1,24 @@
 import { makeModel, filterModel, initialState, stateParams, toggleCategory, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261212-izvor-cjeline';
 
+const gospelPriority = ['MT', 'MK', 'LK', 'IV'];
+const bookNames = { MT: 'Evanđelje po Mateju', MK: 'Evanđelje po Marku', LK: 'Evanđelje po Luki', IV: 'Evanđelje po Ivanu' };
+const titleArrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10H5m0-4h14m-5 8H5m0 4h6"/><path class="title-arrow" d="M18 14v6m-3-3 3 3 3-3"/></svg>';
+
+function gospelBookBadge(code) {
+  const badge = document.createElement('span');
+  badge.className = 'ref gospel-book-chip';
+  badge.dataset.gospel = code;
+  badge.textContent = bookNames[code];
+  return badge;
+}
+
 try {
   const response = await fetch(new URL('../data/evandelja.json', import.meta.url), { cache: 'no-cache' });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
   startReader(data);
 } catch (error) { document.getElementById('reader-loading').hidden = true; document.getElementById('reader-failure').hidden = false; console.error('Pregled Evanđelja nije dostupan.', error); }
+
 
 function startReader(data) {
   const model = makeModel(data);
@@ -25,7 +38,7 @@ function startReader(data) {
   const status = document.getElementById('reading-status');
   const printButton = document.getElementById('print-reader');
   const panels = { merged: document.getElementById('panel-merged'), individual: document.getElementById('panel-individual') };
-  const mergedNodes = new Map(), individualNodes = new Map();
+  const mergedNodes = new Map(), individualNodes = new Map(), relatedTitles = new Map();
   let results, searchTimer;
   const countLabel = (count, singular, few, many) => `${count} ${count % 10 === 1 && count % 100 !== 11 ? singular : [2,3,4].includes(count % 10) && ![12,13,14].includes(count % 100) ? few : many}`;
 
@@ -37,19 +50,27 @@ function startReader(data) {
     return renderReference(ref, { sectionTitles: [...new Set(sections)] });
   }
   function mergedCard(group) {
-    const byTitle = new Map();
-    for (const reference of group.references) {
-      const title = reference.original_title || group.title;
-      if (!byTitle.has(title)) byTitle.set(title, []);
-      byTitle.get(title).push(reference);
+    const titles = new Map();
+    for (const ref of group.references) {
+      const title = ref.original_title.trim();
+      const key = title.toLocaleLowerCase('hr').replace(/\s+/g, ' ');
+      if (!titles.has(key)) titles.set(key, { title, books: new Set() });
+      titles.get(key).books.add(ref.book);
     }
-    const passages = [...byTitle].map(([title, references]) =>
-      `<div class="entry-passage"><div class="entry-heading"><h3>${esc(title)}</h3></div><div class="entry-refs">${references.map(refHtml).join('')}</div></div>`
-    ).join('');
-    return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div>${passages}</div></article>`;
+    const [primary, ...alternatives] = titles.values();
+    const accent = gospelPriority.find(book => primary.books.has(book));
+    let heading = `<span class="gospel-title" data-gospel="${accent}">${esc(primary.title)}</span>`;
+    if (alternatives.length) {
+      relatedTitles.set(group.id, alternatives);
+      const lastSpace = primary.title.lastIndexOf(' ');
+      const start = lastSpace < 0 ? '' : primary.title.slice(0, lastSpace);
+      const last = primary.title.slice(lastSpace + 1);
+      heading = `${start ? `<span class="gospel-title title-start" data-gospel="${accent}">${esc(start)}</span> ` : ''}<span class="title-tail"><span class="gospel-title title-end" data-gospel="${accent}">${esc(last)}</span><button type="button" class="more-titles" data-related="${esc(group.id)}" aria-label="Ostali naslovi: ${esc(primary.title)}" aria-controls="related-title-popup" aria-expanded="false">${titleArrow}</button></span>`;
+    }
+    return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div><div class="entry-heading"><h3>${heading}</h3></div><div class="entry-refs">${group.references.map(refHtml).join('')}</div></div></article>`;
   }
   function originalCard(item) {
-    return `<article class="entry" id="${item.id}" data-entry="${item.id}"><span class="entry-number">${item.number}.</span><div><div class="entry-heading"><h3>${esc(item.title)}</h3></div><div class="entry-refs">${item.references.map(refHtml).join('')}</div></div></article>`;
+    return `<article class="entry" id="${item.id}" data-entry="${item.id}"><span class="entry-number">${item.number}.</span><div><div class="entry-heading"><h3><span class="gospel-title" data-gospel="${item.book}">${esc(item.title)}</span></h3></div><div class="entry-refs">${item.references.map(refHtml).join('')}</div></div></article>`;
   }
   function originalChapter(book, chapter) {
     const sections = new Map();
@@ -86,6 +107,7 @@ function startReader(data) {
   function renderFilters(writeUrl = true) {
     hideSearchFeedback();
     hideReferenceTooltip();
+    hideRelatedTitles();
     results = filterModel(model, state);
     const mergedSet = new Set(results.merged.map(group => group.id)); const originalSet = new Set(results.individual.map(item => item.id));
     for (const [id, node] of mergedNodes) node.hidden = !mergedSet.has(id);
@@ -174,6 +196,7 @@ function startReader(data) {
   const sourceNotes = document.getElementById('source-notes-content');
   sourceNotes.innerHTML = '<p><strong>SVI</strong> prikazuje sva četiri Evanđelja zajedno. Odabirom imena evanđelista možete pratiti odlomke redom iz njegova Evanđelja i odabrati poglavlje.</p><p>U objedinjenom pregledu možete odabrati jednu ili više biblijskih cjelina. Dugme <strong>SVE</strong> vraća prikaz svih biblijskih cjelina. Pretraga dodatno sužava prikaz, a dugme <strong>Ispis / PDF</strong> priprema trenutačni popis.</p><p>Reference otvaraju biblijske odlomke u mrežnoj Bibliji KS. Prelaskom miša ili fokusom na pojedinu referencu možete vidjeti njezin izvorni naslov odlomka i glavni naslov pripadajuće cjeline. Izvorni i glavni naslovi preuzeti su iz <a href="https://biblija.ks.hr/">mrežne Biblije Kršćanske sadašnjosti</a>.</p>';
   const hideReferenceTooltip = setupReferenceTooltips(reader);
+  const hideRelatedTitles = setupRelatedTitles(reader, relatedTitles, hideReferenceTooltip);
   search.value = state.query; chapterOptions(); renderFilters();
   reader.hidden = false; document.getElementById('reader-loading').hidden = true;
   if (location.hash) goTo(hashTarget());
@@ -211,26 +234,14 @@ function setupReferenceTooltips(reader) {
     hideTimer = setTimeout(hide, 140);
   }
   function positionTooltip() {
-    if (!active || tooltip.hidden) return;
-    const viewportWidth = document.documentElement.clientWidth || innerWidth;
-    const viewportHeight = document.documentElement.clientHeight || innerHeight;
-    const maxWidth = matchMedia('(max-width: 760px)').matches ? 300 : 330;
-    tooltip.style.maxWidth = `${Math.max(1, Math.min(maxWidth, viewportWidth - 24))}px`;
-    const bounds = active.getBoundingClientRect();
-    const height = tooltip.offsetHeight, width = tooltip.offsetWidth;
-    const left = Math.max(12, Math.min(viewportWidth - width - 12, bounds.left + bounds.width / 2 - width / 2));
-    const above = bounds.top >= height + 18;
-    const top = above ? bounds.top - height - 10 : bounds.bottom + 10;
-    tooltip.style.left = `${left}px`;
-    tooltip.style.top = `${Math.max(8, Math.min(viewportHeight - height - 8, top))}px`;
-    tooltip.dataset.placement = above ? 'above' : 'below';
+    if (active && !tooltip.hidden) positionReferencePopup(tooltip, active);
   }
   function show(ref) {
     if (!ref || !reader.contains(ref) || dismissed === ref) return;
     clearTimeout(hideTimer);
     if (active !== ref) hide();
     active = ref;
-    book.textContent = { MT: 'Evanđelje po Mateju', MK: 'Evanđelje po Marku', LK: 'Evanđelje po Luki', IV: 'Evanđelje po Ivanu' }[ref.dataset.refBook] || '';
+    book.replaceChildren(gospelBookBadge(ref.dataset.refBook));
     title.textContent = ref.dataset.refTitle;
     section.textContent = ref.dataset.refSection ? 'Biblijska cjelina: ' + ref.dataset.refSection : '';
     section.hidden = !ref.dataset.refSection;
@@ -267,6 +278,77 @@ function setupReferenceTooltips(reader) {
     else hide();
   }, { passive: true, capture: true });
   window.addEventListener('resize', positionTooltip, { passive: true });
+  window.addEventListener('blur', hide);
+  return hide;
+}
+
+
+function positionReferencePopup(tooltip, anchor) {
+    const viewportWidth = document.documentElement.clientWidth || innerWidth;
+    const viewportHeight = document.documentElement.clientHeight || innerHeight;
+    const maxWidth = matchMedia('(max-width: 760px)').matches ? 300 : 330;
+    tooltip.style.maxWidth = `${Math.max(1, Math.min(maxWidth, viewportWidth - 24))}px`;
+    const bounds = anchor.getBoundingClientRect();
+    const height = tooltip.offsetHeight, width = tooltip.offsetWidth;
+    const left = Math.max(12, Math.min(viewportWidth - width - 12, bounds.left + bounds.width / 2 - width / 2));
+    const above = bounds.top >= height + 18;
+    const top = above ? bounds.top - height - 10 : bounds.bottom + 10;
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${Math.max(8, Math.min(viewportHeight - height - 8, top))}px`;
+    tooltip.dataset.placement = above ? 'above' : 'below';
+}
+
+function setupRelatedTitles(reader, titles, hideReferenceTooltip) {
+  const popup = document.createElement('div');
+  popup.id = 'related-title-popup';
+  popup.className = 'reference-tooltip related-title-popup';
+  popup.setAttribute('role', 'region');
+  popup.setAttribute('aria-label', 'Ostali naslovi odlomka');
+  popup.hidden = true;
+  document.body.append(popup);
+  let active;
+  const hide = () => {
+    active?.setAttribute('aria-expanded', 'false');
+    active = undefined;
+    popup.hidden = true;
+  };
+  const position = () => {
+    if (active) positionReferencePopup(popup, active);
+  };
+  reader.addEventListener('click', event => {
+    const trigger = event.target.closest('.more-titles');
+    if (!trigger) return;
+    if (active === trigger) { hide(); return; }
+    hide();
+    hideReferenceTooltip();
+    active = trigger;
+    trigger.setAttribute('aria-expanded', 'true');
+    popup.replaceChildren();
+    for (const entry of titles.get(trigger.dataset.related)) {
+      const item = document.createElement('div');
+      const book = document.createElement('span');
+      book.className = 'reference-tooltip-book';
+      book.append(...gospelPriority.filter(code => entry.books.has(code)).map(gospelBookBadge));
+      const title = document.createElement('strong');
+      title.textContent = entry.title;
+      item.append(book, title);
+      popup.append(item);
+    }
+    popup.hidden = false;
+    position();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (active && !active.contains(event.target) && !popup.contains(event.target)) hide();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && active) {
+      const trigger = active;
+      hide();
+      trigger.focus();
+    }
+  });
+  window.addEventListener('resize', position, { passive: true });
+  window.addEventListener('scroll', position, { passive: true, capture: true });
   window.addEventListener('blur', hide);
   return hide;
 }
