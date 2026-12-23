@@ -44,7 +44,6 @@ body{background:white;color:#111;font-size:12pt;line-height:1.5}
 .book-heading h2{font-size:23pt}
 .chapter-heading{font-size:16pt!important;break-after:avoid}
 a{text-decoration:none}
-.print-title{display:block!important;font-family:Georgia,serif;font-size:25pt;margin-bottom:12pt}
 @page{size:A4;margin:17mm}
 }
 .dialog-close{position:relative;padding:0;font-size:0}.dialog-close::before,.dialog-close::after{content:"";position:absolute;left:50%;top:50%;width:15px;height:1.5px;background:currentColor;border-radius:1px;pointer-events:none}.dialog-close::before{transform:translate(-50%,-50%) rotate(45deg)}.dialog-close::after{transform:translate(-50%,-50%) rotate(-45deg)}.help-trigger{text-decoration:none}.help-label{text-decoration:underline;text-underline-offset:4px}
@@ -116,18 +115,21 @@ a{text-decoration:none}
 .selected-categories{color:var(--muted);font-size:13px;margin:6px 0 0}
 .reference-tooltip-section{display:block;margin-top:6px;color:var(--gold-dark);font-size:11px}
 @media(max-width:430px){.reading-list-head{gap:10px}.reading-list-head .stage-count{min-width:94px}}
-@media print{.print-title{display:none!important}}
 
 .reading-list-head + #panel-merged > .reading-stage{margin-top:0}
 
 /* Boje Evanđelja za naslove, izbore knjige i reference. */
 #reader :is([data-gospel="MT"], [data-ref-book="MT"], label:has(input[value="MT"])),
+#gospel-print [data-gospel="MT"],
 .reference-tooltip [data-gospel="MT"]{--gospel-bg:#f8bbb5;--gospel-ink:#233b4b;--gospel-edge:#b29192}
 #reader :is([data-gospel="MK"], [data-ref-book="MK"], label:has(input[value="MK"])),
+#gospel-print [data-gospel="MK"],
 .reference-tooltip [data-gospel="MK"]{--gospel-bg:#c7eabb;--gospel-ink:#233b4b;--gospel-edge:#91b096}
 #reader :is([data-gospel="LK"], [data-ref-book="LK"], label:has(input[value="LK"])),
+#gospel-print [data-gospel="LK"],
 .reference-tooltip [data-gospel="LK"]{--gospel-bg:#baddf7;--gospel-ink:#233b4b;--gospel-edge:#88a8be}
 #reader :is([data-gospel="IV"], [data-ref-book="IV"], label:has(input[value="IV"])),
+#gospel-print [data-gospel="IV"],
 .reference-tooltip [data-gospel="IV"]{--gospel-bg:#fff0a8;--gospel-ink:#233b4b;--gospel-edge:#b6b489}
 #reader .entry-refs,#reader .gospel-options .stage-chips{gap:8px 7px}
 #reader :is(.ref[data-ref-book],.gospel-options label:has(input[value]:not([value=""])) .stage-chip){
