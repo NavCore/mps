@@ -1,4 +1,5 @@
-import { makeModel, filterModel, initialState, stateParams, toggleCategory, resolveId, renderReference, escapeHtml as esc } from './evandelja-core.js?v=20261212-izvor-cjeline';
+import { makeModel, filterModel, initialState, stateParams, toggleCategory, resolveId, renderReference, gospelPassageTitles, escapeHtml as esc } from './evandelja-core.js?v=1.11.4-ispis';
+import { renderGospelPrint } from './evandelja-print.js?v=1.11.4-ispis';
 
 const gospelPriority = ['MT', 'MK', 'LK', 'IV'];
 const bookNames = { MT: 'Evanđelje po Mateju', MK: 'Evanđelje po Marku', LK: 'Evanđelje po Luki', IV: 'Evanđelje po Ivanu' };
@@ -50,14 +51,7 @@ function startReader(data) {
     return renderReference(ref, { sectionTitles: [...new Set(sections)] });
   }
   function mergedCard(group) {
-    const titles = new Map();
-    for (const ref of group.references) {
-      const title = ref.original_title.trim();
-      const key = title.toLocaleLowerCase('hr').replace(/\s+/g, ' ');
-      if (!titles.has(key)) titles.set(key, { title, books: new Set() });
-      titles.get(key).books.add(ref.book);
-    }
-    const [primary, ...alternatives] = titles.values();
+    const [primary, ...alternatives] = gospelPassageTitles(group.references);
     const accent = gospelPriority.find(book => primary.books.has(book));
     let more = '';
     if (alternatives.length) {
@@ -130,7 +124,6 @@ function startReader(data) {
         : `<strong>${count} / ${total}</strong> biblijskih odlomaka`;
     document.getElementById('no-results').hidden = count !== 0;
     printButton.hidden = count === 0;
-    document.getElementById('print-title').textContent = state.book ? 'Proputuj Evanđeljima — ' + model.books.get(state.book).name : 'Proputuj Evanđeljima';
     if (writeUrl) updateUrl();
   }
   function hideSearchFeedback() {
@@ -190,6 +183,23 @@ function startReader(data) {
   });
   document.getElementById('reset-filters').addEventListener('click', reset);
   document.querySelector('[data-reset-reader]').addEventListener('click', reset);
+  const printDocument = document.getElementById('gospel-print');
+  const printLogo = document.querySelector('.site-header .brand img');
+  const screenTitle = document.title;
+
+  function preparePrint() {
+    const selection = { ...state, query: search.value.trim() };
+    const rows = filterModel(model, selection)[selection.view];
+    const { title, html } = renderGospelPrint(model, selection, rows, printLogo?.currentSrc || printLogo?.src);
+    printDocument.innerHTML = html;
+    document.title = title;
+  }
+
+  window.addEventListener('beforeprint', preparePrint);
+  window.addEventListener('afterprint', () => {
+    printDocument.replaceChildren();
+    document.title = screenTitle;
+  });
   printButton.addEventListener('click', () => window.print());
   function hashTarget() { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ''; } }
   window.addEventListener('hashchange', () => goTo(hashTarget()));

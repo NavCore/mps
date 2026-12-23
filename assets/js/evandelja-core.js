@@ -146,6 +146,16 @@ export function gospelNames(codes) {
   const names = { MT:'Evanđelje po Mateju', MK:'Evanđelje po Marku', LK:'Evanđelje po Luki', IV:'Evanđelje po Ivanu' };
   return codes.map(code => names[code]).filter(Boolean);
 }
+export function gospelPassageTitles(references) {
+  const titles = new Map();
+  for (const ref of references) {
+    const title = ref.original_title.trim();
+    const key = title.toLocaleLowerCase('hr').replace(/\s+/g, ' ');
+    if (!titles.has(key)) titles.set(key, { title, books: new Set() });
+    titles.get(key).books.add(ref.book);
+  }
+  return [...titles.values()];
+}
 export function renderMainTitle(stage) {
   const codes = headingBooks(stage);
   return `<button type="button" class="main-source-title" data-heading-books="${codes.join(',')}" aria-label="${escapeHtml(stage.title + ' — ' + gospelNames(codes).join('; '))}">${escapeHtml(stage.title)}</button>`;

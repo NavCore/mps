@@ -1,0 +1,68 @@
+@page {
+  size: A4;
+  margin: 20mm;
+  @bottom-left { content: "Moj Prozor Svjetla"; font: 8pt sans-serif; color: #52636c; }
+  @bottom-right { content: counter(page); font: 8pt sans-serif; color: #52636c; }
+}
+@page gospel-cover {
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+body[data-page="evandelja"] #sadrzaj > .wrap { width: 100%; max-width: none; margin: 0; padding: 0; }
+#reader:has(> #gospel-print:not(:empty)) > :not(#gospel-print) { display: none !important; }
+#gospel-print:not(:empty) {
+  display: block !important;
+  color: #233b4b;
+  background: white;
+  font: 10pt/1.32 sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+#gospel-print :is(h1, h2, p) { margin: 0; }
+.gospel-print-cover { page: gospel-cover; padding: 28mm 8mm 0; text-align: center; break-after: page; }
+.gospel-print-cover img { width: 29mm; height: 29mm; display: block; margin: 0 auto 7mm; }
+.gospel-print-brand { color: #306587; font-weight: bold; letter-spacing: .10em; text-transform: uppercase; }
+#gospel-print .gospel-print-cover h1 { font: bold 40pt/1.08 Georgia, serif; margin: 5mm 0 4mm; }
+.gospel-print-subtitle { font: 17pt Georgia, serif; color: #6d5735; }
+.gospel-print-ornament { display: flex; align-items: center; justify-content: center; gap: 8pt; margin: 8mm auto; }
+.gospel-print-ornament::before, .gospel-print-ornament::after { content: ""; width: 27mm; border-top: 1pt solid #cda349; }
+.gospel-print-ornament span { width: 4pt; height: 4pt; border: 1pt solid #a47c31; transform: rotate(45deg); }
+#gospel-print .gospel-print-description { max-width: 115mm; margin: 0 auto; font-size: 12pt; line-height: 1.55; }
+#gospel-print .gospel-print-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 5pt; margin: 5mm 0 0; }
+#gospel-print .gospel-print-name { margin: 15mm auto 0; color: #52636c; }
+.gospel-print-name span { display: inline-block; width: 55mm; border-bottom: .65pt solid #a78b57; }
+.gospel-print-header { margin: 0 0 3mm; padding: 2mm 0; border-top: 1.8pt solid #cda349; break-after: avoid; }
+#gospel-print .gospel-print-header :is(h1, h2) { font: bold 21pt/1.18 Georgia, serif; margin: 0 0 3pt; }
+#gospel-print .gospel-print-list { margin-bottom: 1.5mm; padding: 1mm 0; }
+#gospel-print .gospel-print-list h2 { font-size: 17pt; margin: 0; }
+.gospel-print-header p { color: #52636c; }
+#gospel-print .gospel-print-filters { margin-top: 3pt; overflow-wrap: anywhere; }
+#gospel-print .gospel-print-header .gospel-print-legend { justify-content: flex-start; margin: 3mm 0 0; }
+.gospel-print-row {
+  display: grid;
+  grid-template-columns: 25pt minmax(0, 1fr) 11pt;
+  column-gap: 8pt;
+  align-items: start;
+  break-inside: avoid;
+  padding: 4.2pt 0;
+  border-top: .6pt solid #d8cdb7;
+}
+.gospel-print-excerpt .gospel-print-row { padding-block: 3.3pt; }
+.gospel-print-number { color: #306587; font-size: 9pt; font-weight: bold; padding-top: 1pt; }
+.gospel-print-row h3 { font: bold 10.5pt/1.25 sans-serif; margin: 0 0 3pt; overflow-wrap: anywhere; }
+#gospel-print .gospel-print-parallel { color: #52636c; font: 8.5pt/1.25 sans-serif; margin: 0 0 2pt; overflow-wrap: anywhere; }
+.gospel-print-parallel strong { color: #306587; }
+.gospel-print-refs { display: flex; flex-wrap: wrap; gap: 3pt 4pt; }
+.gospel-print-chip {
+  display: inline-block;
+  padding: 1.5pt 5.5pt;
+  border: .65pt solid var(--gospel-edge);
+  border-radius: 4pt;
+  font: bold 9pt/1.25 sans-serif;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--gospel-ink);
+  background: var(--gospel-bg);
+}
+.gospel-print-check { margin-top: 2pt; width: 9pt; height: 9pt; border: .7pt solid #887450; border-radius: 1.5pt; }
