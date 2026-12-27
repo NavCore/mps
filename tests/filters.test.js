@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { makeModel, filterModel, initialState, stateParams, toggleCategory, normalizeCategories, headingBooks, gospelNames, renderMainTitle } from '../assets/js/evandelja-core.js';
+import { makeModel, filterModel, initialState, stateParams, toggleCategory, normalizeCategories, headingBooks, evandeljeNames, renderMainTitle } from '../assets/js/evandelja-core.js';
 
 const data = JSON.parse(await readFile(new URL('../assets/data/evandelja.json',import.meta.url),'utf8'));
 const model = makeModel(data);
@@ -87,7 +87,7 @@ test('category URLs survive reload, validate input and accept previous heading l
 test('main-heading tooltips identify every source Gospel and escape text', () => {
   assert.deepEqual(headingBooks(model.stageMap.get('ks-mk-s02')),['MK','LK']);
   assert.deepEqual(headingBooks(model.stageMap.get('ks-lk-s01')),['LK','IV']);
-  assert.deepEqual(gospelNames(['MK','LK']),['Evanđelje po Marku','Evanđelje po Luki']);
+  assert.deepEqual(evandeljeNames(['MK','LK']),['Evanđelje po Marku','Evanđelje po Luki']);
   for (const stage of model.stages) {
     const html = renderMainTitle(stage);
     assert.ok(html.includes('data-heading-books="'+headingBooks(stage).join(',')+'"'));

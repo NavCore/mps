@@ -1,14 +1,14 @@
-import { makeModel, filterModel, initialState, stateParams, toggleCategory, resolveId, renderReference, gospelPassageTitles, escapeHtml as esc } from './evandelja-core.js?v=1.11.4-ispis';
-import { renderGospelPrint } from './evandelja-print.js?v=1.11.4-ispis';
+import { makeModel, filterModel, initialState, stateParams, toggleCategory, resolveId, renderReference, evandeljePassageTitles, escapeHtml as esc } from './evandelja-core.js?v=1.11.4-evandelje';
+import { renderEvandeljePrint } from './evandelja-print.js?v=1.11.4-evandelje';
 
-const gospelPriority = ['MT', 'MK', 'LK', 'IV'];
+const evandeljePriority = ['MT', 'MK', 'LK', 'IV'];
 const bookNames = { MT: 'Evanđelje po Mateju', MK: 'Evanđelje po Marku', LK: 'Evanđelje po Luki', IV: 'Evanđelje po Ivanu' };
 const titleArrow = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 10H5m0-4h14m-5 8H5m0 4h6"/><path class="title-arrow" d="M18 14v6m-3-3 3 3 3-3"/></svg>';
 
-function gospelBookBadge(code) {
+function evandeljeBookBadge(code) {
   const badge = document.createElement('span');
-  badge.className = 'ref gospel-book-chip';
-  badge.dataset.gospel = code;
+  badge.className = 'ref evandelje-book-chip';
+  badge.dataset.evandelje = code;
   badge.textContent = bookNames[code];
   return badge;
 }
@@ -26,10 +26,10 @@ function startReader(data) {
   const state = initialState(model, new URLSearchParams(location.search));
   state.view = state.book ? 'individual' : 'merged';
   const reader = document.getElementById('reader');
-  const search = document.getElementById('gospel-search');
-  const searchForm = document.getElementById('gospel-search-form');
+  const search = document.getElementById('evandelje-search');
+  const searchForm = document.getElementById('evandelje-search-form');
   const searchFeedback = document.getElementById('search-feedback');
-  const gospelButtons = [...document.querySelectorAll('input[name="gospel"]')];
+  const evandeljeButtons = [...document.querySelectorAll('input[name="evandelje"]')];
   const chapterSelect = document.getElementById('chapter-select');
   const chapterLabel = document.getElementById('chapter-label');
   const individualFilters = document.getElementById('individual-filters');
@@ -51,20 +51,20 @@ function startReader(data) {
     return renderReference(ref, { sectionTitles: [...new Set(sections)] });
   }
   function mergedCard(group) {
-    const [primary, ...alternatives] = gospelPassageTitles(group.references);
-    const accent = gospelPriority.find(book => primary.books.has(book));
+    const [primary, ...alternatives] = evandeljePassageTitles(group.references);
+    const accent = evandeljePriority.find(book => primary.books.has(book));
     let more = '';
     if (alternatives.length) {
       relatedTitles.set(group.id, alternatives);
       more = `&#8288;<button type="button" class="more-titles" data-related="${esc(group.id)}" aria-label="Ostali naslovi: ${esc(primary.title)}" aria-controls="related-title-popup" aria-expanded="false">${titleArrow}</button>`;
     }
-    const heading = `<span class="gospel-title" data-gospel="${accent}">${esc(primary.title)}</span>${more}`;
+    const heading = `<span class="evandelje-title" data-evandelje="${accent}">${esc(primary.title)}</span>${more}`;
     const references = group.references.filter(ref => !ref.chip_continuation)
       .map(ref => refHtml(ref.chip_label ? { ...ref, label: ref.chip_label } : ref)).join('');
     return `<article class="entry" id="${group.id}" data-entry="${group.id}"><span class="entry-number">${group.number}.</span><div><div class="entry-heading"><h3>${heading}</h3></div><div class="entry-refs">${references}</div></div></article>`;
   }
   function originalCard(item) {
-    return `<article class="entry" id="${item.id}" data-entry="${item.id}"><span class="entry-number">${item.number}.</span><div><div class="entry-heading"><h3><span class="gospel-title" data-gospel="${item.book}">${esc(item.title)}</span></h3></div><div class="entry-refs">${item.references.map(refHtml).join('')}</div></div></article>`;
+    return `<article class="entry" id="${item.id}" data-entry="${item.id}"><span class="entry-number">${item.number}.</span><div><div class="entry-heading"><h3><span class="evandelje-title" data-evandelje="${item.book}">${esc(item.title)}</span></h3></div><div class="entry-refs">${item.references.map(refHtml).join('')}</div></div></article>`;
   }
   function originalChapter(book, chapter) {
     const sections = new Map();
@@ -86,7 +86,7 @@ function startReader(data) {
     individualFilters.hidden = state.view !== 'individual';
     individualToolbar.hidden = state.view !== 'individual';
     mainFilters.hidden = state.view !== 'merged';
-    gospelButtons.forEach(button => { button.checked = button.value === state.book; });
+    evandeljeButtons.forEach(button => { button.checked = button.value === state.book; });
     chapterLabel.textContent = 'Poglavlje Evanđelja';
     const book = model.books.get(state.book); chapterSelect.disabled = !book;
     chapterSelect.innerHTML = book ? '<option value="">Sva poglavlja</option>' + Array.from({ length: book.chapters }, (_, i) => `<option value="${i + 1}">${i + 1}. poglavlje</option>`).join('') : '<option value="">Najprije odaberi Evanđelje</option>';
@@ -161,7 +161,7 @@ function startReader(data) {
     const node = document.getElementById(model.sourceToIndividual.get(id) || id);
     if (scroll) requestAnimationFrame(() => { node.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' }); });
   }
-  gospelButtons.forEach(button => button.addEventListener('change', () => {
+  evandeljeButtons.forEach(button => button.addEventListener('change', () => {
     clearTimeout(searchTimer);
     state.book = button.value;
     state.view = state.book ? 'individual' : 'merged';
@@ -183,14 +183,14 @@ function startReader(data) {
   });
   document.getElementById('reset-filters').addEventListener('click', reset);
   document.querySelector('[data-reset-reader]').addEventListener('click', reset);
-  const printDocument = document.getElementById('gospel-print');
+  const printDocument = document.getElementById('evandelje-print');
   const printLogo = document.querySelector('.site-header .brand img');
   const screenTitle = document.title;
 
   function preparePrint() {
     const selection = { ...state, query: search.value.trim() };
     const rows = filterModel(model, selection)[selection.view];
-    const { title, html } = renderGospelPrint(model, selection, rows, printLogo?.currentSrc || printLogo?.src);
+    const { title, html } = renderEvandeljePrint(model, selection, rows, printLogo?.currentSrc || printLogo?.src);
     printDocument.innerHTML = html;
     document.title = title;
   }
@@ -251,7 +251,7 @@ function setupReferenceTooltips(reader) {
     clearTimeout(hideTimer);
     if (active !== ref) hide();
     active = ref;
-    book.replaceChildren(gospelBookBadge(ref.dataset.refBook));
+    book.replaceChildren(evandeljeBookBadge(ref.dataset.refBook));
     title.textContent = ref.dataset.refTitle;
     section.textContent = ref.dataset.refSection ? 'Biblijska cjelina: ' + ref.dataset.refSection : '';
     section.hidden = !ref.dataset.refSection;
@@ -338,7 +338,7 @@ function setupRelatedTitles(reader, titles, hideReferenceTooltip) {
       const item = document.createElement('div');
       const book = document.createElement('span');
       book.className = 'reference-tooltip-book';
-      book.append(...gospelPriority.filter(code => entry.books.has(code)).map(gospelBookBadge));
+      book.append(...evandeljePriority.filter(code => entry.books.has(code)).map(evandeljeBookBadge));
       const title = document.createElement('strong');
       title.textContent = entry.title;
       item.append(book, title);
