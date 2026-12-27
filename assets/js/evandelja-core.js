@@ -39,7 +39,7 @@ export function makeModel(data) {
       const source = originalMap.get(id);
       if (!source || originalToMerged.has(id)) throw new Error('Invalid source mapping: ' + id);
       originalToMerged.set(id, group.id);
-      // Keep each Gospel's own title; only the shared event combines titles.
+      // Keep each Evandelje's own title; only the shared event combines titles.
       source.original_title ||= source.title || group.title;
       source.searchIndex = indexText([source.title, source.original_title, source.reference, source.id]);
       return source;
@@ -58,7 +58,7 @@ export function makeModel(data) {
     const id = sources.find(source => !sourceToIndividual.has(source.id))?.id || `${reference.book}-${group.id}-${reference.chapter}-${reference.start}`;
     for (const source of sources) if (!sourceToIndividual.has(source.id)) sourceToIndividual.set(source.id, id);
     const originalTitle = reference.original_title || sources[0]?.original_title;
-    if (!originalTitle) throw new Error('Missing individual Gospel title: ' + referenceKey);
+    if (!originalTitle) throw new Error('Missing individual Evandelje title: ' + referenceKey);
     return { id, referenceKey, book: reference.book, bookName: data.books.find(book => book.code === reference.book).name, chapter: reference.chapter, sectionId: sources[0]?.ks_section_id, title: originalTitle, original_title: originalTitle, mergedId: group.id, mergedNumber: group.number, source_ids: sources.map(source => source.id), references: [reference] };
   }));
   if (sourceToIndividual.size !== originals.length) throw new Error('Missing legacy source links');
@@ -142,11 +142,11 @@ export function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/
 export function headingBooks(stage) {
   return ['MT','MK','LK','IV'].filter(code => stage.source_sections.some(section => section.book === code));
 }
-export function gospelNames(codes) {
+export function evandeljeNames(codes) {
   const names = { MT:'Evanđelje po Mateju', MK:'Evanđelje po Marku', LK:'Evanđelje po Luki', IV:'Evanđelje po Ivanu' };
   return codes.map(code => names[code]).filter(Boolean);
 }
-export function gospelPassageTitles(references) {
+export function evandeljePassageTitles(references) {
   const titles = new Map();
   for (const ref of references) {
     const title = ref.original_title.trim();
@@ -158,7 +158,7 @@ export function gospelPassageTitles(references) {
 }
 export function renderMainTitle(stage) {
   const codes = headingBooks(stage);
-  return `<button type="button" class="main-source-title" data-heading-books="${codes.join(',')}" aria-label="${escapeHtml(stage.title + ' — ' + gospelNames(codes).join('; '))}">${escapeHtml(stage.title)}</button>`;
+  return `<button type="button" class="main-source-title" data-heading-books="${codes.join(',')}" aria-label="${escapeHtml(stage.title + ' — ' + evandeljeNames(codes).join('; '))}">${escapeHtml(stage.title)}</button>`;
 }
 
 export function resolveId(model, id) {

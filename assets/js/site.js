@@ -14,7 +14,7 @@
   const nav = document.getElementById('main-nav');
   const menu = document.querySelector('.menu-toggle');
   const activePage = document.body.dataset.page;
-  const readerModule = document.getElementById('gospel-reader-module');
+  const readerModule = document.getElementById('evandelje-reader-module');
   readerModule?.addEventListener('error', () => {
     document.getElementById('reader-loading').hidden = true;
     document.getElementById('reader-failure').hidden = false;
