@@ -35,6 +35,7 @@ function startReader(data) {
   const individualFilters = document.getElementById('individual-filters');
   const individualToolbar = document.getElementById('individual-toolbar');
   const mainFilters = document.getElementById('main-filters');
+  const mainFiltersLabel = document.getElementById('main-filters-label');
   const stageChips = document.getElementById('stage-chips');
   const status = document.getElementById('reading-status');
   const printButton = document.getElementById('print-reader');
@@ -108,6 +109,18 @@ function startReader(data) {
     for (const [id, node] of individualNodes) node.hidden = !originalSet.has(id);
     stageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.category ? state.categories.includes(button.dataset.category) : !state.categories.length)));
     const selected = state.categories.map(id => model.categoryMap.get(id));
+    switch (selected.length) {
+      case 0:
+        mainFiltersLabel.textContent = 'Odabrane SVE biblijske cjeline';
+        break;
+      case 1:
+        mainFiltersLabel.textContent = `Odabrana biblijska cjelina: ${selected[0].title}`;
+        break;
+      default:
+        mainFiltersLabel.textContent = selected.length <= 4
+          ? `Odabrane ${selected.length} biblijske cjeline`
+          : `Odabrano ${selected.length} biblijskih cjelina`;
+    }
     const context = document.getElementById('merged-context');
     context.textContent = selected.length ? 'ODABRANE BIBLIJSKE CJELINE' : 'SVE BIBLIJSKE CJELINE';
     context.hidden = Boolean(state.book);
